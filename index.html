@@ -1,0 +1,1239 @@
+<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Elsa Fashion World</title><meta name="description" content="Học toán, phối đồ và tỏa sáng cùng Elsa"><style>
+:root{--pink:#ef6b9d;--rose:#b83c75;--ink:#482a44;--muted:#87647f;--light:#fff3f8;--line:#f2d8e6;--purple:#a88adf}*{box-sizing:border-box}body{margin:0;font:600 16px/1.5 system-ui,sans-serif;background:#fff8fc;color:var(--ink)}button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:16px;padding:12px 18px;color:var(--ink);background:#fff;box-shadow:0 3px 0 #e9c6d7;transition:transform .15s,background .15s}button:hover:not(:disabled){background:#ffedf5;transform:translateY(-2px)}button:focus-visible{outline:3px solid #b64d90;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}button.primary{background:linear-gradient(110deg,#e96d9d,#cb609f);color:white;box-shadow:0 4px 0 #b8427d}.small{font-size:14px;padding:8px 12px}.secondary{border:1px solid var(--line);box-shadow:none}.wrap{max-width:1240px;margin:auto;padding:0 24px 30px}.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:20px 0}.brand{display:flex;align-items:center;gap:11px;margin-right:auto}.logo{background:#f9d2e6;border:2px solid white;border-radius:20px;width:55px;height:55px;display:grid;place-items:center;font-size:32px;box-shadow:0 3px 10px #edc2d9}.brand strong{font-size:24px;color:var(--rose);letter-spacing:-1px}.brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:1.6px;text-transform:uppercase}.currency{border:1px solid #f2d7e6;background:white;border-radius:99px;padding:8px 15px;font-size:16px;white-space:nowrap}.nav{display:flex;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:22px;padding:7px;margin-bottom:20px}.nav button{flex:1;white-space:nowrap;box-shadow:none;background:none;font-size:15px;padding:11px 10px}.nav button.active{background:#ffe2f0;color:#a83d73}.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;min-height:360px;border-radius:32px;background:radial-gradient(ellipse at 80% 50%,#fff4cb 0%,transparent 40%),linear-gradient(120deg,#fbd3e8,#eadbff);border:2px solid #fff;box-shadow:0 10px 30px #efcfe46b}.hero-content{padding:36px 42px}.eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);font-weight:800}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-2px;margin:12px 0 16px}h2{font-size:26px;letter-spacing:-.7px}h3{font-size:19px}p{color:var(--muted);font-weight:500}.hero p{font-size:18px;max-width:470px;margin-bottom:22px}.hero-art{position:relative;height:360px;display:flex;align-items:center;justify-content:center}.hero-art:before{content:"✧  ♡  ✦";position:absolute;inset:15px;font-size:40px;color:#fff;letter-spacing:35px}.hero-art svg{height:100%;filter:drop-shadow(0 8px 8px #aa75a74d)}.section-title{display:flex;align-items:center;justify-content:space-between;margin:26px 0 13px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mode{padding:22px;border:2px solid white;box-shadow:0 5px 18px #efdce8;border-radius:24px;background:white;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.mode .ico{font-size:42px;line-height:1.2}.mode button{margin-top:auto;align-self:stretch}.mode:nth-child(2){background:#f3eaff}.mode:nth-child(3){background:#fff1db}.panel{background:white;border:1px solid var(--line);border-radius:24px;padding:20px}.game-grid{display:grid;grid-template-columns: minmax(260px, .9fr) minmax(300px,1.4fr);gap:18px}.stage{background:radial-gradient(ellipse at 50% 32%,white,transparent 55%),linear-gradient(145deg,#fce0ef,#e9dfff);overflow:hidden;position:relative;min-height:470px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center}.stage:before{content:"✦　　✧　　✦";position:absolute;top:15px;color:white;font-size:30px}.stage:after{content:"";height:35px;width:65%;border-radius:50%;background:#caa2d44b;position:absolute;bottom:24px}.mascot-photo{position:relative;z-index:1;height:95%;max-height:405px;max-width:100%;object-fit:contain;mix-blend-mode:multiply;border-radius:22px}.contestants .mascot-photo{height:270px}.stage svg{position:relative;z-index:1;height:410px;max-width:100%}.stage .name{position:absolute;bottom:10px;z-index:2;background:#fff;border-radius:99px;padding:5px 18px;color:var(--rose);font-weight:800}.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.heading h2{margin-right:auto}.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 15px}.tabs button{white-space:nowrap;box-shadow:none;border:1px solid var(--line)}.tabs button.active{background:#fcdce9;color:var(--rose)}.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}.item{background:#fff8fb;border:1px solid #f0dbe6;border-radius:17px;padding:9px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.item svg{width:90px;height:90px}.item strong{font-size:14px;min-height:42px;display:grid;place-items:center}.item button{width:100%;font-size:13px;padding:9px 4px}.item.on{border:2px solid #e884b0;background:#ffedf5}.tag{border-radius:99px;background:#f3e7fb;color:#765098;font-size:12px;padding:3px 8px}.scorebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding:14px;background:#f9e7f3;border-radius:20px}.score{font-size:28px;font-weight:900;color:var(--rose)}.requirements{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.req{background:#fff1f6;padding:6px 10px;border-radius:99px;font-size:13px}.req.done{background:#def3e5;color:#277447}.progress{display:flex;gap:7px;margin:18px 0}.progress span{flex:1;height:12px;background:#f2dbe8;border-radius:99px}.progress span.ok{background:#e76b9e}.quiz{text-align:center;background:#fff9fc;border:1px solid var(--line);border-radius:24px;padding:22px}.question{font-size:clamp(30px,5vw,48px);font-weight:900;color:#78365f;margin:15px 0}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.answers button{font-size:27px;min-height:64px;border:1px solid #ecc5da}.feedback{min-height:28px;font-size:15px;margin-top:12px;color:#865375}.result{margin:auto;text-align:center;max-width:850px}.contestants{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.contestants .stage{min-height:300px}.contestants svg{height:270px}.album{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.album .stage{min-height:220px}.album svg{height:190px}.notice{padding:13px 16px;background:#fff0d6;border:1px solid #fae1ac;border-radius:15px;color:#8d5c34;font-size:14px;margin:10px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.stat{padding:18px;text-align:center;background:#fff3f8;border-radius:18px}.stat b{display:block;font-size:30px;color:var(--rose)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#773c65;color:white;padding:13px 22px;border-radius:15px;z-index:10;box-shadow:0 6px 18px #84526b55;max-width:90%;text-align:center}.footer{margin-top:25px;text-align:center;color:#95768b;font-size:13px}.spaced{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}.shopitems{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}@media(max-width:760px){.wrap{padding:0 12px 22px}.top{padding:12px 0;gap:8px}.brand strong{font-size:20px}.brand small{font-size:10px}.logo{width:42px;height:42px;font-size:24px}.currency{font-size:13px;padding:5px 9px}.hero{grid-template-columns:1fr}.hero-content{padding:24px}.hero-art{height:260px}.modes{grid-template-columns:1fr}.game-grid{grid-template-columns:1fr}.stage{min-height:330px}.stage svg{height:310px}.nav{gap:2px}.nav button{flex:1 1 30%;font-size:13px;padding:8px}.panel{padding:14px}.stats{grid-template-columns:1fr 1fr}.contestants{gap:8px}.contestants .stage{min-height:240px}.contestants svg{height:210px}.hero h1{letter-spacing:-1px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.challenge-overlay{position:fixed;inset:0;background:#4b294e80;display:grid;place-items:center;z-index:1000;padding:20px;backdrop-filter:blur(4px)}.challenge-dialog{width:min(100%,440px);background:#fff8fc;border:3px solid white;box-shadow:0 20px 60px #6a3b6b50;border-radius:30px;padding:28px;display:grid;gap:15px;text-align:center;max-height:90vh;overflow:auto}.ready-icon,.theme-emoji{font-size:64px;line-height:1.2}.difficulty-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.difficulty-picks button{padding:12px 5px;font-size:14px;line-height:1.4;border:2px solid #eecfe0;box-shadow:none}.difficulty-picks button.active{border-color:#bd4880;background:#ffe4f1;color:#9f2b64}.ready-yes{font-size:20px;padding:14px 28px;min-width:150px}.challenge-reveal{text-align:center;max-width:740px;margin:0 auto;padding:35px 22px;display:grid;gap:15px;background:linear-gradient(145deg,#fff,#fff2fa,#f1e8ff)}.challenge-reveal h1{margin:0;font-size:clamp(32px,5vw,52px)}.reward-box{display:grid;gap:4px;padding:18px;background:#fff5d6;border:2px solid #f2d18a;border-radius:22px;color:#865817;margin:4px auto;width:min(100%,440px)}.reward-box strong{font-size:36px}.challenge-rules{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.challenge-rules span{padding:8px 12px;border-radius:99px;background:white;border:1px solid #f2d8e6;font-size:14px}.theme-tag{font-size:12px;color:#92517e;background:#fff0f8;border-radius:10px;padding:4px 7px;text-align:center}.item.on{outline:3px solid #e582b6;outline-offset:-3px}.item.on .tag{color:#166b47;background:#e6f8e9}
+.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.nav button{width:100%;min-height:44px;white-space:normal}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;overflow:visible}.tabs button{width:100%;min-height:44px;white-space:normal;padding:8px 6px}
+.items{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));align-items:stretch;gap:12px}
+.item{display:grid;grid-template-rows:100px minmax(44px,auto) minmax(54px,auto) 25px 44px 32px;justify-items:center;align-items:center;gap:5px;min-width:0;padding:9px;border-width:2px}
+.item svg{max-width:100%;width:94px;height:94px}.item strong{height:44px;min-height:44px;overflow-wrap:anywhere;font-size:14px;line-height:1.25}
+.item .theme-tag{height:38px;display:grid;place-items:center;font-size:11px;line-height:1.15;width:100%;overflow-wrap:anywhere}.item .theme-tag:empty{visibility:hidden}
+.item .tag{white-space:nowrap;max-width:100%}.item button{height:44px;min-height:44px;padding:6px 4px;display:grid;place-items:center;line-height:1.1}.item button.small{height:32px;min-height:32px;font-size:12px;padding:5px}
+.item .empty-remove{height:32px;width:100%;display:block}.shopitems .item{grid-template-rows:100px 44px minmax(54px,auto) 25px 44px}
+.spaced{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));align-items:stretch}.spaced button{width:100%;min-height:48px;white-space:normal;line-height:1.25}.mode button{min-height:48px}
+@media(max-width:520px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.spaced{grid-template-columns:repeat(2,minmax(0,1fr))}.item{padding:7px}}
+.fitting-stage{min-width:0;align-self:start}.fitting-actions{display:grid;gap:8px;padding:12px 6px 4px;text-align:center}.fitting-actions button{width:100%;min-height:46px}.fitting-status{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.theme-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.theme-list-head h1{margin:4px 0 14px}.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.theme-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px;min-height:230px;text-align:center;white-space:normal}.theme-card img{height:165px;width:100%;object-fit:contain}.theme-card span{display:grid;gap:4px}.theme-card small{font-size:12px;color:var(--muted)}.theme-card:hover{border-color:var(--pink);background:#fff1f7}.free-play{min-height:46px;white-space:normal}@media(max-width:520px){.theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.theme-card{padding:7px;min-height:190px}.theme-card img{height:130px}.theme-list-head h1{font-size:25px}}.elsa-photo-gallery{margin-top:24px}.elsa-photo-gallery summary{cursor:pointer;color:var(--rose);font-weight:800}.elsa-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}.elsa-photo-grid img{width:100%;height:200px;object-fit:contain;background:#fff4f8;border-radius:14px}.question{white-space:pre-line;overflow-wrap:anywhere}.question.word-question{font-size:clamp(19px,3vw,27px);line-height:1.5;text-align:left}.reading-passage{font-size:17px;line-height:1.65;background:#fff3f9;border:1px solid #efc8dc;border-radius:16px;padding:14px;text-align:left;margin-bottom:12px}.answers.word-answers{grid-template-columns:1fr}.answers button{overflow-wrap:anywhere;white-space:normal}.quiz-sticker{mix-blend-mode:multiply;width:95px;height:105px;object-fit:contain;display:block;margin:0 auto 4px}.hero-art .home-portrait{max-height:460px;max-width:100%;width:auto;object-fit:contain;border-radius:24px;mix-blend-mode:normal;height:100%}.challenge-dialog .ready-icon img{width:112px;height:120px;object-fit:contain}.result-sticker{mix-blend-mode:multiply;width:128px;height:140px;object-fit:contain;margin:0 auto;display:block}@media(max-width:420px){.difficulty-picks{gap:5px}.difficulty-picks button{font-size:13px;padding:8px 3px}}
+.math-pieces{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:16px}.piece{display:block;width:27px;height:27px;background:#f18ab8;border:2px solid #c6558b}.piece.circle{border-radius:50%}.piece.square{border-radius:4px;background:#a6d9f5;border-color:#76abd3}.piece.half{border-radius:28px 28px 0 0;height:15px;align-self:center;background:#f6c778;border-color:#c99c4a}.numberline{display:flex;justify-content:center;gap:0;margin:15px auto 20px;max-width:300px;border-top:3px solid #bd74a3}.numberline span{flex:1;text-align:center;padding-top:7px;border-top:0;position:relative;font-weight:800;font-size:20px}.numberline span:before{content:"";position:absolute;top:-5px;left:50%;height:8px;width:2px;background:#bd74a3}.vertical-math{width:90px;margin:12px auto;text-align:right;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}.vertical-math div:last-child{border-top:2px solid #b86a97}.magic-blink{animation:magicGlow 3.2s ease-in-out infinite;pointer-events:none}@keyframes magicGlow{0%,100%{opacity:.35}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.magic-blink{animation:none;opacity:.85}}
+.room-stage{background-image:url("scenes/dressing-room.webp");background-position:center;background-size:cover}.show-stage{background-image:url("scenes/runway.webp");background-position:center;background-size:cover}.room-stage:before,.show-stage:before{display:none}.item svg{height:112px;width:100%;max-width:100%}.item:has([href^="elsa/original-"]) svg,.item:has([href^="elsa/l"]) svg{height:150px}.room-stage:after,.show-stage:after{background:#9b658d26;height:18px;bottom:31px}.stage svg{filter:drop-shadow(0 4px 3px #7c4c5925)}.original-tag{background:#fff3d7;color:#8a5a24}.item:has(.original-tag) svg,.item:has([href^="elsa/l"]) svg{height:143px;width:100%;max-width:100%}.item .original-tag{font-size:11px}.stage .name{border:1px solid #f2ccdf;box-shadow:0 2px 8px #69425222}.theme-card{background:linear-gradient(135deg,#fff8fc,#f8edf9)}.tabs button{min-height:46px}
+ .rival-summary{display:flex;align-items:center;gap:8px;justify-content:flex-end}.rival-summary img{width:52px;height:80px;object-fit:contain}.rival-summary span{font-weight:800}.item svg{height:96px}.item strong{min-height:44px}button.primary:hover:not(:disabled){background:#d95089;color:#fff}
+.win-dialog{position:fixed;width:min(92vw,460px);max-height:90dvh;overflow:auto;border:3px solid white;border-radius:32px;padding:24px;text-align:center;color:var(--ink);background:radial-gradient(ellipse at 50% 24%,#fff4cd 0,transparent 56%),linear-gradient(145deg,#fff0f7,#f2e5ff);box-shadow:0 20px 90px #6b3e8266;isolation:isolate;margin:auto}
+.win-dialog::backdrop{background:#472541a8;backdrop-filter:blur(5px)}
+.win-dialog[open]{animation:win-enter .55s cubic-bezier(.2,.8,.25,1.2)}
+.win-content{position:relative;display:grid;justify-items:center;gap:10px}
+.win-art{width:min(220px,48vw);height:clamp(115px,29vh,235px);object-fit:contain;mix-blend-mode:multiply}
+.win-dialog h2{font-size:clamp(27px,7vw,39px);color:#a63876;line-height:1.15}
+.win-dialog p{color:#704660;font-size:16px}
+.win-reward{padding:9px 23px;background:#fff8d9;border:2px solid #f3cf77;border-radius:99px;color:#89550b;font-size:22px;font-weight:900}
+.win-dialog button{width:100%;margin-top:6px}
+.win-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.win-confetti span{position:absolute;top:-30px;left:var(--x);font-size:var(--size);color:var(--color);opacity:0;animation:win-fall var(--duration) var(--delay) ease-in 2 both}
+.win-sparkles{font-size:24px;letter-spacing:8px;color:#c68b38;animation:win-glow 1.6s ease-in-out 3}
+@keyframes win-enter{from{opacity:0;transform:translateY(20px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes win-fall{0%{opacity:0;transform:translateY(-20px) rotate(0)}10%{opacity:.9}85%{opacity:.8}100%{opacity:0;transform:translate(var(--drift),660px) rotate(280deg)}}
+@keyframes win-glow{50%{opacity:.65;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.win-dialog[open],.win-confetti span,.win-sparkles{animation:none}.win-confetti{display:none}}
+.master-thumb{height:100px;width:100%;object-fit:contain;background:#fff9fc;border-radius:12px}.stage:has(.figure-box){min-height:580px;height:580px;padding:8px 8px 46px;background-image:none;background:radial-gradient(ellipse at 50% 40%,#fff9fc,#f9dfed 80%)}.stage canvas[data-avatar-canvas]{height:520px;width:100%;max-width:100%;display:block;flex:none;filter:none}.contestants .stage:has(.figure-box),.album .stage:has(.figure-box){height:350px;min-height:350px}.contestants .stage canvas[data-avatar-canvas],.album .stage canvas[data-avatar-canvas]{height:290px}@media(max-width:520px){.stage:has(.figure-box){height:490px;min-height:490px}.stage canvas[data-avatar-canvas]{height:430px}.contestants .stage:has(.figure-box),.album .stage:has(.figure-box){height:300px;min-height:300px}.contestants .stage canvas[data-avatar-canvas],.album .stage canvas[data-avatar-canvas]{height:240px}} .inventory-help{color:var(--muted);font-size:14px;margin:8px 0 12px;line-height:1.5}.inventory-help button{margin:6px}.source-filter{margin:8px 0 12px}.shop-filters{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.shop-filters label{display:grid;gap:5px;flex:1;min-width:150px}.shop-filters select{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:white}.item-meta{font-size:12px;display:grid;align-content:center;gap:2px;line-height:1.2;text-align:center;max-width:100%;overflow-wrap:anywhere}.level-label{color:#a23f72;font-weight:800}.item-meta small{font-size:12px;color:var(--muted)}.inventory-count{font-size:14px;color:var(--muted)}.items>.notice{grid-column:1/-1} .rank-panel{margin-bottom:20px;border:1px solid var(--rank);background:linear-gradient(120deg,#fff,#fff4fa)}.rank-head{display:flex;align-items:center;gap:15px}.rank-medal{font-size:38px;display:grid;place-items:center;width:76px;height:76px;background:#fff;border:2px solid var(--rank);border-radius:50%;flex:none}.rank-head h2{margin:4px 0}.rank-head p{margin:4px 0}.rank-xp{background:#f1e3eb;height:14px;border-radius:20px;overflow:hidden;margin-top:14px}.rank-xp span{display:block;height:100%;background:var(--rank);border-radius:20px}.rank-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}.rank-map details{border:1px solid #ebd7e4;border-radius:14px;background:white;padding:12px}.rank-map summary{font-weight:800;cursor:pointer}.lesson{display:flex;gap:12px;align-items:center;padding:9px;border-radius:9px;margin-top:6px}.lesson.current{background:#ffe2ef;border:1px solid var(--rank)}.lesson small{display:block;color:#795d78}.lesson b{min-width:45px}.rank-panel .notice{margin:12px 0}
+/* The same trail bends into two rows per rank on narrow screens. */
+.fashion-journey{margin-top:22px;padding:24px;scroll-margin-top:18px;overflow:hidden;background:linear-gradient(150deg,#fff,#ffeff8 55%,#f4f0ff);border:1px solid #edc7df;box-shadow:0 6px 20px #edcde84d}
+.journey-intro{display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap}.journey-motto{flex:1;min-width:235px}.journey-motto h2{margin:6px 0;font-size:clamp(24px,3.2vw,32px);color:#a33d76}.journey-rank{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--rank);padding:14px;border-radius:20px;max-width:100%;flex:1;min-width:260px}.journey-rank>div{flex:1;min-width:0}.journey-rank-icon{font-size:38px;flex:none}.journey-rank strong{display:block;color:#713c61}.journey-rank p{font-size:14px}.journey-rank .rank-xp{height:9px;margin-top:6px}.journey-rank small{font-size:13px;color:var(--muted)}
+.trail-legend{display:flex;flex-wrap:wrap;gap:12px 20px;margin:20px 0;font-size:14px;color:#745166}.trail-legend span{display:flex;align-items:center;gap:6px}.legend-dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px #e4c8da}.legend-dot.done{background:#7ac9a4}.legend-dot.current{background:#ef6b9d}.legend-dot.locked{background:#d7cbe2}
+.fashion-map{position:relative;height:1044px;border-radius:24px;isolation:isolate;overflow:hidden;background:linear-gradient(#fff8fc,#fff5fb);border:1px solid #f3ddea}
+.trail-zone{position:absolute;top:calc(var(--zone)*166px);height:166px;left:0;right:0;background:linear-gradient(95deg,color-mix(in srgb,var(--rank) 12%,white),#fff9fc 55%,color-mix(in srgb,var(--rank) 8%,white));border-bottom:1px dashed #dfc9de;z-index:0}
+.zone-label{position:absolute;top:4px;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;gap:7px;background:#fff9fd;padding:5px 13px;border:1px solid color-mix(in srgb,var(--rank) 45%,white);border-radius:99px;z-index:3;color:#75435f;font-size:15px}.zone-label>span{font-size:19px}.zone-label small{font-size:12px;font-weight:500;color:#87647f}
+.trail-svg{position:absolute;top:0;left:0;width:100%;height:996px;z-index:1;overflow:visible;pointer-events:none}.trail-mobile{display:none}.trail-outline,.trail-base,.trail-visited{fill:none;stroke-linecap:round;stroke-linejoin:round}.trail-outline{stroke:#fff;stroke-width:16px}.trail-base{stroke:#d9bbdc;stroke-width:9px;stroke-dasharray:1 16}.trail-visited{stroke:#ef81b0;stroke-width:9px}
+button.trail-stop{position:absolute;left:var(--dx);top:var(--dy);width:66px;height:66px;padding:0;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,white,color-mix(in srgb,var(--rank) 17%,white));border:3px solid var(--rank);box-shadow:0 4px 0 color-mix(in srgb,var(--rank) 45%,#fff),0 4px 14px #9b588921;z-index:3;cursor:pointer;transition:box-shadow .16s,filter .16s}
+button.trail-stop:hover:not(:disabled){transform:translate(-50%,-50%);filter:brightness(1.04);box-shadow:0 4px 0 #e8b4cf,0 0 0 5px #fff,0 0 0 7px #f0bdd7}
+.stop-icon{font-size:34px;line-height:1}.stop-status{position:absolute;right:-6px;bottom:-2px;width:25px;height:25px;display:grid;place-items:center;border:2px solid white;border-radius:50%;font-size:13px;background:#e5ddec;color:#725b7d;line-height:1}.stop-level{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;white-space:nowrap;background:#fffcff;border-radius:99px;padding:2px 8px;box-shadow:0 1px 4px #dcc3d947;color:#74506d}
+button.trail-stop.locked{border-color:#d1bdde;background:#fffaff;box-shadow:0 4px 0 #d8cbe0;}.locked .stop-icon{filter:saturate(.55);opacity:.77}.locked .stop-level{color:#786b82}.done .stop-status{background:#69bb91;color:white}.current .stop-status{background:#d63c81;color:white}.current .stop-level{color:#a82b69;background:#ffe7f3}.trail-stop.current{border-color:#e75e9a;box-shadow:0 0 0 5px #fff,0 0 0 9px #f8b8d6,0 5px 14px #e992bb}
+.finish-banner{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;text-align:center;color:#9e3d79;background:#fff;border:1px solid #e8c9df;padding:5px 12px;border-radius:14px;font-size:14px}.journey-action{display:flex;justify-content:center;margin-top:20px}
+.trail-dialog{border:0;background:transparent;padding:12px;width:min(420px,94vw);color:var(--ink);overflow:visible}.trail-dialog::backdrop{background:#53234883;backdrop-filter:blur(4px)}.trail-dialog-card{position:relative;background:#fff9fd;border-radius:28px;padding:28px 24px;border:3px solid var(--rank);text-align:center;box-shadow:0 14px 40px #63285538}.trail-dialog-card h2{font-size:30px;margin:4px 0}.trail-dialog-card p{margin:4px 0}.trail-dialog-icon{font-size:56px;line-height:1.25}.trail-dialog-state{font-weight:800;color:#ad3b77!important}.trail-close{position:absolute;right:12px;top:12px}.trail-subject{background:white;border:1px solid #f1dae8;padding:12px;margin:10px 0;text-align:left;border-radius:16px}.trail-play{margin-top:10px;width:100%}
+@media(max-width:700px){.fashion-journey{padding:14px}.journey-intro{gap:12px}.journey-rank{min-width:0;width:100%;flex-basis:100%}.trail-legend{gap:10px;font-size:13px}.fashion-map{height:1660px}.trail-zone{top:calc(var(--zone)*268px);height:268px}.trail-svg{height:1608px}.trail-desktop{display:none}.trail-mobile{display:block}button.trail-stop{left:var(--mx);top:var(--my);height:57px;width:57px}.stop-icon{font-size:29px}.stop-level{font-size:12px;padding:2px 6px}.zone-label{font-size:13px;padding:4px 8px;gap:5px}.zone-label small{font-size:11px}}
+
+/* Compact map: all ranks remain available inside an independent scrolling frame. */
+.trail-scroll-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 8px;color:#986081;font-size:13px;font-weight:700}
+.trail-scroll-label span:last-child{font-size:19px;line-height:1}
+.trail-viewport{height:350px;max-height:52vh;min-height:260px;position:relative;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#d891b7 #f9e8f2;border:1px solid #eac8df;border-radius:24px;background:#fff8fc;box-shadow:inset 0 2px 8px #edcde844}
+.trail-viewport:focus-visible{outline:3px solid #e18ab8;outline-offset:3px}
+.trail-viewport .fashion-map{border:0;border-radius:23px;overflow:hidden}
+.trail-viewport::-webkit-scrollbar{width:10px}.trail-viewport::-webkit-scrollbar-track{background:#f9e8f2;border-radius:10px}.trail-viewport::-webkit-scrollbar-thumb{background:#d891b7;border-radius:10px;border:2px solid #f9e8f2}
+@media(max-width:700px){.trail-viewport{height:310px;max-height:52vh;min-height:245px}.trail-scroll-label{font-size:12px}}
+/* Rank mode: spacious milestones with five earned stars above each icon. */
+.fashion-map,.trail-viewport .fashion-map{height:1378px}.trail-zone{top:calc(var(--zone)*166px);height:166px}.trail-svg{height:1328px}
+button.trail-stop{height:62px;width:62px}.rank-stars{display:flex;justify-content:center;gap:3px;white-space:nowrap;line-height:1;font-size:21px;color:#cdbbce}.rank-stars .earned{color:#f4b634;text-shadow:0 1px 1px #aa7427}.rank-stars .unearned{color:#d9cbdc;text-shadow:0 1px 0 white}
+.trail-stop .rank-stars{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);background:#fff;padding:5px 9px;border:1px solid #eed9e6;border-radius:99px}.trail-stop .stop-level{display:grid;gap:0;min-width:145px;text-align:center;top:calc(100% + 7px);padding:4px 9px;line-height:1.25;white-space:normal}.stop-level small{font-size:11px;font-weight:600;color:#86617d}.trail-dialog{max-height:90vh;overflow-y:auto}.trail-dialog-card>.rank-stars{font-size:27px;margin:10px auto}
+@media(max-width:700px){button.trail-stop{width:59px;height:59px}.trail-stop .stop-level{min-width:120px;max-width:145px;font-size:12px}.trail-stop .rank-stars{font-size:19px;gap:2px;padding:4px 6px}}
+
+.shop-layout{align-items:start;grid-template-columns:minmax(280px,.8fr) minmax(0,1.5fr)}
+.shop-fitting{position:sticky;top:12px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:24px;padding:12px}
+.shop-fitting-heading{text-align:center;padding:0 0 8px}.shop-fitting-heading h2{font-size:22px}.shop-fitting-heading p{font-size:14px}
+.shop-fitting .stage:has(.figure-box){height:clamp(365px,56vh,520px);min-height:0;padding-bottom:40px}
+.shop-fitting .stage canvas[data-avatar-canvas]{height:100%;max-height:480px;width:100%}
+.shop-fitting .fitting-actions{padding:4px 0 0;gap:8px}.shop-fit-note{font-size:13px;text-align:center;line-height:1.4}
+.shop-catalog{min-width:0}.shop-catalog .shopitems{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
+.item .shop-thumb-button{padding:0;border:0;box-shadow:none;background:transparent;line-height:0;display:block;border-radius:12px;height:100px;min-height:100px;margin:0;align-self:stretch;overflow:hidden}.item .shop-thumb-button .master-thumb{display:block;height:100%;width:100%;object-fit:contain}
+.item .shop-thumb-button:hover{transform:none;background:#ffe7f2}.item .shop-try{margin-top:auto;color:var(--rose);font-weight:800;background:white}
+.item.on .shop-try{background:#fce0ee}
+@media(max-width:760px){.shop-layout{grid-template-columns:1fr}.shop-fitting{position:static;scroll-margin-top:8px}.shop-fitting .stage:has(.figure-box){height:380px}.shop-catalog .shopitems{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}}
+
+.stage canvas[data-avatar-canvas]{position:relative;z-index:1;object-fit:contain;max-width:100%;display:block;flex:none}
+.avatar-loading{position:absolute;z-index:3;top:12px;left:50%;transform:translateX(-50%);background:#fff;padding:7px 13px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--rose);white-space:nowrap;box-shadow:0 2px 8px #e4c5da66}
+.avatar-loading[hidden]{display:none}.avatar-loading button{font-size:13px;padding:4px 10px}
+.stage[aria-busy="true"] canvas:not([data-painted]){visibility:hidden}
+.item.incompatible{opacity:.72}.item.incompatible button:disabled{cursor:not-allowed;opacity:.85}
+/* Learning diagrams: preserve the source geometry; no character or wardrobe changes. */
+.garden-visual{margin:12px auto 18px;color:#63354e;max-width:100%;font-size:16px;display:grid;gap:12px}
+.garden-figure{display:block;width:min(100%,420px);height:auto;margin:auto;overflow:visible;font-family:system-ui,sans-serif}
+.garden-scroll{max-width:100%;overflow-x:auto;padding:4px 0;outline-offset:3px}
+.garden-grid{border-collapse:separate;border-spacing:3px;margin:auto;min-width:min-content;max-width:100%;font-size:clamp(12px,2.4vw,16px)}
+.garden-grid caption{font-size:14px;font-weight:700;margin-bottom:5px;text-align:center}
+.garden-grid td,.garden-grid th{min-width:32px;border:1px solid #e9bed4;padding:6px;text-align:center;border-radius:6px;background:#fff8fc;overflow-wrap:normal}
+.garden-grid th{background:#f4d9ea}.garden-grid .garden-block{background:#f0e2ea;color:#7d4d67}.garden-grid .garden-mark{background:#fff0ba;color:#70480d}
+.garden-row,.garden-sequence{display:flex;align-items:center;justify-content:center;gap:7px;margin:4px auto;min-width:0}
+.garden-sequence{width:max-content;min-width:100%;gap:4px}
+.garden-token,.garden-node,.garden-blank{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:24px;padding:2px 5px;line-height:1.2}
+.garden-node,.garden-bond .garden-token,.garden-tower .garden-token{border:1px solid #e6aaca;background:#fff5fa;border-radius:8px;min-width:40px;min-height:36px}
+.garden-blank{color:#a13f75;border:2px dashed #cf8db0;border-radius:6px;background:#fff;font-weight:800;min-width:30px}
+.garden-arrow{display:grid;place-items:center;min-width:30px;line-height:1}.garden-arrow small{font-size:13px}.garden-arrow b{font-size:20px}
+.garden-horizontal .garden-row{flex-wrap:wrap;gap:3px}.garden-tower .garden-row{gap:5px}
+.garden-bond{display:grid;justify-items:center;margin:auto;width:160px;gap:0}.garden-bond-lines{width:160px;height:26px}.garden-bond-children{display:flex;justify-content:space-around;width:160px}
+.garden-vertical{width:max-content;max-width:100%;margin:auto}.garden-vrow{display:grid;grid-template-columns:20px repeat(var(--digit-columns),minmax(42px,1fr));gap:4px;align-items:center;text-align:center}.garden-places{font-size:10px;color:#87596f}.garden-vresult{border-top:2px solid #87596f;padding-top:4px}.garden-vrow .garden-token{padding:1px 2px;min-height:30px}
+.hat-fit-note{font-size:13px;color:#914d70;line-height:1.35;text-align:center;display:block;padding:2px 0}.shop-thumb-button:disabled{cursor:not-allowed;opacity:.65}
+.stage .master-placeholder{position:absolute;z-index:1;inset:8px 8px 46px;object-fit:contain;width:calc(100% - 16px);height:calc(100% - 54px);pointer-events:none}.stage .master-placeholder[hidden]{display:none}
+.fitting-actions .restore-look{width:auto;justify-self:center;min-height:36px;background:#fff9fc;color:var(--rose);border:1px solid var(--line);font-size:.94rem;padding:7px 15px;box-shadow:none}
+.stage .avatar-loading{max-width:94%;white-space:normal;text-align:center}
+
+.fitting-actions .room-modes{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}.fitting-actions .room-modes button{width:auto;min-height:40px;padding:7px 15px;font-size:15px}
+.stage .master-placeholder{inset:0;width:100%;height:100%;object-fit:contain;position:absolute}.stage .figure-box{position:relative;display:block;flex:none;width:100%;height:100%;min-width:0;z-index:1}.stage .figure-box canvas[data-avatar-canvas]{width:100%;height:100%;max-height:100%;object-fit:contain}
+/* Frame the approved Master in this tile only; the expression tile is independent. */
+.match-actions{display:grid;gap:10px;margin:12px 0 0}
+.match-actions button{width:100%;min-height:46px;line-height:1.25}
+.match-actions button[data-finish]:not(:disabled),.showcase button[data-reveal]:not(:disabled),.showcase .after-match .primary,.win-dialog button.primary{background:linear-gradient(110deg,#dc4384,#ac3985)}
+@media(min-width:761px){
+ .challenge-fit{position:sticky;top:12px}
+ .challenge-fit .stage:has(.figure-box){min-height:0;height:clamp(340px,100dvh - 150px,580px)}
+ .challenge-fit:has([data-wear]) .stage:has(.figure-box){height:clamp(300px,100dvh - 292px,580px)}
+}
+@media(max-width:760px){
+ .challenge-fit .stage:has(.figure-box){min-height:0;height:clamp(304px,58dvh,462px)}
+ .challenge-fit{scroll-margin-top:8px}
+}
+/* One continuous catwalk. Both performers share a baseline; the award is
+   outside the outfit renderer, so it cannot overwrite a hat or hairstyle. */
+.showcase{max-width:956px;margin:0 auto;text-align:center;scroll-margin-top:12px;container-type:inline-size;background:linear-gradient(#fff,#fff9fc);box-shadow:0 12px 32px #9938650d}
+.showcase h1{font-size:clamp(1.55rem,5cqw,2.32rem);line-height:1.2;letter-spacing:-.035em;margin:5px 0 16px;color:#703059;outline:none}
+.showcase .match-theme{font-weight:800;color:#a1316b;letter-spacing:.02em}
+.showcase .contestants{
+ --walk:min(60cqw,49dvh,465px);
+ --crown:clamp(54px,11cqw,96px);
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;
+ margin:0;isolation:isolate;gap:4%;overflow:hidden;position:relative;border-radius:22px;
+ background:linear-gradient(#fff9fc,#fceaf4);
+ padding:calc(var(--crown)*.65 + 10px) 3% 56px;box-shadow:inset 0 0 0 1px #bf729418;
+}
+.showcase .contestants:before{content:"";position:absolute;inset:-4px;z-index:-1;background:url("scenes/runway.webp") center 55%/100% 151% no-repeat;opacity:.22;filter:blur(2px)}
+.walker{min-width:0;position:relative;isolation:isolate}
+.walker:after{content:"";position:absolute;z-index:-2;inset:calc(var(--crown)*-.65) -1% -48px;border-radius:20px;border:1px solid #fffdfbc7;background:radial-gradient(ellipse,#ffffffbd,#ffffff5c 76%)}
+.showcase .contestants .stage,.showcase .contestants .stage:has(.figure-box){
+ display:flex;align-items:center;justify-content:center;height:min(var(--walk),var(--pair-limit,1000px));min-height:0;
+ padding:0;overflow:visible;border-radius:0;background:none
+}
+.showcase .stage:after{bottom:0;left:15%;width:70%;height:5%;background:#83345f42;filter:blur(3px)}
+.showcase .stage .figure-box canvas[data-avatar-canvas],.showcase .contestants .rival-photo{
+ position:absolute;top:0;left:50%;height:var(--art-height,100%);width:auto;max-height:none;max-width:none;object-fit:contain;
+ transform:translate(-50%,var(--art-top,0%));mix-blend-mode:normal;border-radius:0
+}
+.showcase .stage .name{bottom:-42px;padding:4px 16px;min-width:min(110px,90%);color:#88315e;font-size:clamp(1rem,2.4cqw,1.22rem);line-height:1.3;white-space:nowrap}
+.showcase .stage .avatar-loading{top:20%;padding:6px;border-radius:12px}
+.walker.is-winner:before{content:"";position:absolute;z-index:-1;inset:-24% -3% -11%;background:radial-gradient(ellipse at center,#fffce5 12%,#fffadce8 48%,#ffe88e73 62%,transparent 73%);animation:spotlight 1s ease-out}
+.showcase .is-winner .stage:after{left:3%;width:94%;height:13%;bottom:-3%;border:3px solid #fffcd9;box-shadow:0 0 14px 6px #fff7b6,inset 0 0 15px #fff5b2;background:#ffc93b87;filter:none}
+.showcase .is-winner .name{background:linear-gradient(#fff7bf,#ffd66f);border:2px solid #fff9df;color:#824609;box-shadow:0 3px 0 #c98621,0 0 18px #ffea8e}
+.prize-crown{width:var(--crown);position:absolute;z-index:4;bottom:calc(100% - var(--hair-gap,0%) - 5px);left:50%;transform:translateX(-50%);filter:drop-shadow(0 2px 2px #9c4d155c) drop-shadow(0 0 8px #fff4a2);animation:coronation .78s cubic-bezier(.21,.8,.34,1.35) both}
+.prize-sparks{position:absolute;inset:0;z-index:3;pointer-events:none;color:#fffde3;text-shadow:0 0 4px #ffb900,0 0 12px #faaa0c}
+.prize-sparks i{position:absolute;font:normal clamp(16px,4cqw,34px)/1 system-ui;animation:star-burst 1.45s ease-in-out var(--delay) 3 both}
+.showcase .reveal{display:block;width:min(100%,340px);margin:18px auto 4px;font-size:1.15rem;min-height:52px}
+.showcase .match-summary{margin:16px auto 0;line-height:1.6}
+.match-summary strong{display:block;color:#933362}
+.showcase .after-match{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;max-width:530px;margin:14px auto 20px}
+.showcase .after-match button{line-height:1.25;min-height:48px;padding:10px}
+.showcase .rank-panel{margin:0;text-align:left}
+.win-dialog .rival-art{mix-blend-mode:normal}
+.win-dialog .win-reward{font-size:clamp(1rem,4.5vw,1.3rem)}
+@keyframes spotlight{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes coronation{from{opacity:0;transform:translate(-50%,-74%) scale(.55)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes star-burst{0%{opacity:0;transform:translateY(12px) scale(.45)}35%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:translateY(-24px) scale(.68)}}
+@media(max-width:520px){
+ .showcase{padding:12px 9px}
+ .showcase .contestants{--walk:min(65cqw,46dvh);padding-inline:2%;gap:3%;border-radius:16px}
+ .showcase .stage .name{padding:4px 10px}
+ .showcase .contestants:before{background-size:100% 122%}
+ .showcase .after-match{grid-template-columns:1fr}
+ .showcase .rank-panel{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .walker.is-winner:before,.prize-crown,.prize-sparks i{animation:none}
+ .prize-sparks{display:none}
+}
+/* Character motion is temporary: both bases and the runway keep their layout. */
+.pose-player{position:absolute;display:block;z-index:2;left:0;pointer-events:none;max-width:none;max-height:none}
+.pose-button{position:absolute;bottom:7px;right:12px;padding:8px 16px;min-height:40px;z-index:4;background:linear-gradient(105deg,#b83172,#933b8d);color:white;font-size:16px;line-height:1.3;font-weight:750;border:1px solid white;border-radius:99px;box-shadow:0 2px 9px #86205c31}
+.pose-button:disabled{opacity:.8;cursor:default}
+.fitting-stage .stage:has(.pose-button) .name{left:12px}
+.pose-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:is(.fitting-stage,[data-wear-quiz]) .stage.performing:before,:is(.fitting-stage,[data-wear-quiz]).pose-still .stage:before{
+ content:"";display:block;position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 44%,#fffef4 17%,#fff8dcad 48%,#f5add638 70%,transparent 85%)
+}
+:is(.fitting-stage,[data-wear-quiz]) .stage.performing:before{animation:pose-light 2.06s ease-in-out both}
+:is(.fitting-stage,[data-wear-quiz]) .stage.performing:after{animation:pose-floor 2.06s ease-in-out both}
+@keyframes pose-light{0%,100%{opacity:0}24%,78%{opacity:1}}
+@keyframes pose-floor{0%,100%{transform:scaleX(1)}30%,70%{background:#ffc65e66;transform:scaleX(1.18);box-shadow:0 0 8px #fff8d9,inset 0 0 0 2px white}}
+.showcase .contestants{padding-top:calc(var(--crown)*.65 + min(4.8cqw,27px) + 6px)}
+.prize-crown{transform-origin:50% 94%;pointer-events:none}
+.showcase:not(.ceremony) .prize-crown,.showcase:not(.ceremony) .is-winner:before{animation:none}
+.showcase:not(.ceremony) .prize-sparks{display:none}
+.showcase.ceremony .prize-sparks i{animation-duration:1.25s;animation-iteration-count:2}
+@media(prefers-reduced-motion:reduce){.pose-player{display:none}.stage.performing:before,.stage.performing:after{animation:none!important}}
+/* One quick-pick gallery, two independently fitted layers. */
+.face-studio{min-width:0;scroll-margin-top:10px}
+.face-nav{position:sticky;top:0;z-index:4;background:white;padding:6px 0 12px}
+.face-modes{display:flex;gap:4px;padding:4px;background:#f9eef6;border-radius:17px}
+.face-modes button{flex:1 1 0;min-width:0;min-height:46px;font-size:.94rem;padding:7px 4px;line-height:1.24;border-radius:13px;background:none;box-shadow:none;color:#714162;border:none}
+.face-modes button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #9b567431;color:#ae2763}
+.face-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.face-choice{display:flex;flex-direction:column;gap:6px;min-width:0}
+.face-card{position:relative;display:flex;align-items:center;flex-direction:column;flex:1;gap:8px;min-width:0;min-height:44px;border-radius:18px;padding:6px 6px 10px;background:#fff9fc;border:2px solid #f5dfec;box-shadow:none;color:#542c46;font-size:.92rem;line-height:1.32;text-wrap:balance;overflow-wrap:anywhere}
+.face-card img{display:block;width:100%;max-width:190px;height:auto;aspect-ratio:1;border-radius:12px}
+.face-card strong{font-weight:750;margin-block:auto}
+.face-card span{font-size:.875rem;color:#774a72}
+.face-card:hover:not(:disabled){border-color:#e581ab;background:#fff3fa}
+.face-card[aria-pressed=true]{border-color:#db4486;background:#ffeff6;box-shadow:0 2px 8px #ee75a733}
+.face-card[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;width:26px;line-height:26px;border:2px solid white;background:#bf316e;color:white;border-radius:50%;font-weight:900}
+.face-buy,.face-remove button{font-size:.875rem;min-height:42px}
+.face-remove{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}
+.face-studio button:focus-visible{outline:3px solid #783791;outline-offset:2px}
+.face-mobile{display:none}
+@media(min-width:761px){
+ .game-grid:has(.face-studio) .fitting-stage{position:sticky;top:12px}
+ .game-grid:has(.face-studio) .fitting-stage:not(.challenge-fit) .stage:has(.figure-box){min-height:0;height:clamp(310px,100dvh - 208px,580px)}
+}
+@media(max-width:760px){
+ .face-mobile{display:flex;gap:8px;align-items:center;margin:2px 0 8px;font-size:.875rem;line-height:1.3}
+ .face-mobile img{border-radius:15px}
+ .face-mobile button{flex:none;margin-left:auto;padding:8px;min-height:42px;font-size:.875rem}
+ .face-modes button{font-size:.88rem}
+ .face-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+ .face-card{padding:5px 5px 10px;font-size:.9rem}
+ .game-grid:has(.face-studio) .fitting-stage .stage:has(.figure-box){min-height:0;height:clamp(290px,53dvh,470px)}
+}
+.shoe-suggestion{display:flex;align-items:center;gap:12px;margin:0 0 14px;background:#fff4fa;border:1px solid #f4d1e6;border-radius:18px;padding:8px 12px}
+.shoe-suggestion img{width:80px;height:60px;object-fit:contain;border-radius:14px;background:#fff}
+.shoe-suggestion div{display:grid;gap:2px;line-height:1.3;min-width:0}
+.shoe-suggestion span{color:#97426d;font-size:.875rem}
+.shoe-suggestion button{flex:none;margin-left:auto;min-height:44px;font-size:.94rem}
+.item.shoe-pick{border-color:#dc9abd;background:#fff2f8}
+.item.shoe-pick .item-meta small{color:#9d255e;font-weight:800;font-size:.88rem}
+.item.shoe-pick.on{border-color:#b03874}
+.item.shoe-pick .item-meta{gap:4px}
+@media(max-width:500px){.shoe-suggestion{gap:8px;padding:8px}.shoe-suggestion img{width:54px;height:44px}.shoe-suggestion button{padding:8px 10px}.shoe-suggestion strong{font-size:.9rem}}
+
+/* The check is a result, never a toggle or a second tap target. */
+.theme-card[data-cleared]{position:relative;border-color:#86cdb6}
+.theme-card[data-cleared]::after{
+ content:"";position:absolute;right:10px;top:10px;width:30px;height:30px;
+ background:#138267;border:2px solid #fff;border-radius:50%;box-shadow:0 2px 6px #25574124;
+ pointer-events:none
+}
+.theme-card[data-cleared]::before{
+ content:"";position:absolute;z-index:1;right:19px;top:20px;width:15px;height:9px;
+ border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg);pointer-events:none
+}
+.theme-card .theme-wins{
+ display:block;margin-top:auto;padding:5px 10px;border-radius:14px;
+ color:#125e4c;background:#def7ed;font-size:.875rem;font-weight:750;line-height:1.35;
+ max-width:100%;text-wrap:balance
+}
+.theme-wins b{white-space:nowrap}
+.difficulty-picks .passed-tier{
+ display:block;width:fit-content;margin:5px auto 0;padding:3px 5px;
+ border-radius:10px;color:#125e4c;background:#dcf7ec;font-size:.875rem;
+ line-height:1.35;font-weight:750;max-width:100%;white-space:normal;text-wrap:balance
+}
+@media(max-width:520px){
+ .theme-card[data-cleared]::after{top:5px;right:5px;width:26px;height:26px}
+ .theme-card[data-cleared]::before{right:13px;top:14px;width:13px;height:8px}
+ .theme-card .theme-wins{padding:4px 6px}
+ .challenge-dialog{padding:18px 12px}
+ .difficulty-picks .passed-tier{font-size:.8125rem;padding:3px 4px}
+}
+</style></head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo">🎀</div><div><strong>Elsa Fashion World</strong><small>Học toán · Phối đồ · Tỏa sáng</small></div></div><div class="currency" id="coins"></div><div class="currency" id="stars"></div></header><nav class="nav" id="nav"></nav><main id="main"></main><footer class="footer">Elsa Fashion World · Phiên bản chơi thử · Tiến độ lưu trên trình duyệt này</footer></div><div id="toast" role="status" hidden class="toast"></div><script src="garden-questions.js"></script><script src="garden-weekly.js"></script><script src="garden-thinking.js"></script><script src="garden-visual.js"></script><script src="progression.js?v=study-56"></script><script src="master-v3/catalog.js?v=hair-52"></script><script src="master-v3/hat-v13.js"></script><script src="v15.js?v=hair-52"></script><script src="a01.js?v=winter-61"></script><script src="fit.js?v=A01-53"></script><script src="encore.js?v=58"></script><script>
+"use strict";
+const $=id=>document.getElementById(id), categories=[["dress","Váy"],["top","Áo"],["bottom","Váy / quần"],["shoes","Giày"],["bag","Túi"],["bow","Nơ / kẹp tóc"],["hair","Tóc"],["face","Khuôn mặt"],["expression","Biểu cảm"]];
+categories.push(["hat","Mũ"],["charm","Trang sức"],["wings","Cánh pha lê"],["pet","Thú cưng"],["glasses","Kính"],["wand","Đũa phép"]);
+function hatFit(hat,hair){return plan15({hat,hair}).ok}
+function proposed(i,o){
+ const n={...o},g=assets15.get(i.id)?.group;
+ if(g==="T01"||g==="T02")for(const k in n)if(["T01","T02"].includes(assets15.get(n[k])?.group))delete n[k];
+ n[i.cat]=i.id;return n
+}
+function hatConflict(i,o={}){return !compatible(i,o)}
+function hatConflictNote(i,o={}){return hatConflict(i,o)?"Hãy bỏ món không tương thích trước nhé":null}
+function masterAvatar(o={}){
+ const r=plan15(o);if(!r.ok)return "";
+ return '<svg viewBox="0 0 2048 3072" role="img" aria-label="Elsa" data-master-avatar="true">'+r.plan.map(x=>'<image width="2048" height="3072" href="'+sources15[x.pack==="V13"?"V13/"+x.file:x.file]+'" data-role="'+x.role+'" data-file="'+x.file+'" data-mask="'+x.knockout.map(m=>sources15[m]).join("|")+'"/>').join("")+'</svg>'
+}
+const migrateLook=(o={})=>{const look={...(o||{})};if(look.bow==="m_bow_tiara"){look.charm=look.bow;delete look.bow}return sanitizeLook(Object.fromEntries(Object.entries(look).filter(([cat,id])=>items.some(i=>i.id===id&&i.cat===cat))))};
+const get=id=>items.find(i=>i.id===id);
+const fitCache=new Map();
+function compatible(i,o={}){
+ if(!i)return false;
+ const n=proposed(i,o),key=JSON.stringify(n);
+ if(fitCache.has(key))return fitCache.get(key);
+ const ok=plan15(n).ok;if(fitCache.size>5000)fitCache.clear();fitCache.set(key,ok);return ok
+}
+function sanitizeLook(o={}){return {...o}}
+const themes=[{name:"Tiệc sinh nhật",emoji:"🎂",desc:"Chọn bộ đồ thật vui tươi cho bữa tiệc!",need:"dress"},{name:"Đến trường",emoji:"📚",desc:"Phối trang phục đi học thật dễ thương.",need:"separates"},{name:"Dã ngoại",emoji:"🌷",desc:"Chuẩn bị bộ đồ đi chơi công viên.",need:"any"},{name:"Lễ hội mùa xuân",emoji:"🌸",desc:"Chọn trang phục và phụ kiện để ngắm hoa.",need:"any"},{name:"Sàn diễn công chúa",emoji:"👑",desc:"Tỏa sáng với phong cách công chúa lấp lánh.",need:"dress"}];
+themes.push(
+{name:"Ngày hội thể thao",emoji:"⚽",desc:"Chọn một bộ đồ năng động cùng giày và phụ kiện yêu thích!",need:"any"},
+{name:"Mùa đông kỳ diệu",emoji:"❄️",desc:"Phối bộ đồ lấy cảm hứng từ những ngày tuyết trắng.",need:"any"},
+{name:"Nghề nghiệp mơ ước",emoji:"🚀",desc:"Sáng tạo bộ đồ cho nghề nghiệp bé yêu thích.",need:"any"},
+{name:"Thế giới cổ tích",emoji:"🦋",desc:"Chọn bộ đồ tưởng tượng dành cho chuyến phiêu lưu cổ tích.",need:"any"},
+{name:"Ngày vui ở nhà",emoji:"🧸",desc:"Chọn bộ trang phục dễ thương để vui chơi ở nhà.",need:"any"},
+{name:"Thu vàng",emoji:"🍂",desc:"Phối sắc màu ấm áp mùa thu.",need:"dress"},
+{name:"Kỳ nghỉ hè",emoji:"☀️",desc:"Trang phục đi nghỉ thật tươi sáng.",need:"dress"},
+{name:"Vũ hội ballet",emoji:"🩰",desc:"Tỏa sáng với váy múa duyên dáng.",need:"dress"},
+{name:"Giáng sinh",emoji:"🎄",desc:"Màu sắc lễ hội ấm áp.",need:"dress"},
+{name:"Lễ hội Á Đông",emoji:"🏮",desc:"Trang phục truyền thống và đèn lồng.",need:"dress"},
+{name:"Đại dương",emoji:"🐚",desc:"Tỏa sáng với sắc màu biển xanh.",need:"dress"},
+{name:"Café chanh",emoji:"🍋",desc:"Phong cách ngọt ngào, tươi sáng.",need:"dress"});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function chooseRival(theme){
+ const old=["v01","v02","v03","v04","v05","v06","v07","v08","v09","v10"][theme]||"v01";
+ return pick([ "old-"+old, "old-"+old, ...([0,2,3,4,8,9].includes(theme)?["new-mia","new-ruby"]:[]) ]);
+}
+function rivalInfo(n){
+ if(n==="new-mia")return {src:"rivals/mia.webp",name:"Mia",look:"Hoa cỏ vintage"};
+ if(n==="new-ruby")return {src:"rivals/ruby.webp",name:"Ruby",look:"Công chúa tím"};
+ if(typeof n==="string"&&/^old-v(?:0[1-9]|10)$/.test(n))return {src:"worn/"+n.slice(4)+"-complete.webp",name:"Luna",look:"Phong cách "+(themes[Number(n.slice(-2))-1]?.name||"chibi")};
+ return {src:"worn/v01-complete.webp",name:"Luna",look:"Phong cách chibi"};
+}
+const initial=()=>({coins:20,stars:0,owned:items.filter(i=>i.owned).map(i=>i.id),room:{},challenge:null,album:[],right:0,wrong:0,bySkill:{},level:50,language:"vi",lastTheme:-1});
+let state;try{state={...initial(),...JSON.parse(localStorage.getItem("elsa-fashion-v1")||"{}")}}catch{state=initial()}
+state.progress=normalizeProgress(state.progress);state.room=migrateLook(state.room);delete state.previousRoom;
+if(state.challenge){state.challenge.accountLevel=state.challenge.accountLevel||state.progress.level;state.challenge.outfit=migrateLook(state.challenge.outfit);if(state.challenge.session){let p=state.challenge.session;if(!get(p.id))state.challenge.session=null;else p.look=migrateLook(p.look)}}
+if(state.challenge?.session)resumeStudyHistory(state.challenge.accountLevel,state.challenge.session);
+state.owned=[...new Set([...(state.owned||[]).filter(id=>!!get(id)),...items.filter(i=>i.owned).map(i=>i.id)])];
+const save=()=>{try{localStorage.setItem("elsa-fashion-v1",JSON.stringify(state))}catch{};updateHeader()};
+let draft=null;
+let screen="home",cat="dress",session=null,question=null,feedback="",toastTimer,practiceCount=0,practiceActive=false,used=new Set();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Challenge styling is separate from layer compatibility and inventory ownership.
+// Entries are ranked by silhouette/occasion first, then colour, trim and motif.
+// A short list is intentional: don't recommend sandals for sports to fill a row.
+const shoeGuide=(()=>{
+ const ids={
+  pink:'m_shoe_pink_bunny',lilac:'m_shoe_lavender_princess',navy:'m_shoe_navy_school',flower:'m_shoe_mint_fairy',
+  pearl:'v7_ivory_pearl',violet:'v7_lavender_embroidery',ruby:'v7_ruby_ribbon',velvet:'v7_royal_blue_velvet',
+  jade:'v7_mint_gold',snow:'v7_snowflake_boot',ballet:'v7_rose_ballet',mint:'v7_mint_maryjane',
+  cream:'v7_cream_loafer',sport:'v7_lilac_sneaker',sea:'v7_blue_sandal',peach:'v7_peach_boot',
+  daisy:'ca1_shoes_berry',lagoon:'ca1_shoes_lagoon',star:'ca1_shoes_luna',
+  teddy:'w61_boot_teddy',holly:'w61_boot_holly',ice:'w61_boot_ice',
+  honey:'w61_heeled_honey',redBow:'w61_heeled_ruby',crystal:'w61_heeled_crystal'
+ };
+ const dresses={
+  m_dress_bunny:'pink ballet pearl',
+  m_v4_casual_easy:'mint cream sport',
+  m_v4_school_easy:'navy cream velvet',
+  m_dress_school:'navy velvet cream',
+  m_v4_birthday_advanced:'pearl honey ballet',
+  m_v4_casual_advanced:'ballet pink cream',
+  m_v4_birthday_expert:'pink pearl ballet',
+  m_v4_casual_expert:'lilac violet pearl',
+  m_v4_school_expert:'cream daisy navy',
+  m_v4_autumn_easy:'peach teddy cream',
+  m_v4_sports_easy:'sport',
+  m_v4_summer_vacation_easy:'sea lagoon mint',
+  m_v4_autumn_advanced:'peach teddy cream',
+  m_v4_sports_advanced:'sport',
+  m_v6_lemon_cafe:'pearl cream mint',
+  m_v4_autumn_expert:'ruby peach daisy',
+  m_v6_denim_cloud:'sport cream navy',
+  m_v6_rainbow_city:'mint sport cream',
+  m_v4_ballet_easy:'ballet violet',
+  m_v4_fairy_garden_easy:'flower jade mint',
+  m_v4_picnic_easy:'cream mint ballet',
+  m_v4_winter_easy:'snow ice star',
+  m_v4_ballet_advanced:'violet ballet',
+  m_v4_fairy_garden_advanced:'violet lilac pearl',
+  m_v4_picnic_advanced:'flower mint cream',
+  m_v4_winter_advanced:'snow ice crystal',
+  m_dress_mint_fairy:'flower jade lagoon',
+  m_v4_picnic_expert:'ballet pink pearl',
+  m_v4_winter_expert:'snow crystal ice',
+  m_v6_rose_diary:'ballet pink pearl',
+  m_v4_christmas_easy:'ruby holly redBow',
+  m_v4_spring_festival_easy:'ballet pearl pink',
+  m_v4_traditional_asian_easy:'pearl ballet ruby',
+  m_v6_lantern_peach:'ballet pearl ruby',
+  m_v4_christmas_advanced:'ruby holly redBow',
+  m_v6_candy_gala:'pink pearl ballet',
+  m_v6_cherry_festival:'pink ballet pearl',
+  m_v6_moon_lantern:'velvet pearl navy',
+  m_v4_christmas_expert:'ruby redBow holly',
+  m_v4_spring_festival_expert:'ballet pearl pink',
+  m_v4_traditional_asian_expert:'ruby pearl ballet',
+  m_v6_ruby_festival:'ruby redBow pearl',
+  m_v4_fantasy_kingdom_easy:'velvet star pearl',
+  m_v4_magical_adventure_easy:'star violet lilac',
+  m_v4_ocean_easy:'lagoon sea jade',
+  m_v6_cloud_sprite:'pearl violet lagoon',
+  m_v6_strawberry_sprite:'daisy pink ballet',
+  m_v4_fantasy_kingdom_advanced:'star violet velvet',
+  m_v4_magical_adventure_advanced:'star violet velvet',
+  m_v4_ocean_advanced:'lagoon jade sea',
+  m_v6_aurora_dream:'star violet lilac',
+  m_v6_pond_fairy:'jade flower lagoon',
+  m_v4_magical_adventure_expert:'star velvet violet',
+  m_v6_enchanted_orchid:'violet star lilac',
+  m_v6_moonstone_spell:'star violet pearl',
+  m_v6_sea_glass_spell:'jade lagoon pearl',
+  m_v6_sunbeam_mage:'pearl jade ballet',
+  m_v4_princess_ball_easy:'violet pearl lilac',
+  m_v6_royal_lavender:'violet lilac pearl',
+  m_v6_royal_mint:'jade pearl flower',
+  m_v6_royal_rose:'pearl ballet pink',
+  m_v6_royal_tea:'pearl honey velvet',
+  m_dress_lavender_princess:'lilac violet pearl',
+  m_v6_emerald_court:'jade pearl velvet',
+  m_v6_pearl_court:'pearl honey crystal',
+  m_v6_rose_quartz_court:'pearl ballet pink',
+  m_v6_sapphire_court:'velvet crystal pearl',
+  m_v6_amethyst_queen:'violet lilac star',
+  m_v6_coral_queen:'pearl ballet ruby',
+  m_v6_diamond_queen:'pearl crystal velvet',
+  m_v6_golden_queen:'pearl honey jade',
+  m_v6_starlight_queen:'velvet star pearl',
+  ca1_dress_berry:'daisy ruby cream',
+  ca1_dress_lagoon:'lagoon sea jade',
+  ca1_dress_luna:'star violet pearl',
+  w61_dress_cocoa:'teddy peach cream',
+  w61_dress_cranberry:'holly redBow ruby',
+  w61_dress_frost:'ice crystal snow'
+ };
+ const themes=[
+  'pink pearl ballet','navy cream velvet','mint cream sport','flower ballet daisy',
+  'pearl violet velvet jade honey crystal','sport','snow ice teddy holly crystal','cream navy',
+  'star violet flower','ballet mint sport','peach teddy cream ruby','sea lagoon mint',
+  'ballet violet','ruby holly redBow snow','ruby redBow honey pearl velvet','lagoon sea jade','pearl cream mint'
+ ];
+ const decode=s=>s.split(' ').map(k=>ids[k]);
+ const byDress=new Map(Object.entries(dresses).map(([k,v])=>[k,decode(v)]));
+ const byTheme=themes.map(decode);
+ const registered=new Set([...byDress.values()].flat());
+ return {forDress:id=>byDress.get(id)||[],forTheme:t=>byTheme[t]||[],registered};
+})();
+
+// These are visual suggestions: neither a sample dress nor sample shoes belong
+// in the saved outfit, the four required slots or the player's purchases.
+function challengeThumb(i){
+ if(!i)return "elsa/l101.webp";
+ if(i.winter61)return i.thumb;
+ return (i.cat==="dress"&&shoeGuide.forDress(i.id).length||i.cat==="shoes"&&shoeGuide.registered.has(i.id))
+  ?"style60/"+i.id+".webp":i.thumb;
+}
+function shoeContext(){
+ const d=activeDraft();
+ return d?.trialDress||d?.look.dress||state.challenge?.outfit?.dress;
+}
+function shoeMatches(dressId,theme){
+ const picks=shoeGuide.forDress(dressId);
+ if(picks.length)return picks;
+ const themed=shoeGuide.forTheme(theme),c=state.challenge;
+ if(dressId||!c||screen!=="challenge")return themed;
+ // With no confirmed dress, show the same shoe first as in the on-theme sample.
+ const sample=loanPool(theme,levelNumber(),c.accountLevel).find(i=>i.cat==="dress"&&themeFit(i,theme));
+ const preferred=shoeGuide.forDress(sample?.id)[0];
+ return preferred?[preferred,...themed.filter(id=>id!==preferred)]:themed;
+}
+function shoeOrder(list,priority){
+ const score=i=>{const n=priority.indexOf(i.id);return n<0?priority.length:n};
+ return list.sort((a,b)=>score(a)-score(b));
+}
+function challengeShoeHint(i){
+ const dress=shoeContext(),priority=shoeMatches(dress,state.challenge.theme);
+ const n=priority.indexOf(i.id);
+ if(n<0)return "Phối tự do";
+ if(!dress)return "Hợp chủ đề";
+ return n===0?"Hợp nhất với váy":"Hợp với váy";
+}
+function shoeShortcut(){
+ if(screen!=="challenge"||cat!=="dress"||activeDraft()||statePending()||sourceFilter!=="all")return "";
+ const o=outfit(),picks=shoeGuide.forDress(o.dress);
+ if(!picks.length||picks.includes(o.shoes))return "";
+ const shoe=picks.map(get).find(canWear);
+ if(!shoe)return "";
+ return '<div class="shoe-suggestion"><img src="'+challengeThumb(shoe)+'" alt="">'+
+  '<div><span>Hợp với váy đang mặc</span><strong>'+esc(shoe.name)+'</strong></div>'+
+  '<button class="secondary" data-try-shoe="'+shoe.id+'">Thử giày</button></div>';
+}
+function previewWithDress(d){
+ return d?.trialDress?{...d.look,dress:d.trialDress}:d.look;
+}
+function restoreTrial(id){
+ draft=null;
+ if(screen==="challenge"&&id&&id!==outfit().dress&&get(id)?.cat==="dress"&&canWear(get(id))){
+  previewItem(get(id));cat="dress";
+ }
+}
+
+const styleTags={m_dress_bunny:"pastel",m_dress_school:"school",m_shoe_pink_bunny:"pastel",m_shoe_lavender_princess:"pastel",m_shoe_mint_fairy:"pastel",m_shoe_navy_school:"school",m_bag_pink:"pastel",m_charm_bracelet:"any",m_bow_tiara:"pastel",m_glasses_rose:"pastel",m_pet_rabbit:"any",m_wings_pink:"pastel",m_wings_crystal:"pastel"};
+function evaluation(c){let accuracy=c.right+c.wrong?100*c.right/(c.right+c.wrong):0;
+ const pool=loanPool(c.theme,c.difficulty==="hard"?3:c.difficulty==="normal"?2:1,c.accountLevel||state.progress.level,c.shoeStyling===1||!c.status);
+ const outfit=Object.values(c.outfit).map(get).filter(Boolean);
+ const groups=[["dress","top","bottom"],["shoes"],["bag","charm","bow","glasses","wings","pet","face","expression"]];
+ const clothing=outfit.find(i=>["dress","top","bottom"].includes(i.cat)),base=styleTags[clothing?.id]||"any";
+ const matched=shoeGuide.forDress(clothing?.id);
+ const styled=c.shoeStyling===1||!c.status;
+ const relevance=groups.map(g=>{
+  const chosen=outfit.filter(i=>g.includes(i.cat));
+  if(g[0]==="shoes"&&styled){
+   const themed=shoeGuide.forTheme(c.theme);
+   return chosen.some(i=>themeFit(i,c.theme)||themed.includes(i.id)||(clothing&&themeFit(clothing,c.theme)&&matched.includes(i.id)))?1:0;
+  }
+  const options=pool.filter(i=>g.includes(i.cat)&&themeFit(i,c.theme));
+  if(!options.length)return 1;
+  return chosen.some(i=>themeFit(i,c.theme)||i.id===clothing?.approvedShoe||i.id===clothing?.approvedAccessory)?1:chosen.some(common)?0.7:0;
+ });
+ const other=outfit.filter(i=>["shoes","bag","charm","bow","glasses","wings","pet"].includes(i.cat));
+ const harmony=other.length?other.filter(i=>{
+  if(styled&&i.cat==="shoes"&&matched.length)return matched.includes(i.id);
+  return i.id===clothing?.approvedShoe||i.id===clothing?.approvedAccessory||!styleTags[i.id]||styleTags[i.id]==="any"||base==="any"||styleTags[i.id]===base;
+ }).length/other.length:1;
+ let total=60*accuracy/100+30*relevance.reduce((a,b)=>a+b,0)/3+10*harmony;
+ return {accuracy,theme:30*relevance.reduce((a,b)=>a+b,0)/3,harmony:10*harmony,total,won:total>=OPPONENT_TARGET[c.difficulty]};
+}
+const score=()=>state.challenge?.evaluation?.total??(state.challenge?evaluation(state.challenge).total:0);
+const wonMatch=c=>c?.evaluation?c.evaluation.won:(c?.status==="finished"?c.wrong<3:evaluation(c).won);
+function updateHeader(){$("coins").textContent="🪙 "+state.coins+" xu";$("stars").textContent="⭐ "+state.stars+" sao"}
+function toast(msg){$("toast").textContent=msg;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2600)}
+const navs=[["home","🏠 Trang chủ"],["room","👗 Phòng riêng"],["challenge","🏆 Challenge"],["shop","🛍️ Cửa hàng"],["journey","🌈 Hành trình"],["math","📚 Học tập"],["parent","⚙️ Phụ huynh"]];
+const DIFFICULTIES={easy:{name:"Dễ",reward:10,count:3,emoji:"🌷"},normal:{name:"Nâng cao",reward:25,count:5,emoji:"🌟"},hard:{name:"Khó",reward:50,count:7,emoji:"💎"}};
+const difficultyInfo=(d)=>DIFFICULTIES[d]||DIFFICULTIES.normal;
+// One permanent set of won difficulties per theme, across player levels.
+// The 50-look album also contains losses and room snapshots, not a win log.
+const tierKeys=Object.keys(DIFFICULTIES);
+function readThemeWins(saved){
+ const won={};
+ themes.forEach((_,i)=>{
+  const levels=saved?.[i];
+  if(!Array.isArray(levels))return;
+  const valid=tierKeys.filter(key=>levels.includes(key));
+  if(valid.length)won[i]=valid;
+ });
+ return won;
+}
+function rememberThemeWin(c){
+ if(c?.status!=="finished"||c.evaluation?.won!==true||
+    !Number.isInteger(c.theme)||!themes[c.theme]||!tierKeys.includes(c.difficulty))return;
+ const cleared=state.themeWins[c.theme]||[];
+ if(!cleared.includes(c.difficulty)){
+  state.themeWins[c.theme]=tierKeys.filter(d=>d===c.difficulty||cleared.includes(d));
+ }
+}
+state.themeWins=readThemeWins(state.themeWins);
+// Pre-V62 saves can prove the last resolved result. No rewards on migration.
+rememberThemeWin(state.challenge);
+let challengeGate=false,challengePreview=false,challengeList=true,chosenTheme=null,chosenDifficulty="normal";
+function go(s){const jump=s==="journey";if(jump)s="home";if(session){toast("Hãy tạm dừng bài toán trước nhé!");return}if(s!==screen){draft=null;shopFit=null;faceMode="sets";}if(screen==="math"&&s!=="math"){practiceActive=false;question=null}if(s==="challenge"){challengeList=true;challengeGate=false;challengePreview=false;chosenTheme=null;chosenDifficulty="normal"}else if(s!=="challenge"){challengeGate=false;challengePreview=false}screen=s;cat=s==="shop"?"all":"dress";sourceFilter="all";shopTheme="all";shopTier="all";shopRank="all";feedback="";if(s==="math"&&!practiceActive)question=null;render();if(jump){$("fashion-journey")?.scrollIntoView?.({behavior:"smooth",block:"start"})}}
+function requestChallenge(difficulty="normal"){draft=null;challengeList=true;challengeGate=false;challengePreview=false;chosenTheme=null;chosenDifficulty=difficulty;screen="challenge";render()}
+function availableThemes(l=state.progress.level){return [...new Set(items.filter(i=>i.cat==="dress"&&i.rank===rankIndex(l)+1).flatMap(i=>i.themes))]}
+function selectTheme(n){chosenTheme=Number.isInteger(n)&&n>=0&&n<themes.length?n:null;challengeList=true;challengeGate=true;render()}
+function closeReady(){challengeGate=false;challengeList=true;chosenTheme=null;render()}
+function newChallenge(difficulty="normal",promotion=false){
+ if(state.challenge?.status==="submitted"){go("challenge");focusShowcase();return}
+ 
+ difficulty=DIFFICULTIES[difficulty]?difficulty:"normal";
+ draft=null;let random=chosenTheme===null;let eligible=availableThemes();let n=random?pick(eligible.filter(t=>t!==state.lastTheme).length?eligible.filter(t=>t!==state.lastTheme):eligible):chosenTheme;state.lastTheme=n;
+ state.challenge={shoeStyling:1,rival:chooseRival(n),accountLevel:state.progress.level,promotion,difficulty,reward:difficultyInfo(difficulty).reward,theme:n,randomTheme:random,outfit:{},wrong:0,right:0,status:"ready",session:null};
+ challengeList=false;challengeGate=false;challengePreview=true;session=null;cat="dress";screen="challenge";save();render()
+}
+function previewExisting(){if(!state.challenge||!["ready","playing"].includes(state.challenge.status))return;challengeList=false;challengeGate=false;challengePreview=true;render()}
+function beginChallenge(){sourceFilter="all";let c=state.challenge;if(!c||!["ready","playing"].includes(c.status))return;c.status="playing";challengeList=false;challengeGate=false;challengePreview=false;cat="dress";save();render()}
+function icon(i){
+ if(faceSlot(i))return '<img class="master-thumb" src="'+facePath({[i.cat]:i.id})+'" alt="'+esc(i.name)+'" loading="lazy">';
+ return '<img src="'+(screen==="challenge"?challengeThumb(i):i.thumb)+'" alt="'+esc(i.name)+'" class="master-thumb" loading="lazy">';
+}
+// Keep the stored selections intact even when two old items now conflict.
+let roomUndo=state.lastRoomOutfit||null;
+function roomSelections(saved){
+ const o=migrateLook(saved);
+ if(plan15(o).ok)return o;
+ const active={};
+ // Prefer the child's actual dress, shoes and hair; omit only conflicting extras.
+ for(const k of ["dress","shoes","hair",...Object.keys(o).reverse()]){
+  if(o[k]&&!active[k]&&plan15({...active,[k]:o[k]}).ok)active[k]=o[k];
+ }
+ return active;
+}
+// The approved Master already contains its own pink outfit, hair and feet.
+// Only explicit selections or the single fitting draft may add layers in the room.
+function roomDisplay(saved){return roomSelections(saved)}
+function restorePriorLook(){
+ if(screen!=="room"||session||activeDraft()||!state.originalBackup)return;
+ const prior=migrateLook(state.originalBackup);
+ if(!Object.keys(prior).length)return;
+ roomUndo=null;delete state.lastRoomOutfit;
+ state.room=prior;delete state.originalBackup;delete state.originalMode;
+ save();render()
+}
+function changeRoomDefault(undo){
+ if(screen!=="room"||session||activeDraft())return;
+ if(undo){
+  if(!roomUndo)return;
+  state.room=roomUndo;roomUndo=null;
+  delete state.lastRoomOutfit;
+ }else{
+  if(!Object.keys(state.room).length)return;
+  roomUndo={...state.room};
+  state.lastRoomOutfit=roomUndo;
+  state.room={};
+ }
+ save();render();
+}
+function displayLook(o={}){
+ const look=migrateLook(o);
+ const challenge=screen==="challenge"&&state.challenge?.status==="playing"?state.challenge:null;
+ if(!look.dress){
+  const selected=Object.values(look).map(get).filter(Boolean);
+  const dresses=items.filter(i=>i.cat==="dress");
+  const fits=d=>selected.every(i=>compatible(i,{...look,dress:d.id}));
+  // Show a matching sample when starting with shoes. Never replace a selected dress.
+  const examples=challenge?loanPool(challenge.theme,levelNumber(),challenge.accountLevel).filter(i=>i.cat==="dress"&&themeFit(i,challenge.theme)):[];
+  const dress=(look.shoes&&examples.find(d=>shoeGuide.forDress(d.id).includes(look.shoes)&&fits(d)))||
+   examples.find(fits)||[get("m_dress_bunny"),...dresses.filter(i=>i.owned),...dresses].find(fits);
+  if(dress)look.dress=dress.id;
+  else {look.dress="m_dress_bunny";for(const k of Object.keys(look))if(!compatible(get(look[k]),look))delete look[k];}
+ }
+ if(!look.shoes){
+  const dress=get(look.dress);
+  const available=items.filter(i=>i.cat==="shoes"&&compatible(i,look));
+  const picks=challenge?shoeMatches(o.dress||(dress&&themeFit(dress,challenge.theme)?look.dress:null),challenge.theme):[];
+  const preferred=picks.map(id=>available.find(i=>i.id===id)).find(Boolean)||available.find(i=>i.id===dress?.approvedShoe&&i.owned)||available.find(i=>i.id==="v7_cream_loafer"&&i.owned)||available.find(i=>i.owned)||available.find(i=>i.id===dress?.approvedShoe)||available[0];
+  if(preferred)look.shoes=preferred.id;
+ }
+ return look;
+}
+function useMasterBase(){return screen==="room"||screen==="shop"}
+function stageLookFor(o){return useMasterBase()?roomDisplay(o):displayLook(o)}
+function avatar(o={}){return masterAvatar(stageLookFor(o));}
+// Build the entire outfit offscreen, then publish it in one paint. Never render partial PNG layers.
+const layerImages=new Map(),paintCache=new Map(),lastStagePaint=new Map();
+const originalSource=sources15[V15.master];
+
+function loadAvatarLayer(src){
+ if(layerImages.has(src))return layerImages.get(src);
+ const task=new Promise((resolve,reject)=>{
+  const img=new Image();img.onload=()=>img.naturalWidth===2048&&img.naturalHeight===3072?resolve(img):reject(Error(src));img.onerror=()=>reject(new Error("Không tải được "+src));img.src=src;
+ }).catch(e=>{layerImages.delete(src);throw e});
+ layerImages.set(src,task);while(layerImages.size>6)layerImages.delete(layerImages.keys().next().value);
+ return task;
+}
+function stage(o,name="Elsa",rival=false,actions=""){
+ const live=stageLookFor(o), layerMarkup=masterAvatar(live);
+ // Direct PNG: no composition, previous-frame cache, downsampling or filters.
+ if(useMasterBase()&&layerMarkup&&plan15(live).plan.length===1&&plan15(live).plan[0].file===V15.master){
+  return '<div class="stage room-stage" aria-busy="true"><div class="figure-box"><img class="master-placeholder" data-original-master width="2048" height="3072" alt="'+esc(name)+'" src="'+originalSource+'"></div><div class="avatar-loading" role="status">Đang tải Elsa…</div><div class="name">'+esc(name)+'</div></div>';
+ }
+ const recovery=!layerMarkup;
+ const stageLook=recovery?{}:live;
+ return '<div class="stage '+(screen==="challenge"?"show-stage":"room-stage")+'" aria-busy="true" data-look="'+esc(JSON.stringify(stageLook))+'" data-recovery="'+recovery+'"><div class="figure-box"><img class="master-placeholder" alt="" src="'+originalSource+'"><canvas data-avatar-canvas width="1024" height="1536" role="img" aria-label="'+esc(name)+'"></canvas></div><template data-avatar-source>'+(layerMarkup||masterAvatar({}))+'</template><div class="avatar-loading" role="status">Đang tải trang phục…</div><div class="name">'+esc(name)+'</div>'+actions+'</div>';
+}
+function hydrateStages(){
+ const root=$("main"); if(!root?.querySelectorAll||typeof document.createElement!=="function")return;
+ for(const img of root.querySelectorAll("img[data-original-master]")){
+  const el=img.closest(".stage"),status=el.querySelector(".avatar-loading");
+  const ready=()=>{
+   if(!el.isConnected)return;
+   el.setAttribute("aria-busy","false");
+   if(img.naturalWidth===2048&&img.naturalHeight===3072)status.hidden=true;
+   else status.innerHTML='Không tải được mẫu gốc. <button data-avatar-retry>Thử lại</button>';
+  };
+  img.onload=img.onerror=ready;if(img.complete)ready();
+ }
+ const stages=Array.from(root.querySelectorAll("canvas[data-avatar-canvas]"));
+ stages.forEach((canvas,idx)=>{
+  const el=canvas.closest(".stage"),status=el.querySelector(".avatar-loading"),placeholder=el.querySelector(".master-placeholder");
+  const look=JSON.parse(el.dataset.look),recovery=el.dataset.recovery==="true";
+  const rows=Array.from(el.querySelector("template").content.querySelectorAll("image"),im=>({role:im.getAttribute("data-role"),file:im.getAttribute("data-file"),sources:[im.getAttribute("href"),...im.getAttribute("data-mask").split("|").filter(Boolean)]}));
+  const key=JSON.stringify(rows),slot=screen+":"+idx;
+  const controls=Array.from((el.closest(".shop-fitting,.fitting-stage")||el).querySelectorAll("button[data-wear],button[data-buy],button[data-buy-face]")).filter(b=>!b.disabled);
+  const paint=(src)=>{
+   const t=canvas.getContext("2d");t.clearRect(0,0,canvas.width,canvas.height);
+   t.drawImage(src,0,0,canvas.width,canvas.height);canvas.dataset.painted="true";placeholder.hidden=true
+  };
+  const done=src=>{
+   if(!el.isConnected)return;
+   paint(src);lastStagePaint.set(slot,src);
+   while(lastStagePaint.size>3)lastStagePaint.delete(lastStagePaint.keys().next().value);
+   el.setAttribute("aria-busy","false");
+   if(recovery){status.textContent="Bộ đã lưu chưa khớp. Đang hiện mẫu gốc.";return}
+   status.hidden=true;controls.forEach(b=>b.disabled=false);if(screen==="challenge")checkShowcase()
+  };
+  controls.forEach(b=>b.disabled=true);
+  const cached=paintCache.get(key);if(cached){done(cached);return}
+  const last=lastStagePaint.get(slot);if(last)paint(last);
+  const make=(w,h)=>{let c=document.createElement("canvas");c.width=w;c.height=h;return c};
+  Promise.all([loadAvatarLayer(originalSource),rows.some(r=>r.file===V15.forearms)?loadAvatarLayer(sources15[V15.derived_foreground]):null,...rows.map(r=>Promise.all(r.sources.map(loadAvatarLayer)))]).then(([master,foreground,...imgs])=>{
+   if(!el.isConnected)return;
+   const frame=make(1024,1536),t=frame.getContext("2d");t.imageSmoothingQuality="high";
+   // Compose only once on the native grid; cache only downsampled whole frames.
+   const full=fitElsa({make,master,foreground,imgs,rows,look,manifest:V15,hats:V15H});
+   t.drawImage(full,0,0,1024,1536);full.width=0;
+   paintCache.set(key,frame);while(paintCache.size>2)paintCache.delete(paintCache.keys().next().value);
+   done(frame)
+  }).catch(e=>{
+   if(!el.isConnected)return;
+   console.warn("Elsa: layer unavailable",e);
+   el.setAttribute("aria-busy","false");
+   status.innerHTML=(last?'Giữ bộ trước. ':'Đang hiện mẫu gốc. ')+'<button data-avatar-retry>Thử tải lại</button>';
+  });
+ });
+}
+function rivalStage(n){
+ const r=rivalInfo(n);
+ return '<div class="stage show-stage"><div class="figure-box"><img class="mascot-photo rival-photo" src="'+r.src+'" alt="'+esc(r.name+' · '+r.look)+'"></div>'+
+  '<button class="avatar-loading rival-retry" data-avatar-retry hidden>Thử tải lại</button><div class="name">'+esc(r.name)+'</div></div>';
+}
+// Home portraits are independent of the avatar used in dressing rooms.
+const homePortraits=["elsa-home.webp","elsa-home-2.webp","elsa-home-3.webp","elsa-home-4.webp"];
+const homePortraitStorageKey="elsa-home-portrait-index";
+let homePortraitIndex=0;
+try{const last=sessionStorage.getItem(homePortraitStorageKey);if(last!==null&&/^\d+$/.test(last)&&Number(last)<homePortraits.length)homePortraitIndex=(Number(last)+1)%homePortraits.length;sessionStorage.setItem(homePortraitStorageKey,String(homePortraitIndex))}catch{}
+let homePortraitTimer=null;
+const homePortraitCache=homePortraits.map(src=>{const img=new Image();img.src=src;return img});
+function syncHomePortraitTimer(){
+ if(screen!=="home"||session){if(homePortraitTimer!==null){clearInterval(homePortraitTimer);homePortraitTimer=null}return}
+ if(homePortraitTimer!==null)return;
+ homePortraitTimer=setInterval(()=>{
+  const portrait=document.getElementById("home-portrait");if(!portrait||screen!=="home")return;
+  const next=(homePortraitIndex+1)%homePortraits.length;
+  const show=()=>{if(screen!=="home"||document.getElementById("home-portrait")!==portrait)return;homePortraitIndex=next;portrait.src=homePortraits[next];try{sessionStorage.setItem(homePortraitStorageKey,String(next))}catch{}};
+  if(homePortraitCache[next].complete&&homePortraitCache[next].naturalWidth)show();else homePortraitCache[next].addEventListener("load",show,{once:true});
+ },60000);
+}
+function home(){return '<section class="hero"><div class="hero-content"><div class="eyebrow">✦ Thế giới thời trang của bé ✦</div><h1>Học giỏi,<br>phối đồ xinh!</h1><p>Chọn trang phục yêu thích, chinh phục câu hỏi và tỏa sáng trong những thử thách thời trang.</p><div class="spaced"><button class="primary" data-go="room">🎀 Vào phòng riêng</button><button data-go="challenge">🏆 Thử thách</button></div></div><div class="hero-art">'+'<img id="home-portrait" class="mascot-photo home-portrait" src="'+homePortraits[homePortraitIndex]+'" alt="Elsa – nhân vật chính">'+'</div></section><div class="section-title"><h2>Hôm nay mình làm gì?</h2></div><div class="modes"><article class="mode"><div class="ico">👗</div><h3>Phòng riêng</h3><button data-go="room">Phối đồ</button></article><article class="mode"><div class="ico">🏆</div><h3>Fashion Challenge</h3><p>Tự chọn chủ đề hoặc thi đấu tự do cùng các bạn thời trang.</p><button data-go="challenge">Thi đấu</button></article><article class="mode"><div class="ico">📚</div><h3>Học viện Toán & Tiếng Việt</h3><p>Luyện toán và tiếng Việt để kiếm xu mua đồ xinh.</p><button data-go="math">Học và kiếm xu</button></article></div>'+fashionTrail(state.progress)}
+function identity(o={}){return Object.fromEntries(["hair","face","expression"].filter(k=>o[k]).map(k=>[k,o[k]]))}
+function outfit(){return screen==="challenge"?state.challenge.outfit:roomSelections(state.room)}
+function target(i){return screen==="challenge"?difficultyInfo(state.challenge?.difficulty).count:3}
+// Keep the fitting preview independent of the officially worn outfit.
+function fittingBase(i){
+ if(!i)return identity(outfit());
+ const previous=outfit();
+ const o=migrateLook(previous);
+ delete o[i.cat];
+ if(i.cat==="top"||i.cat==="bottom"){delete o.set;delete o.dress}
+ return o;
+}
+function previewItem(i){
+ if(i.cat==="set"||hatConflict(i,outfit()))return;
+ const look=fittingBase(i);
+ if(!equipItem(i,look))return;
+ // Shoes can be tried against a draft dress, but one quiz only earns one item.
+ const trial=screen==="challenge"&&i.cat==="shoes"?shoeContext():null;
+ draft={mode:screen,id:i.id,look};
+ if(trial&&trial!==look.dress&&plan15({...look,dress:trial}).ok)draft.trialDress=trial;
+}
+function activeDraft(){return draft&&draft.mode===screen?draft:null}
+function confirmWear(){const d=activeDraft();if(!d||session)return;if(screen==="challenge"&&(state.challenge?.status!=="playing"||state.challenge.session))return;
+ session={id:d.id,count:0,target:target(get(d.id)),mode:screen,look:{...d.look},trialDress:d.trialDress};
+ used=new Set();question=generate();feedback="";persistSession();render();
+ // One performance per accepted "Chọn mặc" click, even on the first item
+ // or a repeat selection. The quiz is immediately playable during the pose.
+ if(typeof ElsaEncore!=="undefined"){
+  const theme=screen==="challenge"?state.challenge.theme:itemThemes(get(d.id))[0];
+  ElsaEncore.play(document.querySelector("[data-wear-quiz]"),themes[theme]?.name||"",false);
+ }
+}
+function canPose(){
+ if(typeof ElsaEncore==="undefined"||session||activeDraft()||!["room","challenge"].includes(screen))return false;
+ if(screen==="challenge"&&(challengeList||challengeGate||challengePreview||state.challenge?.status!=="playing"||state.challenge.session))return false;
+ // Count the confirmed items, never the automatic base dress or shoes in a preview.
+ return requirementsComplete()&&plan15(outfit()).ok;
+}
+function poseForLook(){
+ if(!canPose())return;
+ const theme=screen==="challenge"?state.challenge.theme:itemThemes(get(outfit().dress)||{})[0];
+ ElsaEncore.play(document.querySelector(".fitting-stage"),themes[theme]?.name||"",false);
+}
+function finalizeWear(completed){
+ if(!completed||completed.count<completed.target)return;
+ const look=completed.look;
+ if(completed.mode==="challenge")state.challenge.outfit={...look};
+ else {roomUndo=null;delete state.lastRoomOutfit;state.room={...look}}
+ session=null;question=null;persistSession();restoreTrial(completed.trialDress);save();render();
+ toast("✨ Đã mặc "+fittingLabel(completed)+"!");
+}
+function fittingStage(){
+ const d=activeDraft();
+ const room=screen==="room",custom=room&&Object.keys(state.room).length>0;
+ const originalButton=room&&!d&&!roomUndo&&Object.keys(state.originalBackup||{}).length?'<button class="secondary restore-look" data-room-original>Mặc lại bộ trước</button>':'';
+ const restore=!room||d?"":custom?'<button class="secondary" data-room-default>Về mẫu gốc</button>':roomUndo?'<button class="secondary" data-room-undo>Hoàn tác</button>':"";
+ const preview=d?'<span class="fitting-status" aria-live="polite">Đang thử: '+esc(fittingLabel(d))+(d.trialDress?" · Váy chỉ mặc thử":"")+'</span>'+
+  '<button class="primary" data-wear>🎀 Chọn mặc</button><button class="secondary" data-discard-fit>Hủy thử</button>':'';
+ const controls=room&&(originalButton||restore)?'<div class="room-modes">'+originalButton+restore+'</div>':'';
+ const submit=room?'':'<div class="match-actions"><button class="primary" data-finish'+
+  (d||state.challenge?.session||!requirementsComplete()?' disabled':'')+'>✨ Gửi thi đấu</button>'+
+  '<button class="secondary" data-new="normal">Chọn thử thách mới</button></div>';
+ const poseButton=canPose()?'<button type="button" class="pose-button" data-encore>✦ Tạo dáng</button><span class="pose-status" role="status" data-pose-status></span>':'';
+ return '<div class="fitting-stage'+(room?'':' challenge-fit')+'">'+stage(d?previewWithDress(d):outfit(),"Elsa",false,poseButton)+
+  (preview||controls?'<div class="fitting-actions">'+preview+controls+'</div>':'')+submit+'</div>';
+}
+function equipItem(i,o){if(!compatible(i,o))return false;const n=proposed(i,o);for(const k in o)if(!(k in n))delete o[k];Object.assign(o,n);return true}
+// All four groups must be officially equipped, not merely previewed.
+const outfitCoreCategories=new Set(["dress","top","bottom","hair","shoes"]);
+function outfitRequirements(o={}){
+ const has=cat=>!!o[cat]&&get(o[cat])?.cat===cat;
+ return [
+  ["Trang phục (váy liền hoặc áo + váy/quần)",has("dress")||(has("top")&&has("bottom"))],
+  ["Tóc",has("hair")],
+  ["Giày dép",has("shoes")],
+  ["Phụ kiện (ít nhất 1)",categories.some(([cat])=>!outfitCoreCategories.has(cat)&&cat!=="set"&&has(cat))]
+ ];
+}
+function currentRequirements(){return outfitRequirements(outfit())}
+function requirementsComplete(){return currentRequirements().every(([,ok])=>ok)}
+function requirementsMarkup(){
+ return '<div class="requirements" aria-live="polite">'+currentRequirements().map(([label,ok])=>'<span class="req '+(ok?"done":"")+'">'+(ok?"✓ ":"○ ")+label+'</span>').join("")+'</div>';
+}
+function tier(i){return i.tier||(/^v(?:1[1-9]|20)$/.test(i.id)?2:1)}
+function levelNumber(){return state.challenge?.difficulty==="hard"?3:state.challenge?.difficulty==="normal"?2:1}
+const owns=i=>state.owned.includes(i.id);
+const itemThemes=i=>Array.isArray(i.themes)?i.themes:Number.isInteger(i.theme)?[i.theme]:[];
+const themeFit=(i,t)=>itemThemes(i).includes(t);
+const common=i=>itemThemes(i).length===0;
+function loanPool(t,level,accountLevel=state.progress.level,styled=true){
+ const rank=rankIndex(accountLevel)+1, minimum=[0,6,9,12][level];
+ // Cumulative tiers. Current/previous ranks first; lend enough later-rank looks
+ // to reach the minimum without unlocking the rank or granting ownership.
+ const eligible=items.filter(i=>i.cat==="dress"&&tier(i)<=level);
+ const dresses=eligible.filter(i=>i.rank<=rank);
+ const priority=(a,b)=>Number(themeFit(b,t))-Number(themeFit(a,t))||Math.abs(a.rank-rank)-Math.abs(b.rank-rank)||tier(a)-tier(b);
+ const extra=eligible.filter(i=>i.rank>rank).sort(priority);
+ while(dresses.length<minimum&&extra.length)dresses.push(extra.shift());
+ // A theme may be unlocked by a harder dress before an easy dress appears
+ // in this rank. Lend one matching sample of the right tier, never unlock it.
+ if(styled&&!dresses.some(i=>themeFit(i,t))&&themeFit(extra[0]||{},t)&&availableThemes(accountLevel).includes(t)){
+  dresses.push(extra[0]);
+ }
+ dresses.sort(priority);
+ // At the first rank with a winter challenge, lend the seasonal looks of
+ // the active difficulty too. These previews never grant ownership.
+ if(styled&&t===6&&rank===3){
+  for(const i of eligible)if(i.winter61&&!dresses.includes(i))dresses.push(i);
+ }
+ const necessary=new Set(dresses.flatMap(i=>[i.approvedShoe,i.approvedAccessory]));
+ if(styled){
+  for(const dress of dresses)necessary.add(shoeGuide.forDress(dress.id)[0]);
+  necessary.add(shoeGuide.forTheme(t)[0]);
+ }
+ const other=items.filter(i=>i.cat!=="dress"&&i.cat!=="set"&&(necessary.has(i.id)||tier(i)<=level));
+ // Lend all available faces in Challenge without changing ownership.
+ for(const i of items)if(i.cat==="face"&&!other.includes(i))other.push(i);
+ return [...dresses,...other];
+}
+function challengePool(){
+ const pool=loanPool(state.challenge?.theme,levelNumber(),state.challenge?.accountLevel||state.progress.level);
+ // A higher-rank dress already owned by this child must have its pair too.
+ // Keep all pair loans local to the challenge, never the shop or room.
+ if(screen==="challenge"&&state.challenge?.status==="playing"){
+  for(const id of [...shoeGuide.forDress(shoeContext()),state.challenge.outfit?.shoes]){
+   const shoe=get(id);
+   if(shoe?.cat==="shoes"&&!pool.includes(shoe))pool.push(shoe);
+  }
+ }
+ return pool;
+}
+function canWear(i){if(!i||i.cat==="set")return false;const o=outfit();if(!compatible(i,o))return false;return screen==="challenge"?owns(i)||challengePool().some(x=>x.id===i.id):owns(i)}
+let sourceFilter="all",shopTheme="all",shopTier="all",shopRank="all",shopFit=null;
+function inventory(){
+ let list=items.filter(i=>i.cat!=="set");
+ if(screen==="room"){const o=outfit();return list.filter(owns).sort((a,b)=>Number(compatible(b,o))-Number(compatible(a,o)))}
+ if(screen==="challenge"){
+  // Incompatible owned/loan pieces stay visible, disabled by wardrobe().
+  const loanIds=new Set(challengePool().map(i=>i.id));
+  return list.filter(i=>owns(i)||loanIds.has(i.id)).filter(i=>sourceFilter==="all"||(sourceFilter==="owned"?owns(i):!owns(i))).sort((a,b)=>Number(themeFit(b,state.challenge?.theme))-Number(themeFit(a,state.challenge?.theme))||Number(common(b))-Number(common(a))||tier(a)-tier(b));
+ }
+ if(screen==="shop")return list.filter(i=>(shopTheme==="all"||(shopTheme==="common"?common(i):themeFit(i,Number(shopTheme))))&&(shopTier==="all"||tier(i)===Number(shopTier))&&(shopRank==="all"||i.rank===Number(shopRank)||((i.v7||i.v8)&&items.some(d=>d.cat==="dress"&&d.rank===Number(shopRank)&&i.compatibleDresses.includes(d.id)&&(common(i)||itemThemes(d).some(t=>themeFit(i,t))))))).sort((a,b)=>tier(a)-tier(b));
+ return list;
+}
+function displayedItems(){
+ const list=inventory().filter(i=>cat==="all"||i.cat===cat||(cat==="face"&&faceSlot(i)));
+ return screen==="challenge"&&cat==="shoes"?shoeOrder(list,shoeMatches(shoeContext(),state.challenge.theme)):list;
+}
+// The two owned IDs stay independent. Only their fitting draft, quiz and
+// navigation are shared, so earlier saves and paused lessons need no migration.
+const faceSlot=i=>i?.cat==="face"||i?.cat==="expression";
+const faceItems=o=>[get(o?.face),get(o?.expression)].filter(faceSlot);
+const facePath=o=>"faces59/tiles/"+(o.face||"m_face_original")+"--"+(o.expression||"base")+".webp";
+const fittingLabel=d=>faceSlot(get(d.id))?faceItems(d.look).map(i=>i.name).join(" · "):get(d.id).name;
+let faceMode="sets";
+const faceCombos=[
+ ["Ngọc lục bảo","m_face_emerald","m_expr_happy"],
+ ["Má đào dịu dàng","m_face_blush","m_expression_gentle_smile"],
+ ["Nháy mắt tinh nghịch","m_face_original","m_expression_wink"],
+ ["Nụ cười trong veo","m_face_original","m_expr_happy"],
+ ["Mắt ngọc tinh nghịch","m_face_emerald","m_expression_wink"],
+ ["Má đào rạng rỡ","m_face_blush","m_expr_happy"],
+ ["Hôn gió","ca1_face_berry","ca1_expression_kiss"],
+ ["Cúc nhỏ tò mò","ca2_face_daisy","m_expression_curious"],
+ ["Kẹo ngọt","ca2_face_bonbon","m_expression_blowing_kiss"],
+ ["Cỏ bốn lá","ca2_face_clover","m_expression_happy_smile"],
+ ["Hoa đào vui vẻ","ca2_face_sakura","m_expression_closed_eye_laugh"],
+ ["Điều kỳ diệu","ca1_face_lagoon","ca1_expression_wonder"],
+ ["Công chúa tuyết","ca2_face_frost","m_expression_surprised"],
+ ["Anh đào hớn hở","ca2_face_cherry","m_expression_excited_laugh"],
+ ["Bí mật đại dương","ca2_face_shell","m_expression_thinking"],
+ ["Giọt lệ pha lê","ca1_face_luna","ca1_expression_grateful"],
+ ["Đêm trăng","ca2_face_moon","m_expression_sad"],
+ ["Bướm mộng mơ","ca2_face_iris","m_expression_wink"],
+ ["Ước sao băng","ca2_face_cosmos","m_expression_surprised_o"]
+].map(([name,face,expression])=>({name,face,expression}));
+function previewFace(parts){
+ const shop=screen==="shop",current=shop?shopFit:activeDraft();
+ if(session||!["shop","room","challenge"].includes(screen))return;
+ if(screen==="challenge"&&(challengeList||challengeGate||challengePreview||state.challenge?.status!=="playing"||state.challenge.session)){
+  toast("Tiếp tục hoặc hủy bài đang dở trước nhé!");return;
+ }
+ if(!parts.length||parts.some(i=>!faceSlot(i)||(!shop&&!canWear(i))))return;
+ // Only accumulate within a face draft; a dress still waiting for its own quiz cannot slip through.
+ const base=shop?current?.look||shopBase():faceSlot(get(current?.id))?current.look:outfit();
+ const look={...base};
+ for(const i of parts)look[i.cat]=i.id;
+ if(!plan15(look).ok){toast("Mẫu này chưa phù hợp với bộ đồ đang thử.");return}
+ const id=parts.at(-1).id;
+ if(shop)shopFit={id,look,adjusted:false};
+ else draft={mode:screen,id,look};
+ render();
+}
+function faceShopOffer(o){
+ const due=faceItems(o).filter(i=>!owns(i)),sum=due.reduce((s,i)=>s+i.price,0);
+ return {due,sum};
+}
+function buyFaceSet(){
+ if(screen!=="shop"||!faceSlot(get(shopFit?.id)))return;
+ const {due,sum}=faceShopOffer(shopFit.look);
+ if(!due.length||sum>state.coins||!plan15(shopFit.look).ok)return;
+ state.coins-=sum;state.owned.push(...due.map(i=>i.id));save();render();
+ toast("Đã mua "+due.map(i=>i.name).join(" và ")+"!");
+}
+function shopFaceButton(){
+ const {due,sum}=faceShopOffer(shopFit.look);
+ const label=!due.length?"✓ Đã sở hữu":state.coins<sum?"Chưa đủ xu · "+sum+" xu":(due.length>1?"Mua cả hai":"Mua "+esc(due[0].name))+" · "+sum+" xu";
+ return '<button class="primary" data-buy-face '+(!due.length||state.coins<sum?'disabled':'')+'>'+label+'</button>';
+}
+function facePicker(){
+ const shop=screen==="shop",list=displayedItems(),allowed=new Set(list.map(i=>i.id));
+ const base=shop?shopFit?.look||{}:outfit(),d=shop?shopFit:activeDraft();
+ const trying=faceSlot(get(d?.id)),current=trying?d.look:base;
+ const sets=faceCombos.filter(p=>allowed.has(p.face)&&allowed.has(p.expression));
+ const modes=[["sets","Mẫu có sẵn",sets],["face","Mắt & trang điểm",list.filter(i=>i.cat==="face")],["expression","Biểu cảm",list.filter(i=>i.cat==="expression")]].filter(m=>m[2].length);
+ if(!modes.length)return '<p class="notice">Chưa có mẫu phù hợp. Bé thử đổi bộ lọc nhé!</p>';
+ const [mode,,choices]=modes.find(([k])=>k===faceMode)||modes[0];
+ const tabs=modes.map(([k,label])=>'<button type="button" data-face-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+label+'</button>').join("");
+ const cards=choices.map(p=>{
+  const preset=mode==="sets",parts=preset?faceItems(p):[p],o=preset?p:{...current,[mode]:p.id};
+  const selected=parts.every(i=>i.id===current[i.cat]);
+  const missing=parts.filter(i=>!owns(i)),cost=missing.reduce((a,i)=>a+i.price,0);
+  let hint="";
+  if(shop)hint=missing.length?(preset?cost+" xu":""):"Đã sở hữu";
+  if(screen==="challenge"){
+   const source=missing.length?"Mượn thi đấu":"Đồ của bé";
+   hint=parts.some(i=>themeFit(i,state.challenge.theme))?"✓ Hợp chủ đề · "+source:source;
+  }
+  // Always show open eyes on the makeup palette, even during a closed-eye smile.
+  const tile=facePath(mode==="face"?{face:p.id}:o);
+  const attr=preset?'data-face-set="'+faceCombos.indexOf(p)+'"':(shop?'data-shop-try':'data-item')+'="'+p.id+'"';
+  const label=esc(p.name),detail=preset?esc(parts.map(i=>i.name).join(" · ")):label;
+  return '<div class="face-choice"><button type="button" class="face-card" '+attr+' aria-pressed="'+selected+'" title="'+detail+'">'+
+    '<img loading="lazy" width="228" height="228" src="'+tile+'" alt=""><strong>'+label+'</strong>'+
+    (hint?'<span>'+hint+'</span>':'')+'</button>'+
+    (shop&&!preset&&!owns(p)?'<button class="secondary face-buy" data-buy="'+p.id+'" '+(state.coins<p.price?'disabled':'')+' aria-label="Mua '+label+' · '+p.price+' xu">Mua · '+p.price+' xu</button>':'')+'</div>';
+ }).join("");
+ const remove=!shop&&!trying&&!statePending()?["face","expression"].filter(k=>base[k]).map(k=>'<button class="small secondary" data-remove="'+k+'">Bỏ '+(k==="face"?"trang điểm":"biểu cảm")+'</button>').join(""):"";
+ const mini=trying?'<div class="face-mobile"><img src="'+facePath(current)+'" width="60" height="60" alt=""><span>'+esc(fittingLabel(d))+'</span><button type="button" class="secondary" data-face-stage>'+(shop?'Xem thử':'Xem Elsa')+'</button></div>':'';
+ return '<div class="face-studio"><div class="face-nav">'+mini+'<div class="face-modes" role="group" aria-label="Chọn khuôn mặt">'+tabs+'</div></div>'+
+  (remove?'<div class="face-remove">'+remove+'</div>':'')+'<div class="face-grid">'+cards+'</div></div>';
+}
+function statePending(){return screen==="challenge"&&state.challenge?.session}
+function faceJump(selector,onlyMobile=false){
+ if(typeof window==="undefined"||onlyMobile&&!window.matchMedia("(max-width:760px)").matches)return;
+ const el=document.querySelector(selector);
+ if(el&&(el.getBoundingClientRect().top<0||el.getBoundingClientRect().top>window.innerHeight*.44))
+  el.scrollIntoView({block:"start",behavior:"instant"});
+}
+
+const levelName=i=>["","Dễ","Nâng cao","Khó"][tier(i)]||"Dễ";
+function itemLabels(i){const ts=itemThemes(i);let hint=screen==="challenge"&&i.cat==="shoes"?challengeShoeHint(i):screen==="challenge"?(themeFit(i,state.challenge?.theme)?"✓ Hợp chủ đề":common(i)?"Phối đa năng":"Phối sáng tạo"):ts.length?ts.map(t=>themes[t]?.emoji+" "+themes[t]?.name).join(" · "):"Phối đa năng";return '<div class="item-meta"><span class="level-label">'+levelName(i)+(i.rank?' · '+esc(RANKS[i.rank-1][1]):'')+'</span><small>'+esc(hint)+'</small></div>'}
+function categoryTabs(){const list=inventory();const available=categories.filter(([id])=>id!=="expression"&&list.some(i=>id==="face"?faceSlot(i):i.cat===id));if(cat!=="all"&&!available.some(([id])=>id===cat))cat=screen==="shop"?"all":available[0]?.[0]||"all";return '<div class="tabs">'+(screen==="shop"?'<button class="small '+(cat==="all"?"active":"")+'" data-cat="all">Tất cả</button>':'')+available.map(([id,n])=>'<button class="small '+(id===cat?"active":"")+'" data-cat="'+id+'">'+n+'</button>').join("")+'</div>'}
+function sourceControls(){return '<p class="inventory-help">Bé có các món phù hợp độ khó, ưu tiên chủ đề và cấp bậc; hoặc dùng đồ đã sở hữu. Đồ mượn không được thêm vào Phòng riêng.</p><div class="tabs source-filter">'+[["all","Tất cả"],["loan","Đồ thi đấu"],["owned","Đồ của bé"]].map(([id,n])=>'<button class="small '+(sourceFilter===id?"active":"")+'" data-source="'+id+'">'+n+'</button>').join("")+'</div>'}
+function itemSource(i){return owns(i)?"Đồ của bé":"Mượn thi đấu"}
+function wardrobe(){let isC=screen==="challenge",o=outfit(),d=activeDraft();return '<div class="game-grid">'+fittingStage()+'<section class="panel"><div class="heading"><h2>'+ "Tủ đồ"+'</h2><span class="tag">'+(target()+(cat==="face"?" câu đúng / lần chọn":" câu đúng / món"))+'</span></div>'+requirementsMarkup()+(isC?sourceControls():'<p class="inventory-help">Kho sở hữu: '+state.owned.length+' món. <button class="small secondary" data-go="shop">🛍️ Mua thêm đồ</button></p>')+categoryTabs()+shoeShortcut()+(cat==="face"?facePicker():'<div class="items">'+displayedItems().map(i=>{let owned=canWear(i),hatNote=hatConflictNote(i,o),blocked=!!hatNote||(!isC&&owns(i)&&!owned),on=o[i.cat]===i.id,trying=d?.id===i.id;
+ const recommended=isC&&i.cat==="shoes"&&shoeMatches(shoeContext(),state.challenge.theme).includes(i.id);
+ return '<div class="item '+(on?"on":"")+(recommended?" shoe-pick":"")+(blocked?" incompatible":"")+'">'+icon(i)+'<strong>'+i.name+'</strong>'+itemLabels(i)+'<span class="tag">'+(trying?"Đang thử":on?"Đang mặc":blocked?(owns(i)?"Đã sở hữu":"Mượn thi đấu"):owned?itemSource(i):i.price+" xu")+'</span><button '+(blocked?'disabled title="'+esc(hatNote||"Thử đổi váy hoặc tóc trước nhé")+'"':!owned?'data-go="shop"':'data-item="'+i.id+'"')+' class="'+(owned?"primary":"secondary")+'">'+(blocked?(hatNote?"Chưa phù hợp":"Đổi váy / tóc"):owned?"Chọn":"Đến shop")+'</button>'+(hatNote?'<small class="hat-fit-note">'+esc(hatNote)+'</small>':'')+(on?'<button class="small secondary" data-remove="'+i.cat+'">Bỏ món</button>':'<span class="empty-remove" aria-hidden="true"></span>')+'</div>'}).join("")+(!displayedItems().length?'<p class="notice">Chưa có món phù hợp trong mục này. Hãy chọn bộ lọc khác.</p>':'')+'</div>')+(!isC?'<div class="spaced"><button class="primary" data-go="challenge">🏆 Vào Challenge</button></div>':'')+'</section></div>'}
+function winLabel(){return state.language==="en"?"Win":"Chiến thắng"}
+function themeCard(t,i){
+ const cleared=state.themeWins[i]||[];
+ const sample=items.find(x=>x.cat==="dress"&&x.rank===rankIndex(state.progress.level)+1&&themeFit(x,i));
+ const names=state.language==="en"?{easy:"Easy",normal:"Advanced",hard:"Hard"}:null;
+ const status=cleared.length===tierKeys.length?
+  (names?"Win · All 3 levels":"Chiến thắng cả 3 mức"):
+  winLabel()+": "+cleared.map(d=>'<b>'+(names?.[d]||DIFFICULTIES[d].name)+'</b>').join(" · ");
+ return '<button class="theme-card" data-theme="'+i+'"'+(cleared.length?' data-cleared="'+cleared.length+'"':'')+'>'+
+  '<img src="'+challengeThumb(sample)+'" alt="" loading="lazy">'+
+  '<span><strong>'+t.emoji+' '+esc(t.name)+'</strong><small>'+esc(t.desc)+'</small></span>'+
+  (cleared.length?'<span class="theme-wins">'+status+'</span>':'')+'</button>';
+}
+function difficultyButton([key,d]){
+ const passed=chosenTheme!==null&&state.themeWins[chosenTheme]?.includes(key);
+ const selected=chosenDifficulty===key;
+ return '<button aria-pressed="'+selected+'" class="'+(selected?"active":"")+'" data-difficulty="'+key+'">'+
+  d.emoji+' '+d.name+'<br><strong>'+d.reward+' xu</strong><br><small>'+d.count+' câu/món</small>'+
+  (passed?'<span class="passed-tier">✓ '+winLabel()+'</span>':'')+'</button>';
+}
+function challenge(){
+ let c=state.challenge;
+ if(c?.status==="submitted")return result();
+ if(challengeList||challengeGate||!c){
+ const existing=c&&["ready","playing"].includes(c.status);
+ const list=progressMarkup(state.progress)+'<section class="panel theme-panel"><div class="theme-list-head"><div><div class="eyebrow">FASHION CHALLENGE</div><h1>Chọn chủ đề thi đấu</h1></div><button class="primary free-play" data-theme="free">🎲 Thi đấu tự do</button></div><div class="theme-grid">'+themes.map((t,i)=>availableThemes().includes(i)?themeCard(t,i):"").join("")+'</div>'+(existing?'<div class="spaced"><button class="secondary" data-existing>▶ Tiếp tục thử thách trước</button></div>':'')+'</section>';
+ if(!challengeGate)return list;
+ return list+'<div class="challenge-overlay"><section class="challenge-dialog" role="dialog" aria-modal="true" aria-labelledby="ready-title"><div class="ready-icon"><img src="stickers/cheer.webp" alt="Elsa cổ vũ"></div><h2 id="ready-title">Bé đã sẵn sàng chưa?</h2><p><strong>'+(chosenTheme===null?"🎲 Thi đấu tự do":themes[chosenTheme].emoji+" "+esc(themes[chosenTheme].name))+'</strong></p><p>Chọn mức độ thử thách nhé! Bài tư duy chuyên sâu dành cho mức Khó từ level 26.</p><p>Toán trong phạm vi '+(state.progress.level>=26?"50 (Dễ/Nâng cao), đến 100 (Khó)":"50")+'.</p><div class="difficulty-picks">'+Object.entries(DIFFICULTIES).map(difficultyButton).join("")+'</div>'+(existing?'<p class="notice">Bé còn trận trước. Chọn sẵn sàng để bắt đầu trận mới, hoặc tiếp tục trận cũ.</p><button class="secondary" data-existing>Tiếp tục trận trước</button>':'')+'<button class="primary ready-yes" data-ready>Yes! Bé sẵn sàng!</button><button class="secondary" data-close-ready>Chưa, chọn lại chủ đề</button></section></div>';
+ }
+ if(c.status==="finished")return result();
+ if(challengePreview||c.status==="ready"){
+ let t=themes[c.theme];return '<section class="panel challenge-reveal"><div class="eyebrow">'+(c.promotion?"THI THĂNG HẠNG · ":"")+'CHỦ ĐỀ CHALLENGE CỦA BÉ</div><div class="theme-emoji">'+t.emoji+'</div><h1>'+t.name+'</h1><p>'+t.desc+'</p><div class="reward-box"><span>Nếu chiến thắng, bé nhận được</span><strong>🪙 '+c.reward+' xu</strong></div><div class="challenge-rules"><span>✨ Chọn đủ Trang phục, Tóc, Giày dép và ít nhất một Phụ kiện!</span></div><p>Độ khó: '+difficultyInfo(c.difficulty).name+' · '+difficultyInfo(c.difficulty).count+' câu đúng/món · Toán đến '+(c.difficulty==="hard"&&(c.accountLevel||state.progress.level)>=26?100:50)+'</p><div class="spaced" style="justify-content:center"><button class="primary ready-yes" data-begin>'+(c.status==="playing"?"Tiếp tục":"Bắt đầu")+'</button><button class="secondary" data-go="room">Về phòng riêng</button></div></section>';
+ }
+ let t=themes[c.theme];return '<div class="heading"><h2>'+t.emoji+' '+t.name+'</h2><span class="tag">'+(c.randomTheme===false?"Chủ đề đã chọn":"Chủ đề ngẫu nhiên")+'</span></div><div class="scorebar"><div>🎀 Elsa</div><p>'+t.desc+'<br><strong>Thưởng thắng: 🪙 '+(c.reward||25)+' xu · '+difficultyInfo(c.difficulty).name+'</strong></p><div class="rival-summary"><img src="'+rivalInfo(c.rival).src+'" alt=""><span>'+esc(rivalInfo(c.rival).name)+'</span></div></div>'+wardrobe()}
+// The submitted outfit is frozen. The reveal is the only transition that scores a round.
+function submitOutfit(){
+ const c=state.challenge;
+ if(screen!=="challenge"||challengeList||challengePreview||challengeGate||c?.status!=="playing"||
+    activeDraft()||session||c.session||!requirementsComplete()||!plan15(c.outfit).ok)return;
+ c.status="submitted";
+ save();render();focusShowcase();
+}
+function focusShowcase(){
+ const el=document.querySelector(".showcase");
+ if(!el)return;
+ el.querySelector("h1")?.focus({preventScroll:true});
+ el.scrollIntoView({block:"start"});
+}
+// Measure the already-composited sprite, never individual pieces of the outfit.
+// A common visible height and baseline remove transparent padding from the comparison.
+const visibleBounds=new WeakMap();
+function silhouette(art){
+ if(visibleBounds.has(art))return visibleBounds.get(art);
+ const w=art.naturalWidth||art.width,h=art.naturalHeight||art.height;
+ const surface=art.naturalWidth?document.createElement("canvas"):art;
+ if(surface!==art){
+  surface.width=w;surface.height=h;
+  surface.getContext('2d').drawImage(art,0,0);
+ }
+ const pixels=surface.getContext("2d").getImageData(0,0,w,h).data;
+ let top=h,bottom=0,left=w,right=0,centralTop=h;
+ // Ignore faint shadows and isolated transparent-border noise.
+ for(let y=0;y<h;y++){
+  let a=w,b=0,n=0,nearCenter=0;
+  for(let x=0,idx=(y*w)*4+3;x<w;x++,idx+=4){
+   if(pixels[idx]<52)continue;
+   if(centralTop===h&&Math.abs(x-w/2)<w*.065)nearCenter++;
+   if(!n)a=x;
+   b=x+1;n++;
+  }
+  if(n<Math.ceil(w*.005))continue;
+  if(nearCenter>=Math.ceil(w*.005))centralTop=Math.min(centralTop,y);
+  top=Math.min(top,y);bottom=y+1;left=Math.min(left,a);right=Math.max(right,b);
+ }
+ if(surface!==art)surface.width=0;
+ const height=bottom-top;
+ const bounds=height>h/2?{scale:h/height,offset:-100*top/h,ratio:2*Math.max(w/2-left,right-w/2)/height}:
+                         {scale:1,offset:0,ratio:w/h};
+ // A high side bun or tilted bow need not leave the prize floating over the centre.
+ bounds.gap=centralTop<h&&height>0?Math.min(4,100*(centralTop-top)/height):0;
+ visibleBounds.set(art,bounds);
+ return bounds;
+}
+function levelRunway(arena,player,rival){
+ const actors=[player,rival],bounds=actors.map(silhouette);
+ const widthRatio=Math.max(...bounds.map(b=>b.ratio));
+ const row=arena.querySelector(".contestants");
+ // Shrink both equally on a narrow screen if a wide skirt or wings require it.
+ row.style.setProperty("--pair-limit",(43/widthRatio)+"cqw");
+ actors.forEach((art,i)=>{
+  art.style.setProperty("--art-height",(100*bounds[i].scale)+"%");
+  art.style.setProperty("--art-top",bounds[i].offset+"%");
+  art.closest(".walker").style.setProperty("--hair-gap",bounds[i].gap+"%");
+ });
+}
+function checkShowcase(){
+ const arena=document.querySelector(".showcase");
+ if(!arena)return;
+ const other=arena.querySelector(".rival-photo"),btn=arena.querySelector("[data-reveal]");
+ if(!other)return;
+ const ready=()=>{
+  const player=arena.querySelector('[data-avatar-canvas][data-painted="true"]');
+  if(!other.complete||!other.naturalWidth||!player||!arena.querySelector('.stage[aria-busy="false"][data-recovery="false"]'))return;
+  if(!arena.dataset.aligned){
+   try{levelRunway(arena,player,other);arena.dataset.aligned="true"}
+   catch{ /* Retain the same-size contained frames if pixel reads are unavailable. */ }
+  }
+  if(btn)btn.disabled=false;
+ };
+ const retry=()=>{arena.querySelector(".rival-retry").hidden=false;if(btn)btn.disabled=true};
+ other.onload=ready;other.onerror=retry;
+ if(other.complete&&!other.naturalWidth)retry();else ready();
+}
+function revealResult(){
+ const c=state.challenge;
+ if(screen!=="challenge"||c?.status!=="submitted"||session||document.querySelector("[data-reveal]")?.disabled)return;
+ challengeList=false;challengePreview=false;challengeGate=false;
+ c.evaluation=evaluation(c);c.status="finished";
+ const w=wonMatch(c);
+ rememberThemeWin(c);
+ state.stars+=w?3:1;
+ const advance=recordMatch(state.progress,c,w,c.evaluation.accuracy);
+ c.xpAward=advance.xp;c.promoted=advance.promoted;
+ if(w)state.coins+=c.reward||25;
+ addAlbum(themes[c.theme].name,c.outfit);
+ save();render();focusShowcase();
+ // Keep the illuminated catwalk visible before the dialog. Never reopen it on return.
+ const arena=document.querySelector(".showcase");
+ const showAward=()=>{
+  if(arena?.isConnected&&screen==="challenge"&&state.challenge===c&&c.status==="finished")openWinPopup(c);
+ };
+ if(typeof ElsaEncore!=="undefined")ElsaEncore.play(arena,themes[c.theme]?.name||"",true,showAward);
+ else setTimeout(showAward,1900);
+}
+function award(){
+ const sparks=[[12,21],[76,8],[5,59],[86,39],[14,81],[80,77]].map(([x,y],j)=>
+  '<i style="left:'+x+'%;top:'+y+'%;--delay:'+(j*.13)+'s">✦</i>').join("");
+ return '<img class="prize-crown" src="master-v3/v8_crowns_gold-thumb.webp" alt="Vương miện chiến thắng">'+
+  '<span class="prize-sparks" aria-hidden="true">'+sparks+'</span>';
+}
+function matchRewards(c){
+ return wonMatch(c)?'🪙 +'+(c.reward||25)+' xu · ⭐ +3'+(c.xpAward?' · ✨ +'+c.xpAward+' XP':''):'⭐ +1 sao cho Elsa';
+}
+function result(){
+ const c=state.challenge,t=themes[c.theme],r=rivalInfo(c.rival);
+ const done=c.status==="finished",elsaWins=done&&wonMatch(c);
+ const winner=elsaWins?'Elsa':esc(r.name);
+ const walker=(art,win)=>'<div class="walker'+(win?' is-winner':'')+'">'+art+(win?award():'')+'</div>';
+ const actions=done?
+  '<div class="match-summary">'+c.right+' câu đúng · '+c.wrong+' câu sai<strong>'+matchRewards(c)+(c.promoted?' · 🌈 Thăng hạng thành công!':'')+'</strong></div>'+
+  '<div class="after-match"><button class="primary" data-new="'+esc(c.difficulty)+'">Chọn thử thách mới</button><button class="secondary" data-go="home">Trang chủ</button></div>'+progressMarkup(state.progress):
+  '<button type="button" class="primary reveal" data-reveal disabled>Xem kết quả</button>';
+ return '<section class="panel showcase" aria-labelledby="show-title">'+
+  '<p class="match-theme">'+t.emoji+' '+esc(t.name)+'</p>'+
+  '<h1 id="show-title" tabindex="-1" aria-live="polite">'+(done?winner+' chiến thắng!':'Sàn diễn thời trang')+'</h1>'+
+  '<div class="contestants">'+walker(stage(c.outfit,"Elsa"),elsaWins)+walker(rivalStage(c.rival),done&&!elsaWins)+'</div>'+
+  actions+'</section>';
+}
+function openWinPopup(c){
+ const w=wonMatch(c),r=rivalInfo(c.rival);
+ const dialog=document.createElement("dialog");dialog.className="win-dialog";dialog.setAttribute("aria-labelledby","win-title");
+ const colors=["#e66b9f","#c39ae9","#e5b54d","#f794bb","#8bcfc0"];
+ const confetti=Array.from({length:34},(_,i)=>'<span style="--x:'+((i*37)%100)+'%;--color:'+colors[i%5]+';--size:'+(12+i%5*4)+'px;--duration:'+(2.4+i%6*.22)+'s;--delay:'+(i%9*.12)+'s;--drift:'+((i%7-3)*22)+'px">'+["✦","♡","★","●","✧"][i%5]+'</span>').join("");
+ const art=w?'<img class="win-art" src="stickers/celebrate.webp" alt="Elsa vui mừng">':'<img class="win-art rival-art" src="'+r.src+'" alt="'+esc(r.name)+'">';
+ const message=w?'Bé đã giúp Elsa tỏa sáng trên sàn diễn!':'Elsa đã hoàn thành phần thi. Cùng thử sức lần nữa nhé!';
+ dialog.innerHTML='<div class="win-confetti" aria-hidden="true">'+confetti+'</div><div class="win-content">'+
+  '<div class="win-sparkles" aria-hidden="true">✦ ★ ✦</div>'+art+
+  '<h2 id="win-title">Chúc mừng '+(w?'Elsa':esc(r.name))+'!</h2><p>'+message+'</p>'+
+  '<div class="win-reward">'+matchRewards(c)+'</div><button type="button" class="primary" autofocus>Xem lại trang phục</button></div>';
+ document.body.append(dialog);
+ dialog.querySelector("button").addEventListener("click",()=>dialog.close());
+ dialog.addEventListener("close",()=>{dialog.remove();document.querySelector(".showcase [data-new]")?.focus({preventScroll:true})},{once:true});
+ dialog.showModal();
+}
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=rnd(0,i);[b[i],b[j]]=[b[j],b[i]]}return b}
+function numericOptions(ans,max=50){
+ const n=Number(ans),others=[];
+ for(let delta=-8;delta<=8;delta++)if(delta&&n+delta>=0&&n+delta<=max)others.push(String(n+delta));
+ return shuffle([String(ans),...shuffle(others).slice(0,3)]);
+}
+function genMath(level){const max=50;let a,b,c,d,ans,label,skill,options=null;const easy=level==="easy",hard=level==="hard";const k=pick(easy?[0,1,2,3,4,5,6,15,16]:hard?[7,8,9,10,11,12,13,14,17,18]:[0,1,2,3,4,5,6,9,10,15,16]);let visual=null;
+ if(k===0||k===1){let add=k===0,carry=easy?false:!!rnd(0,1);do{a=rnd(1,49);b=rnd(1,add?50-a:a)}while((add?a%10+b%10>=10:a%10<b%10)!==carry);ans=add?a+b:a-b;label=a+(add?" + ":" − ")+b+" = ?";skill=add?(carry?"Cộng có nhớ":"Cộng không nhớ"):(carry?"Trừ có nhớ":"Trừ không nhớ")}
+ else if(k===2){a=rnd(1,48);b=rnd(1,50-a);ans=b;label=a+" + □ = "+(a+b);skill="Tìm số còn thiếu"}
+ else if(k===3){a=rnd(2,50);b=rnd(1,a);ans=b;label=a+" − □ = "+(a-b);skill="Tìm số còn thiếu"}
+ else if(k===4){a=rnd(11,50);ans=a%10;label="Số "+a+" có mấy đơn vị?";skill="Chục và đơn vị"}
+ else if(k===5){a=rnd(2,49);b=rnd(1,a-1);ans=a-b;label="Tách số "+a+" thành "+b+" và số nào?";skill="Tách số"}
+ else if(k===6){a=rnd(1,50);b=rnd(1,50);ans=a===b?"=":a<b?"<":">";label=a+"  □  "+b;skill="So sánh";options=["<","=",">"]}
+ else if(k===7){a=rnd(1,35);b=rnd(1,50-a);c=rnd(1,a+b);ans=a+b-c;label=a+" + "+b+" − "+c+" = ?";skill="Tính ba số"}
+ else if(k===8){a=rnd(2,50);b=rnd(1,a);c=rnd(1,50-a+b);ans=a-b+c;label=a+" − "+b+" + "+c+" = ?";skill="Tính ba số"}
+ else if(k===9){a=rnd(1,49);b=rnd(1,50-a);c=rnd(1,50);d=rnd(0,c);ans=a+b===c-d?"=":a+b<c-d?"<":">";label=a+" + "+b+"  □  "+c+" − "+d;skill="So sánh hai phép tính";options=["<","=",">"]}
+ else if(k===10){a=rnd(1,24);b=rnd(1,50-a);ans=a+b;label="Elsa có "+a+" chiếc nơ. Mia tặng thêm "+b+" chiếc. Elsa có tất cả bao nhiêu chiếc nơ?";skill="Toán có lời văn"}
+ else if(k===11){a=rnd(12,49);b=rnd(1,a);c=rnd(1,50-a+b);ans=a-b+c;label="Elsa có "+a+" xu, mua đồ hết "+b+" xu rồi được thưởng "+c+" xu. Elsa còn bao nhiêu xu?";skill="Toán hai bước"}
+ else if(k===12){a=rnd(10,40);b=rnd(1,50-a);c=rnd(1,a+b);ans=a+b-c;label=a+" + "+b+" = "+c+" + □";skill="Cân bằng hai vế"}
+ else if(k===13){a=rnd(1,12);b=rnd(2,8);ans=a+3*b;label="Điền số tiếp theo: "+a+", "+(a+b)+", "+(a+2*b)+", □";skill="Quy luật dãy số"}
+ else if(k===14){a=rnd(10,30);b=rnd(1,Math.min(a,50-a));ans=a+b;label="Tìm số lớn hơn "+a+" đúng "+b+" đơn vị.";skill="Số bí mật"}
+ else if(k===15){a=rnd(3,9);b=rnd(2,7);ans=a;label="Đếm số hình tròn màu hồng.";skill="Đếm hình";visual={kind:"pieces",circles:a,squares:b,halves:0}}
+ else if(k===16){a=rnd(1,44);ans=a+2;label="Số nào còn thiếu trên tia số?";skill="Tia số";visual={kind:"line",start:a,step:1}}
+ else if(k===17){a=rnd(3,8);b=rnd(2,6);ans=a+b;label="Có tất cả bao nhiêu miếng ghép rời nhau (cả miếng tròn và miếng bán nguyệt)?";skill="Đếm miếng ghép";visual={kind:"pieces",circles:a,squares:0,halves:b}}
+ else {a=rnd(12,48);b=rnd(1,a);ans=a-b;label="Đặt tính theo cột dọc: kết quả là bao nhiêu?";skill="Đặt tính";visual={kind:"vertical",a,b,op:"−"}}
+ return {label,ans:String(ans),options:options?shuffle(options):numericOptions(ans,max),skill:"Toán · "+skill,visual}}
+function generate(){const d=screen==="challenge"?state.challenge.difficulty:"normal";let l=screen==="challenge"?(state.challenge.accountLevel||state.progress.level):state.progress.level;
+ return nextLessonQuestion(l,d,used);}
+function startItem(id){if(screen==="challenge"&&(challengeList||challengeGate||challengePreview||state.challenge?.status!=="playing"||state.challenge.session))return;let i=get(id);if(!i||!canWear(i)||session)return;if(faceSlot(i))return previewFace([i]);previewItem(i);render()}
+function persistSession(){if(screen==="challenge"&&state.challenge?.status==="playing"){state.challenge.session=session?{...session,question,used:[...used]}:null;save()}}
+function resume(){let p=state.challenge?.session;if(!p)return;let i=get(p.id);if(!i)return;if(i.cat==="hat"&&!hatFit(i.id,p.look?.hair||state.challenge.outfit.hair)){toast("Mũ đang thử chưa hợp kiểu tóc. Hủy chọn món rồi thử mũ khác nhé!");return;}previewItem(i);const look=p.look||draft.look;draft={id:p.id,mode:"challenge",look,trialDress:p.trialDress};session={id:p.id,count:p.count,target:p.target||target(i),mode:"challenge",look,trialDress:p.trialDress};if(session.count>=session.target){finalizeWear(session);return}used=new Set(p.used||[]);question=p.question;if(!question?.label||!question.options?.map(String).includes(String(question.ans))||(question.advanced&&!question.id&&question.source!=="elsa-numbers")||(!question.advanced&&!(question.week>=3)))question=generate();persistSession();feedback="";render()}
+function questionVisual(q){const v=q.visual;if(!v)return "";if(v.kind==="garden")return gardenQuestionVisual(q);if(v.kind==="pieces"){return '<div class="math-pieces" role="img" aria-label="Các miếng ghép rời nhau">'+Array.from({length:v.circles},()=>'<span class="piece circle"></span>').join("")+Array.from({length:v.squares},()=>'<span class="piece square"></span>').join("")+Array.from({length:v.halves},()=>'<span class="piece half"></span>').join("")+'</div>'}if(v.kind==="line")return '<div class="numberline">'+Array.from({length:5},(_,j)=>'<span>'+ esc(v.values?.[j]??(j===2?"□":v.start+j*v.step))+'</span>').join("")+'</div>';if(v.kind==="vertical")return '<div class="vertical-math"><div>'+v.a+'</div><div>'+v.op+' '+v.b+'</div><div>?</div></div>';return ""}
+function quiz(){
+ return '<div class="game-grid"'+(session?' data-wear-quiz':'')+'>'+stage(session?previewWithDress(session):state.room)+'<section class="panel">'+quizPanel()+'</section></div>';
+}
+function quizPanel(){let i=session?get(session.id):null,count=session?session.count:practiceCount,limit=session?session.target:5;const word=question.label.length>45||String(question.skill).startsWith("Tiếng Việt"),wide=question.options.some(a=>String(a).length>15),sticker=feedback.startsWith("✨")?"celebrate":feedback?"cheer":"think";return '<div class="heading"><h2>'+(i?esc(fittingLabel(session)):"Học viện Toán & Tiếng Việt")+'</h2><span class="tag">'+count+'/'+limit+' câu đúng</span></div>'+(screen==="challenge"?'<div class="scorebar">Elsa đang thi đấu ✨</div>':'')+'<div class="progress">'+Array.from({length:limit},(_,j)=>'<span class="'+(j<count?"ok":"")+'"></span>').join("")+'</div><div class="quiz"><img class="quiz-sticker" src="stickers/'+sticker+'.webp" alt="Elsa"><p>'+esc(question.skill)+'</p>'+(question.passage?'<div class="reading-passage">'+esc(question.passage)+'</div>':'')+'<div class="question '+(word?"word-question":"")+'">'+esc(question.label)+'</div>'+questionVisual(question)+'<div class="answers '+(wide?"word-answers":"")+'">'+question.options.map((a,j)=>'<button data-answer="'+j+'">'+esc(a)+'</button>').join("")+'</div><div class="feedback" aria-live="polite">'+esc(feedback)+'</div></div><div class="spaced"><button class="secondary" data-pause>Tạm dừng</button></div>'}
+function answer(v){if(!question||(!session&&!practiceActive))return;const correct=String(v)===String(question.ans);let sk=state.bySkill[question.skill]||{right:0,wrong:0};sk[correct?"right":"wrong"]++;state.bySkill[question.skill]=sk;state[correct?"right":"wrong"]++;if(session&&session.mode==="challenge"){state.challenge[correct?"right":"wrong"]++}if(correct){if(session)session.count++;else{practiceCount++;state.coins+=5}feedback=practiceActive&&!session?"✨ Đúng rồi! +5 xu":"✨ Chính xác!";if(session&&session.count>=session.target){finalizeWear(session);return}if(!session&&practiceCount>=5){practiceActive=false;question=null;save();render();toast("Hoàn thành 5 câu đúng!");return}}else{feedback="Đáp án là "+question.ans+". "+(question.explanation?question.explanation+" ":"")+"Thử câu khác nhé!"}
+question=generate();persistSession();save();
+ // Replace the question, not the moving character, when a child answers quickly.
+ const panel=session&&document.querySelector("[data-wear-quiz] > .panel");
+ if(panel)panel.innerHTML=quizPanel();else render();
+}
+// Shop samples live only in memory. Never modify the official outfit or ownership.
+function shopBase(){return {}} // Always start from the approved Master, never the saved outfit.
+function tryShopItem(id){
+ if(screen!=="shop"||session)return;
+ const i=get(id);if(!i)return;
+ if(faceSlot(i))return previewFace([i]);
+ const o={...(shopFit?.look||shopBase())};if(hatConflict(i,o)){toast(hatConflictNote(i,o));return;}let adjusted=false;
+
+ equipItem(i,o);
+ const full=roomDisplay(o);
+ if(full[i.cat]!==i.id)return;
+ shopFit={id,look:full,adjusted};render();
+ if(typeof window!=="undefined"&&window.matchMedia("(max-width:760px)").matches)$("shop-preview")?.scrollIntoView?.({behavior:"smooth",block:"start"});
+}
+function shopFittingStage(){
+ const i=get(shopFit?.id),owned=i&&owns(i);
+ return '<aside class="shop-fitting" id="shop-preview"><div class="shop-fitting-heading"><h2>🎀 Phòng thử đồ</h2><p>Thử miễn phí trước khi mua</p></div>'+stage(shopFit?.look||shopBase())+'<div class="fitting-actions"><span class="fitting-status" aria-live="polite">'+(i?'Đang thử: '+esc(fittingLabel(shopFit)):'Chọn một món để mặc thử')+'</span>'+(shopFit?.adjusted?'<p class="shop-fit-note">Đã phối cùng đồ tương thích để không bị lệch. Những món phối thêm chỉ để xem thử.</p>':'')+(i?(faceSlot(i)?shopFaceButton():'<button class="primary" data-buy="'+i.id+'" '+(owned||state.coins<i.price?'disabled':'')+'>'+(owned?'✓ Đã sở hữu':state.coins<i.price?'Chưa đủ xu':'🪙 Mua món này · '+i.price+' xu')+'</button>')+'<button class="secondary" data-shop-reset>↺ Hủy thử</button>':'')+'<p class="shop-fit-note">Không mất xu, không cần trả lời câu hỏi và không thay đổi trang phục trong Phòng riêng.</p></div></aside>';
+}
+function shop(){const fit=shopFit?.look||shopBase();let options='<option value="all">Tất cả chủ đề</option><option value="common">Phối đa năng</option>'+themes.map((t,j)=>'<option value="'+j+'">'+t.emoji+' '+esc(t.name)+'</option>').join("");return '<div class="game-grid shop-layout">'+shopFittingStage()+'<section class="panel shop-catalog"><div class="heading"><h2>🛍️ Cửa hàng thời trang</h2><span class="currency">🪙 '+state.coins+' xu</span></div><p class="inventory-help">Bộ sưu tập '+dressesCount+' trang phục và '+(items.length-dressesCount)+' món phối hợp đã kiểm tra, ở cả 3 cấp độ. Mua bằng xu để thêm vĩnh viễn vào Tủ đồ của bé.</p><div class="shop-filters"><label>Chủ đề <select id="shop-theme">'+options+'</select></label><label>Cấp độ <select id="shop-tier"><option value="all">Tất cả cấp độ</option><option value="1">Dễ</option><option value="2">Nâng cao</option><option value="3">Khó</option></select></label><label>Cấp bậc <select id="shop-rank"><option value="all">Tất cả cấp bậc</option>'+RANKS.map((r,i)=>'<option value="'+(i+1)+'">'+r[0]+' '+esc(r[1])+'</option>').join("")+'</select></label></div>'+categoryTabs()+(cat==="face"?facePicker():'<p class="inventory-count">'+displayedItems().length+' món phù hợp bộ lọc</p><div class="items shopitems">'+displayedItems().map(i=>{const note=hatConflictNote(i,fit);return '<div class="item '+(shopFit?.id===i.id?'on':'')+'"><button class="shop-thumb-button" data-shop-try="'+i.id+'" '+(note?'disabled title="'+esc(note)+'"':'')+' aria-label="Thử '+esc(i.name)+'">'+icon(i)+'</button><strong>'+i.name+'</strong>'+itemLabels(i)+'<span class="tag">'+i.price+' xu</span><button class="secondary shop-try" data-shop-try="'+i.id+'" '+(note?'disabled title="'+esc(note)+'"':'')+' aria-pressed="'+(shopFit?.id===i.id)+'">'+(note?'Chưa phù hợp':shopFit?.id===i.id?'✓ Đang thử':'Thử đồ')+'</button>'+(note?'<small class="hat-fit-note">'+esc(note)+'</small>':'')+'<button class="primary" data-buy="'+i.id+'" '+(owns(i)||state.coins<i.price?"disabled":"")+'>'+(owns(i)?"Đã sở hữu":state.coins<i.price?"Chưa đủ xu":"Mua đồ")+'</button></div>'}).join("")+(!displayedItems().length?'<p class="notice">Chưa có món đạt kiểm tra trong bộ lọc này. Hãy chọn chủ đề hoặc cấp độ khác.</p>':'')+'</div>')+'<div class="spaced"><button data-go="math">📚 Kiếm thêm xu</button><button data-go="challenge">🏆 Thi đấu kiếm xu</button></div></section></div>'}
+function math(){return practiceActive&&question?quiz():'<section class="hero"><div class="hero-content"><div class="eyebrow">HỌC VIỆN TOÁN & TIẾNG VIỆT</div><h1>Kiếm xu qua bài tập!</h1><p>Mỗi câu đúng nhận 5 xu. Hoàn thành 5 câu đúng để kết thúc một lượt. Sai không bị mất xu.</p><button class="primary" data-practice>✨ Bắt đầu học</button></div><div class="hero-art">'+avatar({dress:"m_dress_bunny",hair:"m_hair_original",shoes:"m_shoe_pink_bunny"})+'</div></section>'}
+function album(){return '<section class="panel"><h2>📔 Album thời trang</h2><p>Những bộ đồ xinh và kỷ niệm thi đấu của Elsa.</p><div class="album" style="margin-top:18px">'+(state.album.length?state.album.slice().reverse().map(a=>'<article class="mode" style="padding:8px">'+(Object.values(a.outfit||{}).some(id=>!get(id))?'<div class="notice">Kỷ niệm đã lưu · Trang phục cũ không còn trong tủ đồ.</div>':stage(a.outfit,"Elsa"))+'<strong>'+esc(a.title)+'</strong><p>'+esc(a.date)+' '+'</p></article>').join(""):'<div class="notice">Chưa có bộ sưu tập. Hãy phối đồ và lưu outfit nhé!</div>')+'</div><details class="elsa-photo-gallery"><summary>🎀 Bộ ảnh gốc của Elsa (26 ảnh)</summary><div class="elsa-photo-grid"><img src="elsa-original/elsa-20261209-103814.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104128.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104138.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104147.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104156.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104329.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104337.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104349.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104651.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104700.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104710.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104930.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104938.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104944.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-104952.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-105304.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-105928.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-105934.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-105947.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-105955.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-110004.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-20261209-110013.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-3.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-4.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-5.webp" alt="Hình ảnh Elsa" loading="lazy"><img src="elsa-original/elsa-6.webp" alt="Hình ảnh Elsa" loading="lazy"></div></details><details class="elsa-photo-gallery"><summary>🌟 Bộ sticker biểu cảm Elsa</summary><div class="elsa-photo-grid">'+["wave","heart","shy","cry","cheer","kiss","think","celebrate","hug",...Array.from({length:12},(_,j)=>"cry-hair-"+String(j+1).padStart(2,"0"))].map(n=>'<img src="stickers/'+n+'.webp" alt="Biểu cảm Elsa" loading="lazy">').join("")+'</div></details></section>'}
+function parent(){let total=state.right+state.wrong;return '<section class="panel"><h2>⚙️ Góc phụ huynh</h2><p>Thống kê học tập trên thiết bị này.</p><div class="stats"><div class="stat"><b>'+state.right+'</b>Câu đúng</div><div class="stat"><b>'+state.wrong+'</b>Câu sai</div><div class="stat"><b>'+(total?Math.round(state.right/total*100):0)+'%</b>Chính xác</div></div><h3>Điều chỉnh độ khó</h3><div class="spaced"><label>Phạm vi toán <select id="level"><option value="20">Trong 20</option><option value="50">Trong 50</option></select></label><label>Ngôn ngữ hướng dẫn <select id="language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></label></div><div class="section-title"><h3>Thống kê theo kỹ năng</h3></div>'+Object.entries(state.bySkill).map(([k,v])=>'<div class="notice">'+esc(k)+': '+v.right+' đúng · '+v.wrong+' sai</div>').join("")+'<p>Điểm Challenge nội bộ: 60% chính xác, 30% phù hợp chủ đề, 10% phối hài hòa; ngưỡng thắng 70/80/90. Không hiển thị điểm cho bé; Phòng riêng: 3 câu đúng. Challenge: Dễ 3, Nâng cao 5, Khó 7 câu đúng mỗi món.</p></section>'}
+function render(){if(typeof ElsaEncore!=="undefined")ElsaEncore.stop();updateHeader();$("nav").innerHTML=navs.map(([id,n])=>'<button data-go="'+id+'" class="'+(screen===id?"active":"")+'">'+n+'</button>').join("");let content;if(session)content=quiz();else if(screen==="challenge"&&!challengeList&&!challengeGate&&!challengePreview&&state.challenge?.session&&state.challenge.status==="playing")content='<div class="notice">Bé có một bài toán đang dở. <button class="small primary" data-resume>Tiếp tục</button> <button class="small secondary" data-cancel>Hủy chọn món</button></div>'+challenge();else content=({home,journey,room:wardrobe,challenge,shop,math,album,parent}[screen]||home)();$("main").innerHTML=content;hydrateStages();if(screen==="challenge"&&!session)checkShowcase();const viewport=$("trail-viewport");if(screen==="home"&&viewport?.querySelector){const zones=viewport.querySelectorAll(".trail-zone");const zone=zones[rankIndex(state.progress.level)];if(zone)viewport.scrollTop=zone.offsetTop;}syncHomePortraitTimer();if(screen==="shop"&&!session){$("shop-theme").value=shopTheme;$("shop-tier").value=shopTier;$("shop-rank").value=shopRank}if(screen==="parent"){ $("level").value=Number(state.level)===20?20:50;$("language").value=state.language }}
+function addAlbum(title,look,s){state.album.push({title,outfit:{...look},date:new Date().toLocaleDateString("vi-VN"),...(s===undefined?{}:{score:s})});if(state.album.length>50)state.album.shift()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;if(d.trailRank!==undefined){showTrailRank(Number(d.trailRank));return}if(d.go!==undefined){go(d.go);return}if(d.cat!==undefined){
+ cat=d.cat==="expression"?"face":d.cat;faceMode=d.cat==="expression"?"expression":"sets";
+ render();if(cat==="face")faceJump(".face-studio",true);return
+}
+if(d.faceMode!==undefined){
+ faceMode=d.faceMode;render();faceJump(".face-studio");
+ document.querySelector('.face-modes [aria-pressed="true"]')?.focus?.({preventScroll:true});return
+}
+if(d.faceSet!==undefined){const p=faceCombos[Number(d.faceSet)];if(p&&cat==="face")previewFace(faceItems(p));return}
+if(d.faceStage!==undefined){faceJump(screen==="shop"?"#shop-preview":".fitting-stage");return}
+if(d.buyFace!==undefined){buyFaceSet();return}
+if(d.source!==undefined&&screen==="challenge"){sourceFilter=d.source;render();return}if(d.tryShoe!==undefined&&screen==="challenge"&&!statePending()){
+ cat="shoes";startItem(d.tryShoe);faceJump(".challenge-fit",true);return
+}
+if(d.item!==undefined){if(state.challenge?.session&&screen==="challenge"){toast("Tiếp tục hoặc hủy bài đang dở trước nhé!");return}startItem(d.item);if(screen==="challenge"&&cat==="shoes")faceJump(".challenge-fit",true);return}if(d.answer!==undefined){if(question)answer(question.options[Number(d.answer)]);return}if(d.encore!==undefined){poseForLook();return}if(d.wear!==undefined){confirmWear();return}if(d.roomOriginal!==undefined){restorePriorLook();return}if(d.roomDefault!==undefined||d.roomUndo!==undefined){changeRoomDefault(d.roomUndo!==undefined);return}if(d.discardFit!==undefined){restoreTrial(activeDraft()?.trialDress);render();return}if(d.remove!==undefined){if(statePending())return;if(d.remove==="hair"&&outfit().hat&&!hatFit(outfit().hat,"m_hair_original")){toast("Bỏ mũ trước khi đổi về tóc mặc định nhé!");return}draft=null;if(screen==="room"){roomUndo=null;delete state.lastRoomOutfit;delete state.room[d.remove]}else delete outfit()[d.remove];save();render();return}if(d.avatarRetry!==undefined){render();return}if(d.shopTry!==undefined){tryShopItem(d.shopTry);return}if(d.shopReset!==undefined&&screen==="shop"){shopFit=null;render();return}if(d.buy!==undefined){let i=get(d.buy);if(i&&!state.owned.includes(i.id)&&state.coins>=i.price){state.coins-=i.price;state.owned.push(i.id);save();render();toast("Đã mua "+i.name)}return}if(d.new!==undefined||d.request!==undefined){requestChallenge(d.new||d.request||"normal");return}if(d.theme!==undefined){selectTheme(d.theme==="free"?null:Number(d.theme));return}if(d.closeReady!==undefined){closeReady();return}if(d.difficulty!==undefined){chosenDifficulty=DIFFICULTIES[d.difficulty]?d.difficulty:"normal";render();return}if(d.promotion!==undefined){if(promotionReady(state.progress)){chosenTheme=null;newChallenge("hard",true)}return}if(d.ready!==undefined){newChallenge(chosenDifficulty);return}if(d.existing!==undefined){previewExisting();return}if(d.begin!==undefined){beginChallenge();return}if(d.finish!==undefined){submitOutfit();return}if(d.reveal!==undefined){revealResult();return}if(d.saveoutfit!==undefined){if(activeDraft()||!requirementsComplete())return;addAlbum("Bộ đồ của Elsa",state.room);save();toast("Đã lưu vào album!");return}if(d.practice!==undefined){practiceActive=true;practiceCount=0;used=new Set();question=generate();feedback="";render();return}if(d.pause!==undefined){if(session){if(session.mode==="challenge")persistSession();session=null;question=null;feedback="";render();toast(screen==="challenge"?"Đã lưu bài đang dở":"Đã dừng chọn món")}else{practiceActive=false;question=null;render()}return}if(d.resume!==undefined){resume();return}if(d.cancel!==undefined){state.challenge.session=null;draft=null;save();render();return}});
+document.addEventListener("change",e=>{if(e.target.id==="shop-theme"){shopTheme=e.target.value;cat="all";render();return}if(e.target.id==="shop-rank"){shopRank=e.target.value;cat="all";render();return}if(e.target.id==="shop-tier"){shopTier=e.target.value;cat="all";render();return}if(e.target.id==="level"){state.level=Number(e.target.value);save()}if(e.target.id==="language"){state.language=e.target.value;save()}});
+render();
+</script></body></html>
