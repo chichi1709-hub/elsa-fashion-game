@@ -621,7 +621,11 @@ function displayLook(o={}){
  }
  return look;
 }
-function useMasterBase(){return screen==="room"||screen==="shop"}
+// Challenge fitting: only render the child's choices, never the theme's sample outfit.
+function useMasterBase(){
+ return screen==="room"||screen==="shop"||
+  (screen==="challenge"&&["ready","playing"].includes(state.challenge?.status));
+}
 function stageLookFor(o){return useMasterBase()?roomDisplay(o):displayLook(o)}
 function avatar(o={}){return masterAvatar(stageLookFor(o));}
 // Build the entire outfit offscreen, then publish it in one paint. Never render partial PNG layers.
@@ -679,7 +683,7 @@ function hydrateStages(){
   };
   controls.forEach(b=>b.disabled=true);
   const cached=paintCache.get(key);if(cached){done(cached);return}
-  const last=lastStagePaint.get(slot);if(last)paint(last);
+  const last=lastStagePaint.get(slot);if(last&&screen!=="challenge")paint(last);
   const make=(w,h)=>{let c=document.createElement("canvas");c.width=w;c.height=h;return c};
   Promise.all([loadAvatarLayer(originalSource),rows.some(r=>r.file===V15.forearms)?loadAvatarLayer(sources15[V15.derived_foreground]):null,...rows.map(r=>Promise.all(r.sources.map(loadAvatarLayer)))]).then(([master,foreground,...imgs])=>{
    if(!el.isConnected)return;
