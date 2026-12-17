@@ -268,6 +268,16 @@ button.trail-stop{height:62px;width:62px}.rank-stars{display:flex;justify-conten
 .star-grid td{border:2px solid #ad6393;text-align:center;width:clamp(30px,8vw,42px);height:clamp(30px,8vw,42px);font-size:clamp(16px,4vw,21px);padding:0}
 .difficulty-picks button{white-space:normal;overflow-wrap:anywhere}
 .feedback{height:auto;overflow-wrap:anywhere}
+.clock69{position:relative;width:min(190px,100%);aspect-ratio:1;margin:14px auto 20px;background:white;border-radius:50%;border:5px solid #ae76cd;box-shadow:0 4px 0 #ebd4f2;color:#45234e}
+.clock69 b{position:absolute;transform:translate(-50%,-50%);font:bold 17px/1 system-ui}
+.clock69 i{position:absolute;display:block;bottom:50%;left:50%;transform-origin:50% 100%;border-radius:8px}
+.clock69 .tick{width:1px;height:49%;background:linear-gradient(#a68faf 5%,transparent 5%)}
+.clock69 .major{width:3px;margin-left:-1.5px;background:linear-gradient(#694377 9%,transparent 9%)}
+.clock69 .hour{width:8px;margin-left:-4px;height:24%;background:#842a9d}
+.clock69 .minute{width:4px;margin-left:-2px;height:32%;background:#006f9b}
+.clock69:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#41214b;width:13px;height:13px}
+.quiz:has(.clock69) .quiz-sticker{display:none}
+.quiz:has(.clock69) .answers button{font-size:clamp(16px,2vw,21px);padding:8px}
 </style></head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo">🎀</div><div><strong>Elsa Fashion World</strong><small>Học toán · Phối đồ · Tỏa sáng</small></div></div><div class="currency" id="coins"></div><div class="currency" id="stars"></div></header><nav class="nav" id="nav"></nav><main id="main"></main><footer class="footer">Elsa Fashion World · Phiên bản chơi thử · Tiến độ lưu trên trình duyệt này</footer></div><div id="toast" role="status" hidden class="toast"></div><script src="garden-questions.js"></script><script src="garden-weekly.js"></script><script src="garden-thinking.js"></script><script src="garden-visual.js"></script><script src="progression.js?v=study-68"></script><script src="master-v3/catalog.js?v=hair-52"></script><script src="master-v3/hat-v13.js"></script><script src="v15.js?v=hair-52"></script><script src="a01.js?v=winter-61"></script><script src="fit.js?v=A01-53"></script><script src="encore.js?v=58"></script><script>
 "use strict";
 const $=id=>document.getElementById(id), categories=[["dress","Váy"],["top","Áo"],["bottom","Váy / quần"],["shoes","Giày"],["bag","Túi"],["bow","Nơ / kẹp tóc"],["hair","Tóc"],["face","Khuôn mặt"],["expression","Biểu cảm"]];
@@ -1174,12 +1184,68 @@ function genMath(level){const max=50;let a,b,c,d,ans,label,skill,options=null;co
  else if(k===17){a=rnd(3,8);b=rnd(2,6);ans=a+b;label="Có tất cả bao nhiêu miếng ghép rời nhau (cả miếng tròn và miếng bán nguyệt)?";skill="Đếm miếng ghép";visual={kind:"pieces",circles:a,squares:0,halves:b}}
  else {a=rnd(12,48);b=rnd(1,a);ans=a-b;label="Đặt tính theo cột dọc: kết quả là bao nhiêu?";skill="Đặt tính";visual={kind:"vertical",a,b,op:"−"}}
  return {label,ans:String(ans),options:options?shuffle(options):numericOptions(ans,max),skill:"Toán · "+skill,visual}}
+function dial69(v){
+ const {hour,minute}=v;
+ const dots=Array.from({length:60},(_,i)=>'<i class="'+(i%5?'tick':'tick major')+'" style="transform:rotate('+6*i+'deg)"></i>').join('');
+ const nums=Array.from({length:12},(_,i)=>{
+  const a=i*Math.PI/6;
+  return '<b style="left:'+(50+38*Math.sin(a))+'%;top:'+(50-38*Math.cos(a))+'%">'+(i||12)+'</b>';
+ }).join('');
+ const description='Kim ngắn '+(minute?'nằm giữa số '+hour+' và '+(hour%12+1):'chỉ số '+hour)+', kim dài chỉ số '+(minute/5||12);
+ return '<div class="clock69" role="img" aria-label="'+description+'">'+dots+nums+
+ '<i class="hour" style="transform:rotate('+(hour%12*30+minute/2)+'deg)"></i><i class="minute" style="transform:rotate('+minute*6+'deg)"></i></div>';
+}
+function timeText69(t){
+ const h=Math.floor(t/60),m=t%60;
+ return [h?h+' giờ':'',m?m+' phút':''].filter(Boolean).join(' ');
+}
+function timeTask69(l,easy,index){
+ let ans,options,explanation,label,visual;
+ if(easy){
+  const hour=index%12+1,minute=[0,30,15,45][Math.floor(index/12)];
+  const fmt=(h,m)=>timeText69(h*60+m);
+  ans=fmt(hour,minute);
+  options=shuffle([ans,fmt(hour%12+1,minute),fmt(hour,(minute+30)%60),fmt(hour,(minute+15)%60)]);
+  label='Đồng hồ chỉ mấy giờ?';
+  visual={kind:'clock69',hour,minute};
+  explanation='Kim ngắn màu tím chỉ giờ. Kim dài màu xanh chỉ số '+(minute/5||12)+', tức là '+minute+' phút.';
+ }else{
+  const events=['Buổi biểu diễn','Buổi tập múa','Buổi chiếu phim','Buổi học vẽ','Buổi tham quan','Buổi sinh hoạt','Buổi tập nhạc','Hội thi kể chuyện'];
+  const start=360+15*Math.floor(index/12),duration=45+15*(index%12),end=start+duration;
+  const stamp=t=>Math.floor(t/60)+'h'+String(t%60).padStart(2,'0');
+  const next=start+60-start%60;
+  label=events[(Math.floor(index/12)+index)%events.length]+' bắt đầu lúc '+stamp(start)+', kết thúc lúc '+stamp(end)+' cùng ngày. Hỏi hoạt động này kéo dài bao lâu?';
+  ans=timeText69(duration);
+  options=shuffle([duration,...shuffle([duration-15,duration+15,duration+30,duration+60,...(duration>60?[duration-60]:[])]).slice(0,3)].map(timeText69));
+  explanation=next>=end?'Từ '+stamp(start)+' đến '+stamp(end)+' là '+ans+'.':'Từ '+stamp(start)+' đến '+stamp(next)+' là '+timeText69(next-start)+', rồi thêm '+timeText69(end-next)+'.';
+ }
+ const family=easy?'Xem đồng hồ':'Tính thời gian';
+ return {family,subject:'Toán',skill:'Toán · '+family,week:weeklyCeiling(l),label,visual,ans,options,explanation,source:'time69'};
+}
+function challenge69(l,d,used){
+ if(d==='hard'||used.size%3===2)return challengeLesson(l,d,used);
+ const h=readLessonHistory(l),key='time69_'+d,n=h.next[key]||0;
+ h.next[key]=n+1;
+ // One time problem per six math turns. Never displace a language question.
+ if(n%6===1){
+  const easy=d==='easy',count=easy?48:48*12;
+  const order=easy?[...shuffle(Array.from({length:24},(_,j)=>j)),...shuffle(Array.from({length:24},(_,j)=>j+24))]:shuffle(Array.from({length:count},(_,j)=>j));
+  if(!easy&&l===1&&n===1)order.unshift(126);
+  for(const index of order){
+   const q=timeTask69(l,easy,index),token=lessonToken(lessonIdentity(q));
+   if(h.seen.has(token))continue;
+   noteStudyTurn(h,q,token);used.add(token+'|#family:Toán:'+q.family);
+   writeLessonHistory(l,h);return q;
+  }
+ }
+ return challengeLesson(l,d,used);
+}
 function generate(){const d=screen==="challenge"?state.challenge.difficulty:"normal";let l=screen==="challenge"?(state.challenge.accountLevel||state.progress.level):state.progress.level;
- return screen==="challenge"?challengeLesson(l,d,used):nextLessonQuestion(l,d,used);}
+ return screen==="challenge"?challenge69(l,d,used):nextLessonQuestion(l,d,used);}
 function startItem(id){if(screen==="challenge"&&(challengeList||challengeGate||challengePreview||state.challenge?.status!=="playing"||state.challenge.session))return;let i=get(id);if(!i||!canWear(i)||session)return;if(faceSlot(i))return previewFace([i]);previewItem(i);render()}
 function persistSession(){if(screen==="challenge"&&state.challenge?.status==="playing"){state.challenge.session=session?{...session,question,used:[...used]}:null;save()}}
 function resume(){let p=state.challenge?.session;if(!p)return;let i=get(p.id);if(!i)return;if(i.cat==="hat"&&!hatFit(i.id,p.look?.hair||state.challenge.outfit.hair)){toast("Mũ đang thử chưa hợp kiểu tóc. Hủy chọn món rồi thử mũ khác nhé!");return;}previewItem(i);const look=p.look||draft.look;draft={id:p.id,mode:"challenge",look};session={...draft,count:p.count,target:target(i)};if(session.count>=session.target){finalizeWear(session);return}used=new Set(p.used||[]);question=p.question;if(!question?.label||!question.options?.map(String).includes(String(question.ans))||(question.advanced&&!question.id&&question.source!=="elsa-numbers")||(!question.advanced&&!(question.week>=3)))question=generate();persistSession();feedback="";render()}
-function questionVisual(q){const v=q.visual;if(!v)return "";if(v.kind==="starGrid")return '<table class="star-grid" aria-label="Bảng dữ kiện"><tbody>'+v.rows.map(row=>'<tr>'+row.map(cell=>'<td>'+esc(String(cell))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';if(v.kind==="garden")return gardenQuestionVisual(q);if(v.kind==="pieces"){return '<div class="math-pieces" role="img" aria-label="Các miếng ghép rời nhau">'+Array.from({length:v.circles},()=>'<span class="piece circle"></span>').join("")+Array.from({length:v.squares},()=>'<span class="piece square"></span>').join("")+Array.from({length:v.halves},()=>'<span class="piece half"></span>').join("")+'</div>'}if(v.kind==="line")return '<div class="numberline">'+Array.from({length:5},(_,j)=>'<span>'+ esc(v.values?.[j]??(j===2?"□":v.start+j*v.step))+'</span>').join("")+'</div>';if(v.kind==="vertical")return '<div class="vertical-math"><div>'+v.a+'</div><div>'+v.op+' '+v.b+'</div><div>?</div></div>';return ""}
+function questionVisual(q){const v=q.visual;if(!v)return "";if(v.kind==="clock69")return dial69(v);if(v.kind==="starGrid")return '<table class="star-grid" aria-label="Bảng dữ kiện"><tbody>'+v.rows.map(row=>'<tr>'+row.map(cell=>'<td>'+esc(String(cell))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';if(v.kind==="garden")return gardenQuestionVisual(q);if(v.kind==="pieces"){return '<div class="math-pieces" role="img" aria-label="Các miếng ghép rời nhau">'+Array.from({length:v.circles},()=>'<span class="piece circle"></span>').join("")+Array.from({length:v.squares},()=>'<span class="piece square"></span>').join("")+Array.from({length:v.halves},()=>'<span class="piece half"></span>').join("")+'</div>'}if(v.kind==="line")return '<div class="numberline">'+Array.from({length:5},(_,j)=>'<span>'+ esc(v.values?.[j]??(j===2?"□":v.start+j*v.step))+'</span>').join("")+'</div>';if(v.kind==="vertical")return '<div class="vertical-math"><div>'+v.a+'</div><div>'+v.op+' '+v.b+'</div><div>?</div></div>';return ""}
 function quiz(){
  return '<div class="game-grid"'+(session?' data-wear-quiz':'')+'>'+stage(session?session.look:state.room)+'<section class="panel">'+quizPanel()+'</section></div>';
 }
