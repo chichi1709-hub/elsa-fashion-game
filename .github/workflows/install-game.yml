@@ -1,0 +1,130 @@
+name: Install the verified game once
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/install-game.yml']
+permissions:
+  contents: write
+jobs:
+  game:
+    if: github.repository_id == '1500124103' && github.event.before == 'feef8a40910f1fc876decccd25729ef37a6f87eb'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify the game-only archive
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q -b main
+          git config --local credential.https://github.com.helper '!gh auth git-credential'
+          git remote add origin https://github.com/chichi1709-hub/elsa-fashion-game.git
+          git fetch -q --no-tags origin refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout -q --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 'feef8a40910f1fc876decccd25729ef37a6f87eb'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/install-game.yml'
+          python3 - <<'PY'
+          import subprocess, hashlib, json, base64, os
+          parts = """
+          3c037be765402d62b5d2adf58d123b6e403a3224
+          59266a7945fa4a6ac8718145629c139d90ea1527
+          7d1a3d5cbbd8d2e48876aac9ddffdb329b1a5a78
+          9472fbf7cfc489538acd220378483be94f24bc2d
+          1e13886a87bf43d4a644bd68b3789113f5d0a12a
+          a6ec5af4c690b2b9133ea9961a94dc1adac776c1
+          7b21292fb86ae7a6ed4528fe1ec163b9750dc7a8
+          10eb08e27755736e361ba3ddd710afed4bc5b066
+          4fc6901950c3869163a7277c81d6f331d49a1f62
+          decee2762adaaf5f124c8ec11a803a17f2676a22
+          f3c216973ed9ed76d0fceb8443aa4a9b13127462
+          40e0e431bc92e6296f1e6eb47d198eaecb43554b
+          523a69a00d786bc7b7c5fab153bb0d4e24ecd03b
+          17478213edc9113f351f442448bf227c9610ab29
+          e056221aaab379a98ca3a865ec6c54895db0796f
+          c933e335f656fc5e211a28da604a3d5ca64da326
+          792adabb9469f68339357546a643d02869660a51
+          fdfafb699a8a1642584ad6d8f7a01083c85d1bd3
+          427001c0a35c6c904c955d4bd7c9085e00c86e7b
+          b4dca8f0082988b00411149d811e5139d3741cd1
+          1ed4da65f2bc013c441a08e895253094544fd33a
+          c23eb7b2d50df855a052ac5911594fd9c497536d
+          32b0007d369fa5ae1a2630e5ed2c57b0956ebeed
+          0ea2becfa74fec3e3a6d98fe6604d5d91ebdffde
+          f1af12442d62541b89b7ec189e8363082500e4b0
+          5c3c1c2f2105cc317cf90d5211d88129ab7083ce
+          b008006b4b04de1cf1c6c249477412ebc8962fbf
+          e992a8a804c3e3256c2536b0ca455fcdb504047e
+          fbbce2848850ba77c198101c8af521e242e786bd
+          632f7384a4856ff686904748b19f8907662ce63b
+          cde472bbf07232e7c8eb4d51845038fb940ea4a8
+          4b4de8fd0ddc9aae266b34ed397ccddc2cc3cf7a
+          e693cc2069af41ff59f1aec2a8a0e7a40f60def5
+          83b40d19da627660050b9b3ff7e11df25d899e31
+          c4d4a2e8e1961506c076b3500d99f58d86e95d77
+          f636f3fe138fb639e24f12cbfa97c3a335141fb7
+          fe5ce85b08b755fbc9ecf503c6eb83594f5293fa
+          77bb157e58dffdfbaf3f028569b6f3fe81cf0262
+          5d3f64fb7e628fe67163b837a8f7e2adee4811bb
+          7cb05a31d56152717c628b58d45a07add82031dd
+          808afd5d8247bd6c88fcef5ad62483b188568e98
+          dad317d7e805ccaac86c612e7a94a529f17d158d
+          134e932978aba9fdb56b172a6c00a2d9c664c6fa
+          0678056e6362a512b0edd4c780a5c4eec9c9581e
+          8d91ab227ff46d64601542640116f304d1e00a33
+          30cd722d2cf04113a300b101b8062d2e09ddc2a8
+          df2910002579a41e22f1f224267d952a85f6381b
+          4f7c167d01ffa17481d682aaac813e6c9068c0b0
+          a6cde0ed1113be07d9ad4000361894340cc94f83
+          8b461ed3adcd7751d23146375f9a51097fe04dde
+          b9ee8fcb188995c55b3cf940af6380cbd63b74c0
+          9fc65073d61e466f6ca9eccb4d734a45760ba1a9
+          fa933d50186f2697c431c5d3ca21fc575fe080d0
+          9b4e7c4b6bd6c5835f254f58f0290f4bd1e20e49
+          """.split()
+          with open(os.environ["RUNNER_TEMP"]+"/game.bundle","wb") as out:
+              for sha in parts:
+                  payload=json.loads(subprocess.check_output(['gh','api','repos/chichi1709-hub/elsa-fashion-game/git/blobs/'+sha]))
+                  assert payload['encoding']=='base64' and payload['sha']==sha
+                  out.write(base64.b64decode(payload['content']))
+          PY
+          cd "$RUNNER_TEMP"
+          echo "71287884ec9f41643ac71cae5ecf7fb38ae6afcb8e0570a1032aa2135b29c738  game.bundle" | sha256sum -c -
+      - name: Validate site files and test the game
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch -q --no-tags "$RUNNER_TEMP/game.bundle" refs/heads/main
+          test "$(git rev-parse FETCH_HEAD^{tree})" = 4f6b24ecd49eac32debbb8d65a3491fe1ce3a2e8
+          git read-tree FETCH_HEAD
+          test "$(git ls-files | wc -l)" -eq 1783
+          mkdir -p "$RUNNER_TEMP/site/elsa-fashion-game"
+          git checkout-index -a --prefix="$RUNNER_TEMP/site/elsa-fashion-game/"
+          python3 -m http.server 8743 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" > "$RUNNER_TEMP/web.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          url=http://127.0.0.1:8743/elsa-fashion-game/
+          curl --fail --retry 5 --retry-connrefused --silent "$url" | cmp - "$RUNNER_TEMP/site/elsa-fashion-game/index.html"
+          for size in 390,844 1280,840; do
+            timeout 45 google-chrome --headless --no-first-run --disable-background-networking --window-size="$size" --user-data-dir="$(mktemp -d)" --virtual-time-budget=2500 --dump-dom "$url" > "$RUNNER_TEMP/render.html"
+            python3 - "$RUNNER_TEMP/render.html" <<'PY'
+          import sys
+          from pathlib import Path
+          page=Path(sys.argv[1]).read_text().split('<body',1)[1].split('<script',1)[0]
+          assert page.split('<nav',1)[1].split('</nav>',1)[0].count('data-go=')==7 and 'class="hero"' in page
+          print("Verified home and 7 tabs")
+          PY
+          done
+      - name: Publish the game to main and remove this installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git write-tree)" = 4f6b24ecd49eac32debbb8d65a3491fe1ce3a2e8
+          git add -- README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          target=$(git commit-tree "$(git write-tree)" -p "$GITHUB_SHA" -m 'Publish only verified V63 game assets')
+          git push origin "$target:refs/heads/main"
