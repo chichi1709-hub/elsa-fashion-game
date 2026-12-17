@@ -109,7 +109,7 @@ const LESSONS=[
   "Tổng hợp tiếng Việt"
  ],
  [
-  "Cộng trừ, quy luật số và lời văn · Khó đến 100",
+  "Cộng trừ, quy luật số và lời văn · Triển vọng: số đến 100 từ cấp 26",
   "Đọc hiểu và từ vựng"
  ],
  [
@@ -149,7 +149,7 @@ const LESSONS=[
   "Tổng hợp tiếng Việt"
  ],
  [
-  "Tổng hợp trong 50, ba số · Khó đến 100",
+  "Tổng hợp trong 50, ba số · Triển vọng: số đến 100 từ cấp 26",
   "Đọc hiểu và dùng từ"
  ],
  [
@@ -157,7 +157,7 @@ const LESSONS=[
   "Chính tả và suy luận"
  ],
  [
-  "Tổng hợp nhiều dạng · Khó đến 100",
+  "Tổng hợp nhiều dạng · Triển vọng: số đến 100 từ cấp 26",
   "Đọc hiểu và câu"
  ],
  [
@@ -177,7 +177,7 @@ const rankIndex=l=>Math.floor((l-1)/RANK_SIZE);
 function promotionReady(p){return !p.completed&&p.level%RANK_SIZE===0&&p.xp>=100&&p.advancedWins>=2&&p.recent.length===3&&p.recent.reduce((a,b)=>a+b,0)/3>=80}
 function recordMatch(p,c,won,accuracy){p.recent=[...p.recent,accuracy].slice(-3);if(!won||p.completed)return {xp:0,promoted:false};if(c.difficulty!=="easy")p.advancedWins++;let gained=XP_AWARDS[c.difficulty]||45;if(c.promotion){if(p.level%RANK_SIZE===0){p.promotions++;p.advancedWins=0;p.recent=[];p.xp=0;if(p.level===MAX_LEVEL){p.completed=true;p.xp=100;}else p.level++;return {xp:gained,promoted:true}}}
 p.xp+=gained;if(p.level%RANK_SIZE===0)p.xp=Math.min(100,p.xp);else if(p.xp>=100){p.level++;p.xp-=100}return {xp:gained,promoted:false}}
-function progressMarkup(p,full=false){let r=RANKS[rankIndex(p.level)],l=LESSONS[p.level-1];return '<section class="panel rank-panel" style="--rank:'+r[3]+'"><div class="rank-head"><span class="rank-medal">'+r[0]+'</span><div><div class="eyebrow">'+r[2]+'</div><h2>'+r[1]+' · Cấp '+p.level+'/'+MAX_LEVEL+'</h2><p>'+l[0]+' · '+l[1]+'</p></div></div><div class="rank-xp"><span style="width:'+p.xp+'%"></span></div><p>'+p.xp+'/100 XP'+(p.completed?' · 🏆 Hoàn thành hành trình':'')+'</p>'+(p.level%RANK_SIZE===0&&!p.completed?'<div class="notice">Thi thăng hạng: '+(p.xp>=100?'✓':'○')+' 100 XP · '+(p.advancedWins>=2?'✓':'○')+' '+Math.min(2,p.advancedWins)+'/2 trận Nâng cao hoặc Khó thắng · '+(p.recent.length===3&&p.recent.reduce((a,b)=>a+b,0)/3>=80?'✓':'○')+' 3 trận gần nhất trung bình ≥80%'+(promotionReady(p)?'<br><button class="primary" data-promotion>✨ Thi thăng hạng</button>':'')+'</div>':'')+(full?'<div class="rank-map">'+RANKS.map((g,i)=>'<details '+(rankIndex(p.level)===i?'open':'')+'><summary>'+g[0]+' '+g[1]+' · '+(i*RANK_SIZE+1)+'–'+(i*RANK_SIZE+RANK_SIZE)+' '+(i<rankIndex(p.level)||p.completed?'✓':i>rankIndex(p.level)?'🔒':'')+'</summary>'+LESSONS.slice(i*RANK_SIZE,i*RANK_SIZE+RANK_SIZE).map((x,j)=>{let n=i*RANK_SIZE+j+1;return '<div class="lesson '+(n===p.level?'current':'')+'"><b>'+(n<p.level||p.completed?'✓':n>p.level?'🔒':'★')+' '+n+'</b><span>'+x[0]+'<small>'+x[1]+'</small></span></div>'}).join('')+'</details>').join('')+'</div>':'<button class="secondary" data-go="journey">Xem lộ trình 40 level</button>')+'</section>'}
+function progressMarkup(p,full=false){let r=RANKS[rankIndex(p.level)],l=LESSONS[p.level-1];return '<section class="panel rank-panel" style="--rank:'+r[3]+'"><div class="rank-head"><span class="rank-medal">'+r[0]+'</span><div><div class="eyebrow">'+r[2]+'</div><h2>'+r[1]+' · Cấp '+p.level+'/'+MAX_LEVEL+'</h2><p>'+l[0]+' · '+l[1]+'</p></div></div><div class="rank-xp"><span style="width:'+p.xp+'%"></span></div><p>'+p.xp+'/100 XP'+(p.completed?' · 🏆 Hoàn thành hành trình':'')+'</p>'+(p.level%RANK_SIZE===0&&!p.completed?'<div class="notice">Thi thăng hạng: '+(p.xp>=100?'✓':'○')+' 100 XP · '+(p.advancedWins>=2?'✓':'○')+' '+Math.min(2,p.advancedWins)+'/2 trận Biểu tượng hoặc Siêu sao thắng · '+(p.recent.length===3&&p.recent.reduce((a,b)=>a+b,0)/3>=80?'✓':'○')+' 3 trận gần nhất trung bình ≥80%'+(promotionReady(p)?'<br><button class="primary" data-promotion>✨ Thi thăng hạng</button>':'')+'</div>':'')+(full?'<div class="rank-map">'+RANKS.map((g,i)=>'<details '+(rankIndex(p.level)===i?'open':'')+'><summary>'+g[0]+' '+g[1]+' · '+(i*RANK_SIZE+1)+'–'+(i*RANK_SIZE+RANK_SIZE)+' '+(i<rankIndex(p.level)||p.completed?'✓':i>rankIndex(p.level)?'🔒':'')+'</summary>'+LESSONS.slice(i*RANK_SIZE,i*RANK_SIZE+RANK_SIZE).map((x,j)=>{let n=i*RANK_SIZE+j+1;return '<div class="lesson '+(n===p.level?'current':'')+'"><b>'+(n<p.level||p.completed?'✓':n>p.level?'🔒':'★')+' '+n+'</b><span>'+x[0]+'<small>'+x[1]+'</small></span></div>'}).join('')+'</details>').join('')+'</div>':'<button class="secondary" data-go="journey">Xem lộ trình 40 level</button>')+'</section>'}
 function journey(){return progressMarkup(state.progress,true)}
 function mathQuestion(l,d){
  let max=l<=3?10:l<=6||l>=13&&l<=18?20:50;
@@ -234,7 +234,7 @@ function trailPath(points){return points.map((p,i)=>{if(!i)return 'M '+p.x+' '+p
 function trailSvg(p,mobile){const pts=RANKS.map((_,i)=>trailPoint(i+1,mobile));const visited=pts.slice(0,p.completed?RANKS.length:rankIndex(p.level)+1);return '<svg class="trail-svg '+(mobile?'trail-mobile':'trail-desktop')+'" viewBox="0 0 100 1328" preserveAspectRatio="none" aria-hidden="true"><path class="trail-outline" d="'+trailPath(pts)+'" vector-effect="non-scaling-stroke"/><path class="trail-base" d="'+trailPath(pts)+'" vector-effect="non-scaling-stroke"/>'+(visited.length>1?'<path class="trail-visited" d="'+trailPath(visited)+'" vector-effect="non-scaling-stroke"/>':'')+'</svg>'}
 function fashionTrail(p){
  let rank=RANKS[rankIndex(p.level)],lesson=LESSONS[p.level-1];
- return '<section id="fashion-journey" class="panel fashion-journey" aria-labelledby="journey-heading"><div class="journey-intro"><div class="journey-motto"><div class="eyebrow">✦ HÀNH TRÌNH TỎA SÁNG ✦</div><h2 id="journey-heading">Con đường thời trang của Elsa</h2><p>8 cấp bậc · Mỗi cấp bậc có 5 level. Thu thập đủ 5 sao để thăng hạng!</p></div><div class="journey-rank" style="--rank:'+rank[3]+'"><span class="journey-rank-icon">'+rank[0]+'</span><div><strong>'+rank[1]+' · Level '+p.level+'/'+MAX_LEVEL+'</strong><p>'+lesson[0]+' · '+lesson[1]+'</p><div class="rank-xp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p.xp+'" aria-label="Điểm kinh nghiệm"><span style="width:'+p.xp+'%"></span></div><small>'+p.xp+'/100 XP'+(p.completed?' · Hoàn thành!':'')+'</small></div></div></div><div class="trail-legend"><span><i class="legend-dot done"></i> Đã hoàn thành</span><span><i class="legend-dot current"></i> Cấp bậc hiện tại</span><span><i class="legend-dot locked"></i> Chưa mở khóa</span><span>⭐ 1 level đã vượt</span></div><div class="trail-scroll-label"><span>☝ Cuộn hoặc vuốt để khám phá các cấp bậc tiếp theo</span><span aria-hidden="true">↕</span></div><div id="trail-viewport" class="trail-viewport" tabindex="0" role="region" aria-label="Bản đồ 8 cấp bậc, cuộn dọc để khám phá"><div class="fashion-map">'+RANKS.map((g,i)=>'<div class="trail-zone" style="--zone:'+i+';--rank:'+g[3]+'"></div>').join('')+trailSvg(p,false)+trailSvg(p,true)+RANKS.map((g,i)=>{let d=trailPoint(i+1),m=trailPoint(i+1,true),earned=rankPassed(p,i),status=earned===5?'done':i===rankIndex(p.level)?'current':'locked',label=status==='done'?'Đã hoàn thành':status==='current'?'Cấp bậc hiện tại':'Chưa mở khóa';return '<button type="button" class="trail-stop '+status+'" style="--rank:'+g[3]+';--dx:'+d.x+'%;--dy:'+d.y+'px;--mx:'+m.x+'%;--my:'+m.y+'px" data-trail-rank="'+i+'" aria-label="'+g[1]+', '+earned+' trên 5 level, '+label+'" '+(status==='current'?'aria-current="step"':'')+'>'+rankStars(p,i)+'<span class="stop-icon" aria-hidden="true">'+g[0]+'</span><span class="stop-status" aria-hidden="true">'+(status==='done'?'✓':status==='current'?'★':'🔒')+'</span><span class="stop-level"><strong>'+g[1]+'</strong><small>Level '+(i*5+1)+'–'+(i*5+5)+'</small></span></button>'}).join('')+'<div class="finish-banner">🌈 Huyền thoại thời trang · Đích đến lung linh!</div></div></div>'+(p.level%RANK_SIZE===0&&!p.completed?'<div class="notice">Thi thăng hạng: '+(p.xp>=100?'✓':'○')+' 100 XP · '+(p.advancedWins>=2?'✓':'○')+' '+Math.min(2,p.advancedWins)+'/2 trận Nâng cao hoặc Khó thắng · '+(p.recent.length===3&&p.recent.reduce((a,b)=>a+b,0)/3>=80?'✓':'○')+' 3 trận gần nhất trung bình ≥80%'+(promotionReady(p)?'<br><button class="primary" data-promotion>✨ Thi thăng hạng</button>':'')+'</div>':'')+'<div class="journey-action"><button class="primary" data-go="challenge">'+(p.completed?'🏆 Tiếp tục thi đấu':'✨ Chinh phục level '+p.level)+'</button></div></section>';
+ return '<section id="fashion-journey" class="panel fashion-journey" aria-labelledby="journey-heading"><div class="journey-intro"><div class="journey-motto"><div class="eyebrow">✦ HÀNH TRÌNH TỎA SÁNG ✦</div><h2 id="journey-heading">Con đường thời trang của Elsa</h2><p>8 cấp bậc · Mỗi cấp bậc có 5 level. Thu thập đủ 5 sao để thăng hạng!</p></div><div class="journey-rank" style="--rank:'+rank[3]+'"><span class="journey-rank-icon">'+rank[0]+'</span><div><strong>'+rank[1]+' · Level '+p.level+'/'+MAX_LEVEL+'</strong><p>'+lesson[0]+' · '+lesson[1]+'</p><div class="rank-xp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p.xp+'" aria-label="Điểm kinh nghiệm"><span style="width:'+p.xp+'%"></span></div><small>'+p.xp+'/100 XP'+(p.completed?' · Hoàn thành!':'')+'</small></div></div></div><div class="trail-legend"><span><i class="legend-dot done"></i> Đã hoàn thành</span><span><i class="legend-dot current"></i> Cấp bậc hiện tại</span><span><i class="legend-dot locked"></i> Chưa mở khóa</span><span>⭐ 1 level đã vượt</span></div><div class="trail-scroll-label"><span>☝ Cuộn hoặc vuốt để khám phá các cấp bậc tiếp theo</span><span aria-hidden="true">↕</span></div><div id="trail-viewport" class="trail-viewport" tabindex="0" role="region" aria-label="Bản đồ 8 cấp bậc, cuộn dọc để khám phá"><div class="fashion-map">'+RANKS.map((g,i)=>'<div class="trail-zone" style="--zone:'+i+';--rank:'+g[3]+'"></div>').join('')+trailSvg(p,false)+trailSvg(p,true)+RANKS.map((g,i)=>{let d=trailPoint(i+1),m=trailPoint(i+1,true),earned=rankPassed(p,i),status=earned===5?'done':i===rankIndex(p.level)?'current':'locked',label=status==='done'?'Đã hoàn thành':status==='current'?'Cấp bậc hiện tại':'Chưa mở khóa';return '<button type="button" class="trail-stop '+status+'" style="--rank:'+g[3]+';--dx:'+d.x+'%;--dy:'+d.y+'px;--mx:'+m.x+'%;--my:'+m.y+'px" data-trail-rank="'+i+'" aria-label="'+g[1]+', '+earned+' trên 5 level, '+label+'" '+(status==='current'?'aria-current="step"':'')+'>'+rankStars(p,i)+'<span class="stop-icon" aria-hidden="true">'+g[0]+'</span><span class="stop-status" aria-hidden="true">'+(status==='done'?'✓':status==='current'?'★':'🔒')+'</span><span class="stop-level"><strong>'+g[1]+'</strong><small>Level '+(i*5+1)+'–'+(i*5+5)+'</small></span></button>'}).join('')+'<div class="finish-banner">🌈 Huyền thoại thời trang · Đích đến lung linh!</div></div></div>'+(p.level%RANK_SIZE===0&&!p.completed?'<div class="notice">Thi thăng hạng: '+(p.xp>=100?'✓':'○')+' 100 XP · '+(p.advancedWins>=2?'✓':'○')+' '+Math.min(2,p.advancedWins)+'/2 trận Biểu tượng hoặc Siêu sao thắng · '+(p.recent.length===3&&p.recent.reduce((a,b)=>a+b,0)/3>=80?'✓':'○')+' 3 trận gần nhất trung bình ≥80%'+(promotionReady(p)?'<br><button class="primary" data-promotion>✨ Thi thăng hạng</button>':'')+'</div>':'')+'<div class="journey-action"><button class="primary" data-go="challenge">'+(p.completed?'🏆 Tiếp tục thi đấu':'✨ Chinh phục level '+p.level)+'</button></div></section>';
 }
 function showTrailRank(i){
  if(!Number.isInteger(i)||i<0||i>=RANKS.length)return;
@@ -685,4 +685,115 @@ function nextLessonQuestion(l,d,used){
  const h=readLessonHistory(l),q=mixedQuestion(l,d,used,h);
  writeLessonHistory(l,h);
  return q;
+}
+
+// Challenge: keep the grade-level history shared with practice and dressing.
+function runwayTask(k,hard,l){
+ const int=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+ const a=int(3,9),b=int(2,7),c=int(1,4),x=int(5,14),y=int(2,5);
+ const make=(family,label,n,explanation,visual,choices)=>{
+  const opts=choices||[n,...shuffle([...new Set([n-1,n+1,n-2,n+2,n-3,n+3,n-5,n+5].filter(z=>z>=0&&z<=50))]).slice(0,3)];
+  return {subject:"Toán",family,skill:"Toán · "+family,label,ans:String(n),options:shuffle(opts.map(String)),explanation,visual,source:"runway68",week:weeklyCeiling(l),range:50};
+ };
+ const grid=(rows)=>({kind:"starGrid",rows});
+ switch(k){
+ case 0:{
+  const n=x+a-b;
+  return hard?make("Tính ngược",`Lan cho Mai ${a} hạt, rồi nhận thêm ${b} hạt. Lúc này Lan chia đều hết số hạt vào 2 túi, mỗi túi ${x} hạt. Ban đầu Lan có bao nhiêu hạt?`,n+x,`Tính ngược: ${x} + ${x} − ${b} + ${a}.`):
+  make("Tính ngược",`An tặng ${a} nhãn dán rồi được thêm ${b} chiếc. Bây giờ An có ${x} chiếc. Lúc đầu An có bao nhiêu chiếc?`,n,`Bớt số được thêm rồi cộng lại số đã tặng: ${x} − ${b} + ${a}.`);
+ }
+ case 1:{
+  const n=a+x+1;
+  return hard?make("Xếp hàng",`Hà đứng thứ ${a+1} từ đầu hàng. Bình đứng sau Hà, giữa hai bạn có ${c} bạn. Bình đứng thứ ${x} từ cuối. Hàng có bao nhiêu bạn?`,n+c,`Tính đến Hà có ${a+1} bạn, ở giữa có ${c}, từ Bình đến cuối có ${x}.`):
+  make("Xếp hàng",`Mai đứng thứ ${a+1} từ đầu và thứ ${x+1} từ cuối. Hàng có tất cả bao nhiêu bạn?`,n,"Cộng hai vị trí rồi trừ 1 vì Mai được tính hai lần.");
+ }
+ case 2:{
+  const t=a+b;
+  return hard?make("Tuổi",`Sau ${c} năm nữa chị sẽ ${t+c} tuổi. Hiện em ${a} tuổi. Khi em bằng tuổi chị hiện nay, chị bao nhiêu tuổi?`,t+b,`Chị hiện ${t} tuổi, hơn em ${b} tuổi. Khi đó chị ${t} + ${b} tuổi.`):
+  make("Tuổi",`Năm nay anh ${t} tuổi, em ${a} tuổi. Khi em ${a+y} tuổi thì anh bao nhiêu tuổi?`,t+y,`Cả hai cùng lớn thêm ${y} tuổi.`);
+ }
+ case 3:{
+  const d=["thứ Hai","thứ Ba","thứ Tư","thứ Năm","thứ Sáu","thứ Bảy","Chủ nhật"],i=int(0,6),r=hard?int(2,6):1,s=hard?int(8,19):int(2,6),v=d[(i+r+s)%7];
+  return make("Lịch tuần",`${hard?r+" ngày trước":"Hôm qua"} là ${d[i]}. Sau ${s} ngày kể từ hôm nay là thứ mấy?`,v,`Hôm nay là ${d[(i+r)%7]}. Cứ 7 ngày lại cùng thứ.`,null,[v,...shuffle(d.filter(t=>t!==v)).slice(0,3)]);
+ }
+ case 4:{
+  const t=a+b;
+  return hard?make("Giải mã hình", "Mỗi hình cùng loại có cùng giá trị. Tìm ★ + ▲.",t+c,`● = ${a}, ▲ = ${b}, ★ = ${a+c}.`,grid([["●","+","●","=",2*a],["●","+","▲","=",t],["★","−","●","=",c]])):
+  make("Giải mã hình","Mỗi hình cùng loại có cùng giá trị. Tìm ▲ + ▲.",2*b,`● bằng một nửa của ${2*a}. Lấy ${t} trừ ${a} được ▲.`,grid([["●","+","●","=",2*a],["▲","+","●","=",t]]));
+ }
+ case 5:{
+  const t=int(2,4),m=int(2,3);
+  return hard?make("Cân bằng",`1 hộp đỏ nặng bằng ${t} hộp xanh. 1 hộp xanh nặng bằng ${m} viên bi. Cần bao nhiêu viên bi để cân bằng 2 hộp đỏ và ${c} hộp xanh?`,(2*t+c)*m,`Đổi thành ${2*t+c} hộp xanh rồi đếm thêm ${m} viên mỗi lần.`):
+  make("Cân bằng",`2 túi giống nhau và ${b} viên bi nặng bằng ${2*a+b} viên bi. Một túi nặng bằng bao nhiêu viên bi?`,a,`Bớt ${b} viên ở hai bên rồi chia đều ${2*a} viên cho 2 túi.`);
+ }
+ case 6:{
+  const n=int(3,8),r=int(1,3);
+  return hard?make("Que tính",`Ghép ${n} hình vuông thành một hàng. Hai hình cạnh nhau dùng chung 1 que. Thêm mái tam giác trên mỗi hình, dùng cạnh trên làm đáy. Cần tất cả bao nhiêu que?`,5*n+1,`Nhà đầu cần 6 que, mỗi nhà kế tiếp thêm 5 que.`):
+  make("Que tính",`Ghép ${n} hình vuông thành hàng, hai hình cạnh nhau chung 1 que. Có sẵn ${r} que. Cần thêm bao nhiêu que?`,3*n+1-r,`Hình đầu cần 4 que, mỗi hình sau thêm 3 que. Trừ ${r} que có sẵn.`);
+ }
+ case 7:{
+  const n=int(2,4),m=int(3,5),u=int(1,n-1),v=int(1,m-1);
+  const cells=Array.from({length:n},(_,i)=>Array.from({length:m},(_,j)=>i<u&&j<v?"◆":"·"));
+  return hard?make("Đếm hình vuông",`Lưới có ${n} hàng và ${m} cột. Có bao nhiêu hình vuông cỡ 1 × 1 và 2 × 2 cộng lại?`,n*m+(n-1)*(m-1),`Có ${n*m} ô nhỏ và ${(n-1)*(m-1)} hình gồm 4 ô.`,grid(cells.map(row=>row.map(()=>" ")))) :
+  make("Ô lưới",`Mỗi ô cần 1 viên ngọc. Sau khi đặt thêm ${c} viên, còn thiếu bao nhiêu viên?`,n*m-u*v-c,`Có ${n*m} ô, đã có ${u*v} viên. Trừ thêm ${c} viên.`,grid(cells));
+ }
+ case 8:{
+  const step=int(2,5),start=int(1,8),d=hard?[step,step+1,step+2,step+3,step+4]:[step,1,step,1,step],nums=[start];for(const t of d)nums.push(nums.at(-1)+t);
+  return make("Quy luật số",`${hard?"Số cộng thêm tăng 1 sau mỗi bước":"Hai bước cộng lặp lại luân phiên"}. Điền số còn thiếu: ${nums.slice(0,5).join(", ")}, ?`,nums[5],`Lần lượt cộng ${d.join(", ")}.`);
+ }
+ case 9:{
+  const total=2*x+c;
+  return hard?make("Chia phần",`Hai hộp có ${total} nơ. Chuyển ${y} nơ từ hộp đỏ sang hộp xanh thì hộp đỏ vẫn nhiều hơn ${c} nơ. Lúc đầu hộp đỏ có bao nhiêu nơ?`,x+c+y,`Sau khi chuyển, hộp xanh có ${x}, hộp đỏ có ${x+c}. Trả lại ${y} nơ cho hộp đỏ.`):
+  make("Chia phần",`Hai giỏ có ${total} quả. Giỏ to nhiều hơn giỏ nhỏ ${c} quả. Giỏ nhỏ có bao nhiêu quả?`,x,`Bớt ${c} quả ở giỏ to rồi chia đều ${2*x} quả.`);
+ }
+ case 10:{
+  const m=int(2,6),n=int(2,5);
+  return hard?make("Đếm chân",`Có ${m+n} con gà và thỏ, đếm được ${2*m+4*n} chân. Có bao nhiêu con thỏ?`,n,`Nếu toàn gà thì có ${2*(m+n)} chân. Mỗi thỏ thêm 2 chân.`):
+  make("Đếm chân",`Đếm được ${2*m+4*n} chân của gà và thỏ. Biết có ${n} con thỏ. Có bao nhiêu con gà?`,m,`Thỏ có ${4*n} chân. Các chân còn lại ghép thành từng đôi.`);
+ }
+ case 11:{
+  const m=int(2,4),n=int(2,5),t=int(2,4),s=int(1,3);
+  return hard?make("Khối lập phương",`Một khối hộp xếp kín, mỗi tầng có ${m} hàng, mỗi hàng ${n} khối nhỏ. Có 2 tầng. Lấy ra ${s} khối ở tầng trên. Còn bao nhiêu khối nhỏ?`,2*m*n-s,`Mỗi tầng có ${m*n} khối. Cộng hai tầng rồi bớt ${s}.`):
+  make("Khối lập phương",`Tháp có ${t} tầng. Tầng trên cùng có ${m} khối. Mỗi tầng dưới nhiều hơn tầng ngay trên 1 khối. Cả tháp có bao nhiêu khối?`,m*t+t*(t-1)/2,`Cộng số khối từng tầng: ${Array.from({length:t},(_,i)=>m+i).join(" + ")}.`);
+ }
+ case 12:{
+  const m=int(2,5),n=int(2,5),p=int(1,4);
+  return hard?make("Đường đi",`Robot ở ô số ${x}. Mỗi lượt tiến ${m+p} ô rồi lùi ${p} ô. Sau ${n} lượt trọn vẹn, robot tiến thêm ${c} ô. Robot ở ô số mấy?`,x+n*m+c,`Mỗi lượt tiến được ${m} ô. Bắt đầu từ ô ${x}, đếm ${n} lượt rồi tiến thêm ${c}.`):
+  make("Đường đi",`Robot ở ô số ${x}. Mỗi lượt tiến ${m+p} ô rồi lùi ${p} ô. Hết ${n} lượt, robot ở ô số mấy?`,x+n*m,`Mỗi lượt tiến được ${m} ô. Đếm thêm ${m} từ ${x}, đủ ${n} lần.`);
+ }
+ case 13:{
+  const n=int(2,6),m=int(2,5),s=int(1,4);
+  return hard?make("Đổi chác",`Đổi ${m} sao lấy 1 hoa, đổi ${n} hoa lấy 1 vương miện. Muốn có 1 vương miện và ${s} hoa, cần ít nhất bao nhiêu sao?`,m*(n+s),`Cần đổi lấy ${n+s} hoa. Mỗi hoa cần ${m} sao.`):
+  make("Đổi chác",`Cứ ${m} ngôi sao đổi được 1 nơ. Bé đã có ${s} nơ. Muốn đủ ${s+n} nơ, bé cần đổi thêm bằng bao nhiêu sao?`,m*n,`Cần thêm ${n} nơ, mỗi nơ đổi bằng ${m} sao.`);
+ }
+ case 14:{
+  const m=int(2,5),n=int(1,3),p=int(1,3),row=[a,a+m,a+2*m],rows=[row,row.map(z=>z+n),row.map(z=>z+n+p)];
+  const ans=rows[2][2]+(hard?rows[2][1]:0);rows[2][2]="?";if(hard){rows[2][1]="?"}
+  return make("Bảng số",hard?"Mỗi bước sang phải cộng cùng một số. Tìm tổng hai ô có dấu ? ở hàng cuối.":"Sang phải luôn cộng cùng một số. Tìm ô còn thiếu.",ans,`Hàng dưới bắt đầu bằng ${rows[2][0]}. Mỗi bước sang phải cộng ${m}.${hard?" Cộng hai số vừa tìm được.":""}`,grid(rows));
+ }
+ default:{
+  const n=int(3,8),m=int(2,5),r=int(1,m-1);
+  return hard?make("Khoảng cách",`Trên đoạn đường thẳng dài ${n*m} m, cứ ${m} m trồng một cây, có cây ở cả hai đầu. Mỗi cây treo 2 đèn. Đã có ${c} đèn. Cần thêm mấy đèn?`,2*(n+1)-c,`Có ${n} khoảng nên có ${n+1} cây. Mỗi cây treo 2 đèn, bớt ${c} đèn có sẵn.`):
+  make("Khoảng cách",`Có ${n+1} cọc trên một đường thẳng, cách đều nhau ${m} m. Từ cọc đầu đi về phía cọc cuối ${r} m thì còn cách cọc cuối bao nhiêu mét?`,n*m-r,`Có ${n} khoảng, mỗi khoảng ${m} m. Bớt ${r} m đã đi.`);
+ }
+ }
+}
+function challengeLesson(l,d,used){
+ // Use the previous two pools on alternate math turns. Preserve each third language turn.
+ if(d==="easy")return nextLessonQuestion(l,used.size%3===1?"normal":"hard",used);
+ if(used.size%3===2)return nextLessonQuestion(l,d,used);
+ const h=readLessonHistory(l),recent=h.last.filter(x=>x[0]==="Toán").slice(-6).map(x=>x[1]);
+ const previous=h.last.at(-1)?.[2];
+ for(let pass=0;pass<64;pass++){
+  for(const k of shuffle(Array.from({length:16},(_,j)=>j))){
+   const q=runwayTask(k,d==="hard",l);
+   if(pass<8&&(recent.includes(q.family)||q.ans===previous))continue;
+   const token=lessonToken(lessonIdentity(q));
+   if(h.seen.has(token))continue;
+   noteStudyTurn(h,q,token);used.add(token+"|#family:Toán:"+q.family);
+   writeLessonHistory(l,h);
+   return q;
+  }
+ }
+ return nextLessonQuestion(l,"hard",used);
 }
