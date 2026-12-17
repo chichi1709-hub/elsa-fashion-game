@@ -281,7 +281,7 @@ button.trail-stop{height:62px;width:62px}.rank-stars{display:flex;justify-conten
 .tower71{margin:15px auto}.tower71 div{display:flex;justify-content:center}.tower71 b{width:46px;line-height:38px;background:#fde1ec;border:1px solid #b46296;border-radius:5px;font-size:21px}.tower71 div:first-child b{background:#ffefbf}.tower71 div:last-child b{background:#e2f4ff}
 .quiz:has(.star-grid,.tower71) .quiz-sticker{display:none}.quiz .star-grid{max-width:100%;table-layout:fixed}.quiz .star-grid td{min-width:0}
 .quiz:has(.star-grid) .answers button{font-size:clamp(17px,2vw,23px);padding:8px 4px}
-</style></head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo">🎀</div><div><strong>Elsa Fashion World</strong><small>Học toán · Phối đồ · Tỏa sáng</small></div></div><div class="currency" id="coins"></div><div class="currency" id="stars"></div></header><nav class="nav" id="nav"></nav><main id="main"></main><footer class="footer">Elsa Fashion World · V71 · Tiến độ lưu trên trình duyệt này</footer></div><div id="toast" role="status" hidden class="toast"></div><script src="garden-questions.js"></script><script src="garden-weekly.js"></script><script src="garden-thinking.js"></script><script src="garden-visual.js"></script><script src="progression.js?v=study-70"></script><script src="master-v3/catalog.js?v=hair-52"></script><script src="master-v3/hat-v13.js"></script><script src="v15.js?v=hair-52"></script><script src="a01.js?v=winter-61"></script><script src="fit.js?v=A01-53"></script><script src="encore.js?v=58"></script><script>
+</style></head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo">🎀</div><div><strong>Elsa Fashion World</strong><small>Học toán · Phối đồ · Tỏa sáng</small></div></div><div class="currency" id="coins"></div><div class="currency" id="stars"></div></header><nav class="nav" id="nav"></nav><main id="main"></main><footer class="footer">Elsa Fashion World · V72 · Tiến độ lưu trên trình duyệt này</footer></div><div id="toast" role="status" hidden class="toast"></div><script src="garden-questions.js"></script><script src="garden-weekly.js"></script><script src="garden-thinking.js"></script><script src="garden-visual.js"></script><script src="progression.js?v=study-70"></script><script src="master-v3/catalog.js?v=hair-52"></script><script src="master-v3/hat-v13.js"></script><script src="v15.js?v=hair-52"></script><script src="a01.js?v=winter-61"></script><script src="fit.js?v=A01-53"></script><script src="encore.js?v=58"></script><script>
 "use strict";
 const $=id=>document.getElementById(id), categories=[["dress","Váy"],["top","Áo"],["bottom","Váy / quần"],["shoes","Giày"],["bag","Túi"],["bow","Nơ / kẹp tóc"],["hair","Tóc"],["face","Khuôn mặt"],["expression","Biểu cảm"]];
 categories.push(["hat","Mũ"],["charm","Trang sức"],["wings","Cánh pha lê"],["pet","Thú cưng"],["glasses","Kính"],["wand","Đũa phép"]);
@@ -1420,10 +1420,137 @@ function puzzle71(k,hard,l){
  }
 }
 
+// Original grade-one challenge generators, classified by reasoning depth.
+function olympiad72(k,l,d){
+ const easy=d==="easy",hard=d==="hard",r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ const a=r(2,8),b=r(2,5),c=r(1,4),x=r(3,9),y=r(2,6);
+ const seq=n=>Array.from({length:n},(_,i)=>i);
+ const grid=rows=>({kind:"starGrid",rows});
+ function make(family,label,n,explanation,visual,opts){
+  const options=opts||[n,...shuffle([-1,1,-2,2,-3,3,-5,5].map(z=>n+z).filter(z=>z>=0&&z<=50)).slice(0,3)];
+  return {family,subject:"Toán",skill:"Toán · "+family,label,ans:String(n),explanation,visual,options:shuffle(options.map(String)),source:"olympiad72",week:weeklyCeiling(l)};
+ }
+ switch(k){
+ case 0:{
+  const parity=r(0,1),word=parity?"lẻ":"chẵn",start=r(1,19),end=start+r(9,25);
+  const row=shuffle(seq(32).map(i=>i+1)).slice(0,7);
+  if(easy)return make("Đếm chẵn lẻ",`Dãy sau có mấy số ${word}? ${row.join(", ")}.`,row.filter(i=>i%2===parity).length,"Nhìn chữ số cuối. Các số chẵn tận cùng bằng 0, 2, 4, 6 hoặc 8.");
+  const list=seq(end-start+1).map(i=>start+i).filter(i=>i%2===parity&&(!hard||!String(i).includes(String(c))));
+  return make("Đếm chẵn lẻ",`Từ ${start} đến ${end}, tính cả hai đầu, có bao nhiêu số ${word}${hard?" không chứa chữ số "+c:""}?`,list.length,"Các số thỏa mãn: "+list.join(", ")+".");
+ }
+ case 1:{
+  const v=shuffle(seq(10)).slice(0,easy?3:4),even=r(0,1),word=even?"lẻ":"chẵn";
+  const values=[];
+  for(const i of v)for(const j of v)if(i&&i!==j){
+   if(!hard&&j%2===even)values.push(i*10+j);
+   if(hard)for(const t of v)if(t!==i&&t!==j&&t%2===even)values.push(i*100+j*10+t);
+  }
+  if(easy){
+   const u=shuffle(seq(39).map(i=>i+10)).slice(0,5),big=pick([true,false]);
+   return make("Sắp xếp số",`Xếp ${u.join(", ")} từ ${big?"lớn đến bé":"bé đến lớn"}. Số thứ hai là số nào?`,[...u].sort((p,q)=>big?q-p:p-q)[1],"Thứ tự đúng là "+u.sort((p,q)=>big?q-p:p-q).join(", ")+".",null,u.filter((z,i)=>i!==4));
+  }
+  return make("Đếm số lập được",`Từ các thẻ ${v.join(", ")}, lập được bao nhiêu số ${word} có ${hard?3:2} chữ số khác nhau? Mỗi thẻ chỉ dùng một lần trong một số.`,values.length,values.length?"Các số: "+values.sort((i,j)=>i-j).join(", ")+".":"Không có chữ số tận cùng phù hợp.");
+ }
+ case 2:{
+  const m=easy?2:hard?4:3,base=r(2,8),step=r(2,4),index=easy?5:hard?r(8,11):r(6,8),n=base+(index-1)*step;
+  return make("Số theo vị trí",`Dãy tăng đều: ${seq(4).map(i=>base+i*step).join(", ")}, … ${hard?"Tìm hiệu của số thứ "+index+" và số thứ "+m+".":"Số thứ "+index+" là số nào?"}`,hard?(index-m)*step:n,`Mỗi lần thêm ${step}. ${hard?"Giữa hai vị trí có "+(index-m)+" bước.":"Từ số đầu đi thêm "+(index-1)+" bước."}`);
+ }
+ case 3:{
+  const n=r(4,12),p=easy?0:r(1,5),q=hard?r(1,6):0;
+  return make("Cân bằng phép tính",easy?`${a} + □ = ${a+n}. Tìm □.`:hard?`□ + ${a} − ${p} = ${n+a-p+q} − ${q}. Tìm □ rồi cộng số đó với chính nó.`:`□ + ${a} = ${n+a+p} − ${p}. Tìm □.`,hard?2*n:n,hard?`Vế phải bằng ${n+a-p}. Cộng lại ${p} rồi trừ ${a} được ${n}. Cộng số đó hai lần.`:`Vế phải bằng ${n+a}. Trừ đi ${a}.`);
+ }
+ case 4:{
+  const first=r(18,24),u=r(1,4),v=r(5,8),w=r(9,10);
+  const ops=easy?["+", "−"]:["++","+−","−+","−−"];
+  if(easy){
+   const correct=pick(ops),n=first+(correct==="+"?a:-a);
+   const sums=[first+a,first-a,first+a+1,first-a-1];
+   const choices=sums.map((z,i)=>first+" "+(i%2?"−":"+")+" "+(i<2?a:a+1));
+   return make("Ghép phép tính",`Phép tính nào có kết quả bằng ${n}?`,choices[sums.indexOf(n)],"Tính kết quả từng phép rồi so sánh với "+n+".",null,choices);
+  }
+  const op=pick(ops),sum=first+(op[0]==="+"?u:-u)+(op[1]==="+"?v:-v);
+  return make("Điền dấu",`Điền hai dấu theo thứ tự: ${first} □ ${u} □ ${v}${hard?" − "+w:""} = ${hard?sum-w:sum}.`,op.split("").join(" "),`Thử lại: ${first} ${op[0]} ${u} ${op[1]} ${v} = ${sum}.${hard?" Trừ tiếp "+w+".":""}`,null,ops.map(o=>o.split("").join(" ")));
+ }
+ case 5:{
+  const n=r(2,5),m=r(3,7),left=hard?r(1,n-1):0;
+  if(easy)return make("Chia vào nhóm",`Chia đều ${2*m} chiếc kẹp cho 2 bạn. Mỗi bạn có mấy chiếc?`,m,`${m} + ${m} = ${2*m}.`);
+  return make("Chia vào nhóm",hard?`Chia đều ${m*n+left} hạt vào ${n} túi, mỗi túi nhiều nhất có thể. Còn thừa mấy hạt?`:`Chia đều ${m*n} chiếc nơ vào ${n} hộp. Mỗi hộp nhận mấy chiếc?`,hard?left:m,`Mỗi nhóm có ${m} chiếc, tổng cộng ${m*n} chiếc.${hard?" Còn lại "+left+".":""}`);
+ }
+ case 6:{
+  const h=r(2,5),p=r(2,4),f=r(1,3),total=h*p;
+  if(easy)return make("Mua đủ hộp",`Mỗi hộp có ${p} chiếc bánh. Mua ${h} hộp thì được mấy chiếc?`,total,"Cộng "+h+" lần số "+p+".");
+  const need=total-r(1,p-1);
+  return make("Mua đủ hộp",`Mỗi hộp có ${p} chiếc bánh, không bán lẻ. ${hard?"Đã có "+f+" chiếc. ":""}Muốn có ít nhất ${need+(hard?f:0)} chiếc, phải mua thêm ít nhất mấy hộp?`,h,`Cần mua ít nhất ${need} chiếc. ${h-1} hộp chỉ có ${total-p} chiếc, ${h} hộp có ${total} chiếc.`);
+ }
+ case 7:{
+  const p=r(2,4),q=r(2,4),t=hard?r(1,p-1):0;
+  if(easy)return make("Đếm cách phối",`Có 2 áo khác nhau và ${b} váy khác nhau. Chọn 1 áo và 1 váy có mấy cách?`,2*b,`Mỗi áo có ${b} cách chọn váy. Cộng hai nhóm.`);
+  return make("Đếm đường đi",`Từ nhà đến công viên có ${p} đường. Từ công viên đến trường có ${q} đường. ${hard?"Có "+t+" đường từ nhà đến công viên đang sửa, không thể đi. ":""}Đi từ nhà qua công viên đến trường có bao nhiêu cách?`,(p-t)*q,`Còn ${p-t} cách đi chặng đầu. Với mỗi cách có ${q} lựa chọn chặng sau.`);
+ }
+ case 8:{
+  const n=easy?r(3,5):hard?r(6,9):r(4,7),names="ABCDEFGHI".slice(0,n).split(""),m=hard?r(1,n-2):0;
+  const z=hard?m*(n-1-m):easy?n-1:n*(n-1)/2;
+  return make("Đoạn thẳng",`Các điểm ${names.join(", ")} nằm theo thứ tự trên một đường thẳng. ${easy?"Có mấy đoạn nối hai điểm kề nhau?":hard?"Có mấy đoạn có điểm "+names[m]+" nằm giữa hai đầu, không tính đoạn có đầu ở "+names[m]+"?":"Có tất cả mấy đoạn nối hai điểm bất kỳ?"}`,z,hard?`Có ${m} cách chọn đầu trái và ${n-1-m} cách chọn đầu phải.`:easy?"Số khoảng ít hơn số điểm 1.":"Đếm từ trái sang phải: "+seq(n-1).map(i=>n-i-1).join(" + ")+".");
+ }
+ case 9:{
+  const sides=r(3,6),p=r(1,3),q=r(1,3),title=["","","","tam giác","tứ giác","ngũ giác","lục giác"][sides];
+  if(easy)return make("Cạnh và đỉnh",`Có ${p} hình ${title} rời nhau. Tất cả có mấy đỉnh?`,sides*p,`Mỗi hình ${title} có ${sides} đỉnh.`);
+  return make("Cạnh và đỉnh",hard?`Có ${p+q} hình gồm tam giác và hình vuông. Tổng số cạnh là ${3*p+4*q}. Có bao nhiêu hình vuông?`:`Có ${p} hình tam giác và ${q} hình vuông rời nhau. Có tất cả bao nhiêu cạnh?`,hard?q:3*p+4*q,hard?`Nếu toàn tam giác thì có ${3*(p+q)} cạnh. Mỗi hình vuông làm tăng 1 cạnh.`:"Mỗi tam giác có 3 cạnh, mỗi hình vuông có 4 cạnh.");
+ }
+ case 10:{
+  const u=r(1,6),v=r(1,5),m=r(1,5),s=u+2*v+5*m;
+  if(easy)return make("Đếm xu",`Lan có ${u} đồng 1 xu và ${v} đồng 2 xu. Có tất cả bao nhiêu xu?`,u+2*v,`Các đồng 2 xu có tổng giá trị ${2*v} xu. Cộng thêm ${u} xu.`);
+  const goal=r(4,Math.min(s,14)),ways=[];
+  for(let i=0;i<=u;i++)for(let j=0;j<=v;j++)for(let t=0;t<=m;t++)if(i+2*j+5*t===goal)ways.push([i,j,t]);
+  return make("Trả tiền vừa đủ",`Có ${u} đồng 1 xu, ${v} đồng 2 xu và ${m} đồng 5 xu. ${hard?"Có bao nhiêu cách trả đúng "+goal+" xu? Các đồng cùng giá trị coi như nhau.":"Mua món đồ "+goal+" xu thì còn bao nhiêu xu?"}`,hard?ways.length:s-goal,hard?"Xét từng số đồng 5 xu từ 0 trở lên. Với số còn thiếu, thử các đồng 2 xu và 1 xu có sẵn.":`Có ${s} xu. Bớt ${goal} xu.`);
+ }
+ case 11:{
+  const p=r(2,5),v=r(1,4),m=r(1,3);
+  if(easy)return make("So sánh cân",`Một túi đỏ nặng bằng ${p} túi vàng. Túi vàng nặng ${v} kg. Túi đỏ nặng bao nhiêu kg?`,p*v,`Cộng ${p} lần số ${v}.`);
+  return make("So sánh cân",`Một túi đỏ nặng bằng ${p} túi xanh. Một túi xanh nặng bằng ${v+1} quả táo. ${hard?"Bỏ ra "+m+" quả táo từ đĩa cân chứa số táo nặng bằng 1 túi đỏ. Đĩa ấy còn mấy quả?":"Một túi đỏ nặng bằng mấy quả táo?"}`,p*(v+1)-(hard?m:0),`Một túi đỏ tương ứng với ${p*(v+1)} quả táo.${hard?" Bớt "+m+" quả.":""}`);
+ }
+ case 12:{
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ",step=easy?1:hard?3:2,pos=hard?r(6,8):easy?5:r(5,7),start=r(0,24-(pos-1)*step);
+  const shown=seq(4).map(i=>alphabet[start+i*step]),last=start+(pos-1)*step;
+  return make("Quy luật chữ",`Theo bảng chữ cái tiếng Anh, dãy nhảy đều: ${shown.join(", ")}, … Chữ thứ ${pos} trong dãy là gì?`,alphabet[last],`Mỗi bước tiến ${step} chữ. Dãy là ${seq(pos).map(i=>alphabet[start+i*step]).join(", ")}.`,null,[-2,-1,0,1].map(i=>alphabet[last+i]));
+ }
+ case 13:{
+  const n=r(2,8),step=r(1,2),sum=3*n+12*step;
+  const rows=[[7,0,5],[2,4,6],[3,8,1]].map(row=>row.map(i=>n+i*step));
+  const j=r(0,2),i=r(0,2),ans=rows[j][i];rows[j][i]='?';
+  if(hard)rows[(j+1)%3][(i+1)%3]='□';
+  if(easy)return make("Tổng hàng",`Mỗi hàng có tổng ${sum}. Tìm ?.`,ans,"Từ tổng, trừ hai số đã biết trên hàng có dấu hỏi.",grid(rows));
+  return make("Ô vuông kỳ diệu",`Mọi hàng, cột và đường chéo đều có tổng bằng nhau. ${hard?"Tìm tổng của ? và □.":"Tìm ?."}`,hard?ans+n+step*[[7,0,5],[2,4,6],[3,8,1]][(j+1)%3][(i+1)%3]:ans,`Hàng đủ số cho biết tổng là ${sum}. Tìm từng ô thiếu theo hàng của nó.`,grid(rows));
+ }
+ case 14:{
+  const k=r(1,5),v=r(1,4),w=r(2,5),initial=k+2*v;
+  if(easy)return make("Chuyển cho đều",`An có ${initial} viên bi, Hà có ${k}. An cho Hà mấy viên để hai bạn có số bi bằng nhau?`,v,`Mỗi lần cho 1 viên, khoảng cách giảm 2. Lúc đầu chênh ${2*v} viên.`);
+  return make("Chuyển cho đều",hard?`An có ${initial+w} viên bi, Hà có ${k} viên. An cho Hà mấy viên để An vẫn nhiều hơn Hà ${w} viên?`:`An có ${initial+w} viên bi, Hà có ${k} viên. An tặng em ${w} viên. Sau đó An cho Hà mấy viên để hai bạn bằng nhau?`,v,`Cần giảm chênh lệch ${2*v} viên. Mỗi viên chuyển từ An sang Hà làm chênh lệch giảm 2.`);
+ }
+ }
+}
+
 function challenge69(l,d,used){
  if(used.size%3===2)return challengeLesson(l,d,used);
  const h=readLessonHistory(l),key='time69_'+d,n=h.next[key]||0;
  h.next[key]=n+1;
+ if(n%6===0||n%6===3){
+  const bankKey="pool72_"+d;
+  const pool=h.next[bankKey]||[];
+  if(!pool.length)pool.push(...shuffle(Array.from({length:15},(_,i)=>i)));
+  for(let j=0;j<pool.length;j++){
+   for(let trial=0;trial<16;trial++){
+    const q=olympiad72(pool[j],l,d);
+    if(h.last.at(-1)?.[1]===q.family)break;
+    const token=lessonToken(lessonIdentity(q));
+    if(h.seen.has(token))continue;
+    pool.splice(j,1);h.next[bankKey]=pool;
+    noteStudyTurn(h,q,token);used.add(token+"|#family:Toán:"+q.family);
+    writeLessonHistory(l,h);return q;
+   }
+  }
+  h.next[bankKey]=[];
+ }
  // One time problem per six math turns. Never displace a language question.
  if(d!=="easy"&&n%2===0){
   const key71="puzzles71_"+d,queue=h.next[key71]||[];
