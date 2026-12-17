@@ -278,6 +278,9 @@ button.trail-stop{height:62px;width:62px}.rank-stars{display:flex;justify-conten
 .clock69:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#41214b;width:13px;height:13px}
 .quiz:has(.clock69) .quiz-sticker{display:none}
 .quiz:has(.clock69) .answers button{font-size:clamp(16px,2vw,21px);padding:8px}
+.tower71{margin:15px auto}.tower71 div{display:flex;justify-content:center}.tower71 b{width:46px;line-height:38px;background:#fde1ec;border:1px solid #b46296;border-radius:5px;font-size:21px}.tower71 div:first-child b{background:#ffefbf}.tower71 div:last-child b{background:#e2f4ff}
+.quiz:has(.star-grid,.tower71) .quiz-sticker{display:none}.quiz .star-grid{max-width:100%;table-layout:fixed}.quiz .star-grid td{min-width:0}
+.quiz:has(.star-grid) .answers button{font-size:clamp(17px,2vw,23px);padding:8px 4px}
 </style></head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo">🎀</div><div><strong>Elsa Fashion World</strong><small>Học toán · Phối đồ · Tỏa sáng</small></div></div><div class="currency" id="coins"></div><div class="currency" id="stars"></div></header><nav class="nav" id="nav"></nav><main id="main"></main><footer class="footer">Elsa Fashion World · Phiên bản chơi thử · Tiến độ lưu trên trình duyệt này</footer></div><div id="toast" role="status" hidden class="toast"></div><script src="garden-questions.js"></script><script src="garden-weekly.js"></script><script src="garden-thinking.js"></script><script src="garden-visual.js"></script><script src="progression.js?v=study-70"></script><script src="master-v3/catalog.js?v=hair-52"></script><script src="master-v3/hat-v13.js"></script><script src="v15.js?v=hair-52"></script><script src="a01.js?v=winter-61"></script><script src="fit.js?v=A01-53"></script><script src="encore.js?v=58"></script><script>
 "use strict";
 const $=id=>document.getElementById(id), categories=[["dress","Váy"],["top","Áo"],["bottom","Váy / quần"],["shoes","Giày"],["bag","Túi"],["bow","Nơ / kẹp tóc"],["hair","Tóc"],["face","Khuôn mặt"],["expression","Biểu cảm"]];
@@ -1222,12 +1225,226 @@ function timeTask69(l,easy,index){
  const family=easy?'Xem đồng hồ':'Tính thời gian';
  return {family,subject:'Toán',skill:'Toán · '+family,week:weeklyCeiling(l),label,visual,ans,options,explanation,source:'time69'};
 }
+// Challenge extension: only derived questions; no source pages or external images.
+function puzzle71(k,hard,l){
+ const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),a=r(2,7),b=r(2,6),c=r(1,4),x=r(3,9);
+ const grid=rows=>({kind:'starGrid',rows});
+ function task(family,label,n,explanation,visual,opts){
+  const ans=String(n),options=opts||[n,...shuffle([-1,1,-2,2,-3,3,-5,5].map(i=>n+i).filter(i=>i>=0&&i<=50)).slice(0,3)];
+  return {source:"puzzle71",family,subject:"Toán",skill:"Toán · "+family,week:weeklyCeiling(l),label,ans,explanation,visual,options:shuffle(options.map(String))};
+ }
+ switch(k){
+ case 0:{
+  const h=r(1,12),m=pick([0,15,30,45]),back=pick([true,false]),jump=60*c+(hard?pick([15,30,45]):0);
+  const end=(h*60+m+(back?-jump:jump)+720)%720;
+  const fmt=t=>timeText69((Math.floor(t/60)%12||12)*60+t%60);
+  return task("Dịch kim đồng hồ",`Đồng hồ chỉ giờ hiện tại. ${back?'Lùi':'Tiến'} ${timeText69(jump)} thì đồng hồ chỉ mấy giờ?`,fmt(end),`Từ ${fmt(h*60+m)}, đếm ${back?'lùi':'tiến'} ${timeText69(jump)}. Qua số 12 lại đến số 1.`,{kind:"clock69",hour:h,minute:m},[0,60,660,30].map(z=>fmt(end+z)));
+ }
+ case 1:{
+  const total=a+b+2*x;
+  return task("Tháp số",hard?`Đỉnh tháp là ${total}. Mỗi ô bằng tổng hai ô ngay dưới. Tìm số ở dấu ?.`:"Mỗi ô bằng tổng hai ô ngay dưới. Tìm số trên đỉnh.",hard?x:total,hard?`Bớt ${a} và ${b} ở đỉnh. Phần còn lại bằng hai lần ô giữa.`:`Hàng thứ hai là ${a+x} và ${b+x}. Cộng hai số đó.`,{kind:"tower71",rows:[[hard?total:"?"],["□","□"],[a,hard?"?":x,b]]});
+ }
+ case 2:{
+  const top=r(1,a+b-1),n=a+b-top;
+  return task("Tổng hàng và cột",hard?"Tổng hàng ngang bằng tổng cột dọc. Tìm tổng của ? và ô giữa.":"Tổng hàng ngang bằng tổng cột dọc. Tìm ?.",n+(hard?x:0),`Cả hai đều có ô giữa nên ? = ${a} + ${b} − ${top}.${hard?" Cộng thêm "+x+".":""}`,grid([["",top,""],[a,x,b],["","?",""]]));
+ }
+ case 3:{
+  const n=hard?3:2,sum=a+b+n*x;
+  return task("Thẻ số giống nhau",`Các ô □ chứa cùng một số. ${[a,...Array(n).fill('□'),b].join(' + ')} = ${sum}. ${hard?'Hai ô □ cộng lại bằng mấy?':'Mỗi ô □ là số nào?'}`,hard?2*x:x,`Bớt ${a} và ${b}, chia đều ${n*x} cho ${n} ô. Mỗi ô là ${x}.`);
+ }
+ case 4:{
+  const n=r(3,6),m=r(3,5),rr=hard?2:1,cc=hard?2:1,rs=shuffle(Array.from({length:m},(_,i)=>i+1)).slice(0,rr),cs=shuffle('ABCDEF'.slice(0,n).split('')).slice(0,cc);
+  return task("Tô hàng và cột",`Bảng có ${m} hàng, ${n} cột. Tô toàn bộ hàng ${rs.join(' và ')} và cột ${cs.join(' và ')}. Còn bao nhiêu ô chưa tô?`,(m-rr)*(n-cc),`Chỉ đếm ${m-rr} hàng còn lại, mỗi hàng còn ${n-cc} ô.`,grid([['',...'ABCDEF'.slice(0,n)],...Array.from({length:m},(_,i)=>[i+1,...Array(n).fill('')])]));
+ }
+ case 5:{
+  const m=r(3,5),n=r(3,5),z=r(2,Math.floor(m*n/2)),cells=shuffle(Array.from({length:m*n},(_,i)=>i<z?'◆':''));
+  return task("Tô đủ nửa bảng",hard?"Cần tô thêm ít nhất bao nhiêu ô để số ô đã tô nhiều hơn số ô trống? ◆ là ô đã tô.":"Cần tô thêm ít nhất bao nhiêu ô để ít nhất một nửa bảng được tô? ◆ là ô đã tô.",(hard?Math.floor(n*m/2)+1:Math.ceil(n*m/2))-z,`Có ${n*m} ô, đã tô ${z} ô. Cần đủ ${hard?Math.floor(n*m/2)+1:Math.ceil(n*m/2)} ô đã tô.`,grid(Array.from({length:m},(_,i)=>cells.slice(i*n,i*n+n))));
+ }
+ case 6:{
+  const v=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4),p=[...v].sort((i,j)=>i-j),low=10*p[0]+r(0,5),hi=10*p[3]+r(2,9),nums=v.flatMap(i=>v.filter(j=>i!==j).map(j=>10*i+j)).filter(n=>n>low&&n<hi&&(!hard||n%2===0));
+  if(!nums.length)return puzzle71(k,hard,l);
+  return task("Lập số từ thẻ",`Từ các thẻ ${v.join(', ')}, lập được bao nhiêu số ${hard?'chẵn ':''}có hai chữ số khác nhau, lớn hơn ${low} và nhỏ hơn ${hi}?`,nums.length,`Các số là: ${nums.sort((i,j)=>i-j).join(', ')}.`);
+ }
+ case 7:{
+  const row=shuffle(['★','●','▲','◆']).slice(0,hard?4:3),pos=hard?r(21,45):r(10,20),idx=(pos-1)%row.length;
+  return task("Chu kỳ hình",`Dãy lặp lại: ${row.concat(row).join(' ')} … Hình thứ ${pos} là hình nào?`,row[idx],`Mỗi nhóm có ${row.length} hình. Hình cần tìm đứng thứ ${idx+1} trong nhóm.`,null,['★','●','▲','◆']);
+ }
+ case 8:{
+  const n=r(2,4),m=hard?3:2,rows=Array.from({length:m},()=>Array.from({length:n},()=>r(1,4))),sum=rows.flat().reduce((s,v)=>s+v,0);
+  return task("Nhìn từ trên xuống",hard?"Mỗi số là số khối xếp chồng tại ô đó. Cần thêm bao nhiêu khối để mọi cột đều cao 4 khối?":"Nhìn từ trên xuống, mỗi số là số khối xếp chồng tại ô đó. Có tất cả bao nhiêu khối?",hard?4*m*n-sum:sum,hard?`Cần đủ ${4*m*n} khối, hiện có ${sum} khối.`:"Cộng các số theo từng hàng rồi cộng kết quả.",grid(rows));
+ }
+ case 9:{
+  const n=r(2,4),m=hard?r(4,5):r(2,4),t=hard?Math.min(m,n):2,counts=Array.from({length:t},(_,i)=>(m-i)*(n-i));
+  return task("Đếm mọi cỡ hình",hard?"Có tất cả bao nhiêu hình vuông, kể cả hình lớn?":"Có bao nhiêu hình vuông gồm đúng 4 ô nhỏ?",hard?counts.reduce((s,z)=>s+z):counts[1],hard?`Từ nhỏ đến lớn có ${counts.join(' + ')} hình.`:`Góc trên trái có thể nằm ở ${m-1} hàng và ${n-1} cột.`,grid(Array.from({length:m},()=>Array(n).fill(""))));
+ }
+ case 10:{
+  const step=hard?r(3,5):2,jumps=r(3,7),goal=1+(jumps-1)*(step-1)+step;
+  return task("Bậc thang",`Sóc ở bậc 1. Mỗi lần nhảy lên ${step} bậc. Nếu chưa đến đích thì trượt xuống 1 bậc. Cần mấy lần nhảy để đến bậc ${goal}?`,jumps,`Trước lần cuối, mỗi lần chỉ lên được ${step-1} bậc. Từ bậc ${goal-step}, sóc nhảy thẳng đến đích.`);
+ }
+ case 11:{
+  const n=r(3,6),t=hard?r(2,4):1,rest=r(1,3);
+  return task("Làm và nghỉ",`Bé xâu ${a} hạt trong ${t} phút, rồi nghỉ ${rest} phút trước khi xâu lượt tiếp. Cần ít nhất bao nhiêu phút để xâu ${a*n} hạt?`,n*t+(n-1)*rest,`Có ${n} lượt xâu nhưng chỉ nghỉ ${n-1} lần. Không nghỉ sau lượt cuối.`);
+ }
+ case 12:{
+  const n=r(3,6),total=a+b+n;
+  return task("Nghe và hát",`Ba bạn hát trong ${total} lượt. Mỗi lượt chỉ 1 bạn hát, 2 bạn nghe. An hát ${a} lượt, Bình nghe ${total-b} lượt. Chi ${hard?'nghe':'hát'} bao nhiêu lượt?`,hard?a+b:n,`Bình hát ${b} lượt. Chi hát ${n} lượt nên nghe ${a+b} lượt.`);
+ }
+ case 13:{
+  const y=r(3,8),n=r(1,4),t=hard?3:2;
+  return task("Tổng số tuổi",`Tổng số tuổi của ${t} bạn ${hard?c+' năm trước':'hiện nay'} là ${y+t*3}. Sau ${n} năm kể từ hôm nay, tổng số tuổi là bao nhiêu?`,y+t*3+t*(n+(hard?c:0)),`Mỗi năm tổng tăng ${t} tuổi. Từ mốc đã cho đến lúc hỏi là ${n+(hard?c:0)} năm.`);
+ }
+ case 14:{
+  const all=a+b+2*x;
+  return task("Số chính giữa",hard?`Hai số cách đều ${x+a}. Số bé là ${a}. Số lớn cộng thêm ${b} bằng bao nhiêu?`:`Số nào nằm chính giữa ${a} và ${a+2*x}, cách đều hai số đó?`,hard?all:a+x,`Khoảng cách ở mỗi bên là ${x}.${hard?' Số lớn là '+(a+2*x)+'.':''}`);
+ }
+ case 15:{
+  const n=r(2,6),top=r(1,6),bottom=r(1,6);
+  return task("Xúc xắc",`Chồng ${n} xúc xắc lên nhau. Hai mặt đối diện luôn có tổng 7 chấm. Mặt trên cùng có ${top} chấm, mặt đáy dưới cùng có ${bottom} chấm. Tổng chấm trên các mặt nằm ngang ${hard?'tiếp xúc giữa các xúc xắc':'không tính mặt trên cùng, kể cả mặt đáy dưới cùng'} là bao nhiêu?`,hard?7*n-top-bottom:7*n-top,`Cộng ${n} lần số 7 rồi bớt ${hard?top+" và "+bottom:top}.`);
+ }
+ case 16:{
+  const m=hard?5:4,n=hard?3:2,shapes=['★','●','▲','◆'],cells=shuffle(Array.from({length:m*n},(_,i)=>i<4?shapes[i]:pick(shapes))),s=shuffle(shapes),z=cells.filter(t=>t===s[0]||(hard&&t===s[1])).length;
+  return task("Quan sát hình",`Có tất cả bao nhiêu hình ${s[0]}${hard?' và '+s[1]+' cộng lại':''} trong bảng?`,z,"Đếm riêng từng hàng rồi cộng lại.",grid(Array.from({length:n},(_,i)=>cells.slice(i*m,i*m+m))));
+ }
+ case 17:{
+  const dirs=['↑','→','↓','←'],v=Array.from({length:hard?5:3},()=>r(0,3));
+  const mirror=v.slice().reverse().map(j=>(4-j)%4),rev=v.slice().reverse(),flip=v.map(j=>(4-j)%4);
+  const opts=[mirror,rev,flip,v].map(row=>row.map(i=>dirs[i]).join(' '));
+  if(new Set(opts).size<4)return puzzle71(k,hard,l);
+  return task("Ảnh trong gương","Gương đặt sát cạnh phải dãy mũi tên. Nhìn từ trái sang phải, ảnh trong gương là dãy nào?",opts[0],"Đảo thứ tự rồi đổi mũi tên trái thành phải và ngược lại. Giữ mũi tên lên, xuống.",grid([v.map(i=>dirs[i])]),opts);
+ }
+ case 18:{
+  const n=hard?4:3,rows=Array.from({length:n},()=>Array(n).fill('')),pieces=shuffle(['★','●','▲','◆']);
+  rows[0][0]=pieces[0];rows[n-1][0]=pieces[1];rows[n-1][n-1]=pieces[2];rows[0][n-1]=pieces[3];
+  const turns=hard?pick([2,3]):1,dest=r(0,3);
+  return task("Xoay bảng",`Xoay bảng theo chiều kim đồng hồ ${turns} lần, mỗi lần một phần tư vòng. Hình nào ở góc ${['trên trái','dưới trái','dưới phải','trên phải'][dest]} sau khi xoay?`,pieces[(dest+turns)%4],"Mỗi lần xoay, góc trên trái đến góc trên phải. Lần theo các góc tương tự.",grid(rows),pieces);
+ }
+ case 19:{
+  const h=hard?4:3,w=hard?4:3,rows=Array.from({length:h},()=>Array.from({length:w},()=>r(1,6)));
+  rows[0][0]='A';rows[h-1][w-1]='B';
+  const sum=rows.map(z=>z.slice());
+  for(let i=0;i<h;i++)for(let j=0;j<w;j++)sum[i][j]=(Number(rows[i][j])||0)+(i+j?Math.min(i?sum[i-1][j]:Infinity,j?sum[i][j-1]:Infinity):0);
+  return task("Đường đi ngắn nhất","Từ A đến B chỉ được đi sang phải hoặc xuống một ô. Mỗi số là độ dài đường qua ô đó (m). Đường ngắn nhất dài bao nhiêu mét?",sum[h-1][w-1],"Ở mỗi ô, lấy tổng nhỏ hơn từ ô trên hoặc bên trái, rồi cộng số trong ô.",grid(rows));
+ }
+ case 20:{
+  const set=shuffle([1,2,3,5,6,8,10,12,15]).slice(0,hard?4:3),sums=new Set([0]);
+  for(const v of set)for(const n of [...sums])sums.add(n+v);
+  sums.delete(0);
+  return task("Chọn đồng xu",`Có các đồng xu ghi số ${set.join(', ')}. Chọn ít nhất một đồng, mỗi đồng dùng tối đa một lần. Có bao nhiêu tổng khác nhau?`,sums.size,"Các tổng: "+[...sums].sort((a,b)=>a-b).join(", ")+".");
+ }
+ case 21:{
+  const m=hard?3:2,n=r(2,5);
+  return task("Lưới que tính",`Xếp ${m} hàng, mỗi hàng ${n} hình vuông nhỏ thành hình chữ nhật. Hai ô chung cạnh dùng chung một que. ${hard?'Tháo các que ở đường viền ngoài. Còn lại':'Cần tất cả'} bao nhiêu que?`,hard?(m-1)*n+(n-1)*m:(m+1)*n+(n+1)*m,`Đếm riêng ${hard?(m-1)*n:(m+1)*n} que ngang và ${hard?(n-1)*m:(n+1)*m} que dọc.`,grid(Array.from({length:m},()=>Array(n).fill(''))));
+ }
+ case 22:{
+  const h=r(2,5),w=r(2,5);
+  return task("Anh chị em",`An là con trai. An có ${h} chị em gái. Mỗi chị em gái của An có ${w} anh em trai. ${hard?'Nếu có thêm '+c+' bé gái, gia đình sẽ có tất cả bao nhiêu người con?':'Gia đình có tất cả bao nhiêu người con?'}`,h+w+(hard?c:0),`An đã nằm trong ${w} bạn trai. Cộng số bạn trai với số bạn gái.`);
+ }
+ case 23:{
+  const len=hard?5:4,rows=Array.from({length:len},()=>Array(len).fill('')),p=r(1,len-1),q=r(1,len-1);
+  let row=len-1,col=0;
+  const moves=hard?[['↑',p],['→',q],['↓',r(1,p)],['←',r(1,q)]]:[['↑',p],['→',q]];
+  for(const [dir,n] of moves){row+=(dir==='↑'?-n:dir==='↓'?n:0);col+=(dir==='←'?-n:dir==='→'?n:0)}
+  if(row===len-1&&!col)return puzzle71(k,hard,l);
+  const opts=shuffle(['★','●','▲','◆']);rows[len-1][0]='A';rows[row][col]=opts[0];
+  for(let j=1;j<4;j++){let i=r(0,len-1),z=r(0,len-1);while(rows[i][z]){z=(z+1)%len;if(!z)i=(i+1)%len}rows[i][z]=opts[j]}
+  return task("Đi theo mũi tên","Từ A đi theo chỉ dẫn: "+moves.map(t=>t.join(' ')).join(', ')+". Mỗi số là số ô cần đi. Dừng ở hình nào?",opts[0],`Điểm đến ở hàng ${row+1} từ trên, cột ${col+1} từ trái.`,grid(rows),opts);
+ }
+ case 24:{
+  const n=hard?4:2,holes=r(2,6),extra=hard?r(1,3):0;
+  return task("Gấp và đục giấy",`Gấp đôi tờ giấy ${hard?'hai lần, lần sau vuông góc với lần trước':'một lần'}. Đục ${holes} lỗ xuyên mọi lớp, không chạm nếp gấp. Mở ra${hard?', đục thêm '+extra+' lỗ mới':''}. Có tất cả mấy lỗ?`,holes*n+extra,`Giấy gấp có ${n} lớp. Mỗi lần đục tạo ${n} lỗ.${hard?' Cộng thêm '+extra+' lỗ mới.':''}`);
+ }
+ case 25:{
+  const n=hard?4:3,tiles=Array.from({length:n},()=>Array(n).fill("■")),h=r(0,n-2),w=r(0,n-2),v=r(0,3);
+  for(let i=0;i<4;i++)if(i!==v)tiles[h+Math.floor(i/2)][w+i%2]="";
+  const options=["trên trái","trên phải","dưới trái","dưới phải"];
+  return task("Mảnh ghép",`Ba ô trống ghép thành chữ L. Đặt mảnh vào khung 2 × 2 ${hard?'rồi xoay nửa vòng':'và giữ nguyên hướng'}. Góc nào của khung không có mảnh ghép?`,options[hard?3-v:v],`Ban đầu khuyết góc ${options[v]}.${hard?' Xoay nửa vòng thì chuyển sang góc đối diện.':''}`,grid(tiles),options);
+ }
+ case 26:{
+  const u=r(1,4),v=r(1,9),val=10*u+v;
+  return task("Nến sinh nhật",`Nến dài chỉ 10 tuổi, nến ngắn chỉ 1 tuổi. Bánh có ${u} nến dài và ${v} nến ngắn. ${hard?'Cách đây '+c+' năm, cô Lan bao nhiêu tuổi?':'Năm nay cô Lan bao nhiêu tuổi?'}`,val-(hard?c:0),`Năm nay cô ${10*u} + ${v} = ${val} tuổi.${hard?' Bớt '+c+' tuổi.':''}`);
+ }
+ case 27:{
+  const v=shuffle([2,3,4,5,6,7,8,9]).slice(0,hard?6:4),pos=r(0,v.length-1),sum=v.reduce((s,n)=>s+n)-v[pos];
+  return task("Loại một thẻ",`Có các thẻ ${v.join(', ')}. Bỏ đúng một thẻ để tổng còn lại là ${sum}. Phải bỏ thẻ nào?`,v[pos],`Cộng tất cả được ${sum+v[pos]}. Trừ đi ${sum} để tìm thẻ đã bỏ.`,null,[v[pos],...shuffle(v.filter(z=>z!==v[pos])).slice(0,3)]);
+ }
+ case 28:{
+  const u=r(3,6),v=r(3,6),base=r(1,4),total=u+v+base,bottom=total-c;
+  return task("Tam giác số",`Mỗi cạnh tam giác có tổng ba số bằng nhau. ${hard?"Tìm tổng của ? và □.":"Tìm ? ở cạnh đáy."}`,bottom-1+(hard?u+v-1:0),`Tổng mỗi cạnh bằng ${total}. Bớt ${c} và 1 ở hai góc đáy.${hard?" Tìm thêm □ bằng cách bớt "+base+" và 1 từ tổng cạnh.":""}`,{kind:'tower71',rows:[[base],[u+v-c,hard?'□':u+v-1],[c,'?',1]]});
+ }
+ case 29:{
+  const n=hard?4:3,rows=Array.from({length:4},()=>Array.from({length:n},()=>r(1,9))),sums=rows.map(row=>row.reduce((t,z)=>t+z)),best=Math.max(...sums);
+  if(sums.filter(z=>z===best).length!==1)return puzzle71(k,hard,l);
+  const opts=['A','B','C','D'];
+  return task("So sánh tổng","Hàng nào có tổng các số lớn nhất?",opts[sums.indexOf(best)],"Tổng các hàng A, B, C, D lần lượt là "+sums.join(", ")+".",grid(rows.map((row,i)=>[opts[i],...row])),opts);
+ }
+ case 30:{
+  const pos=r(3,12),n=2*pos-1;
+  return task("Vị trí giữa hàng",`Mai đứng chính giữa một hàng, đứng thứ ${pos} từ đầu. ${hard?'Sau đó có thêm '+c+' bạn vào cuối hàng. ':''}Bây giờ hàng có mấy bạn?`,n+(hard?c:0),`Ban đầu có ${pos-1} bạn ở mỗi bên và Mai ở giữa.${hard?' Cộng thêm '+c+' bạn mới.':''}`);
+ }
+ case 31:{
+  const m=r(2,7),p=r(2,8),z=hard?2:1,red=r(1,4);
+  return task("Quả và màu",`Giỏ có ${red} táo vàng, ${b} lê vàng và ${p} lê xanh. Lê chỉ có hai màu vàng và xanh. Tổng số táo nhiều hơn tổng số lê ${m} quả. ${hard?'Lấy ra '+z+' quả táo xanh. ':''}Còn bao nhiêu táo xanh? Biết táo chỉ có hai màu vàng và xanh.`,b+p+m-red-(hard?z:0),`Có ${b+p} quả lê nên có ${b+p+m} quả táo. Trừ táo vàng${hard?' và táo xanh đã lấy ra':''}.`);
+ }
+ case 32:{
+  const n=hard?r(10,22):r(6,12),i=r(2,n-1),j=r(1,n),z=hard?r(1,Math.min(n-i,i-1)):i;
+  return task("Hai đoàn tàu",hard?`Hai đoàn tàu có các toa dài bằng nhau, đánh số từ 1 đến ${n} theo hai chiều ngược nhau. Toa ${i} của tàu A ngang toa ${i} của tàu B. Toa ${i+z} của A ngang toa nào của B?`:`Hai tàu có ${n} toa dài bằng nhau, đỗ ngang khít hai đầu. Toa đánh số từ 1 theo hai chiều ngược nhau. Toa ${i} của tàu A ngang toa nào của B?`,hard?i-z:n+1-i,hard?`Số toa A tăng ${z} thì số toa B giảm ${z}.`:`Hai số đối diện luôn có tổng ${n+1}.`);
+ }
+ case 33:{
+  const n=hard?5:4,order=shuffle(["An","Bình","Chi","Duy","Hà"].slice(0,n)),pos=hard?2:1;
+  const facts=order.slice(1).map((name,i)=>name+" đứng ngay sau "+order[i]);
+  return task("Suy luận thứ tự",shuffle(facts).join(". ")+". Ai đứng thứ "+(pos+1)+" từ đầu hàng?",order[pos],"Từ đầu đến cuối: "+order.join(", ")+".",null,[order[pos],...shuffle(order.filter(s=>s!==order[pos])).slice(0,3)]);
+ }
+ case 34:{
+  const n=hard?6:4,vals=shuffle([1,2,3,4,5,6,7,8,9,10,11,12]).slice(0,n),half=vals.reduce((t,z)=>t+z)/2;
+  const choices=[];
+  for(let mask=1;mask<(1<<n);mask+=2){
+   const group=vals.filter((z,i)=>mask&(1<<i));
+   if(group.reduce((t,z)=>t+z,0)===half)choices.push(group);
+  }
+  if(!choices.length||choices[0].length!==n/2)return puzzle71(k,hard,l);
+  const always=choices[0].slice(1).filter(z=>choices.every(row=>row.includes(z)));
+  if(!always.length)return puzzle71(k,hard,l);
+  const wrong=vals.slice(1).filter(z=>!always.includes(z));
+  return task("Chia thẻ đều tổng",`Chia hết các thẻ ${vals.join(', ')} vào hai hộp sao cho hai tổng bằng nhau. Trong các đáp án, thẻ nào chắc chắn cùng hộp với ${vals[0]}?`,always[0],`Mỗi hộp có tổng ${half}. Các cách ghép với ${vals[0]}: ${choices.map(row=>row.join(' + ')).join('; ')}.`,null,[always[0],...shuffle(wrong).slice(0,3),...(hard?[]:["Không có thẻ nào"])]);
+ }
+ case 35:{
+  const n=hard?4:3,m=hard?4:3,row=Array.from({length:n},()=>Array(m).fill("■")),len=hard?r(2,4):r(1,3);
+  for(let i=0;i<len;i++){
+   const p=r(0,m-2);row[i][p]=row[i][p+1]="";
+  }
+  if(hard&&c%2===0){row[0].fill("")}
+  const count=row.flat().filter(z=>!z).length/2;
+  return task("Bù gạch",`Một viên gạch che kín hai ô trống nằm ngang cạnh nhau. ${hard?'Có sẵn 1 viên. Cần thêm':'Cần'} bao nhiêu viên để lấp kín các ô trống?`,count-(hard?1:0),`Có ${2*count} ô trống, cần ${count} viên.${hard?' Bớt viên đã có.':''}`,grid(row));
+ }
+ default:return null;
+ }
+}
+
 function challenge69(l,d,used){
- if(d==='hard'||used.size%3===2)return challengeLesson(l,d,used);
+ if(used.size%3===2)return challengeLesson(l,d,used);
  const h=readLessonHistory(l),key='time69_'+d,n=h.next[key]||0;
  h.next[key]=n+1;
  // One time problem per six math turns. Never displace a language question.
- if(n%6===1){
+ if(d!=="easy"&&n%2===0){
+  const key71="puzzles71_"+d,queue=h.next[key71]||[];
+  if(!queue.length)queue.push(...shuffle(Array.from({length:36},(_,i)=>i)));
+  const recent=h.last.slice(-5).map(v=>v[1]);
+  for(let pass=0;pass<2;pass++){
+   for(let j=0;j<queue.length;j++){
+    for(let retry=0;retry<12;retry++){
+     const q=puzzle71(queue[j],d==="hard",l);
+     if(!pass&&recent.includes(q.family))break;
+     const token=lessonToken(lessonIdentity(q));
+     if(h.seen.has(token))continue;
+     queue.splice(j,1);h.next[key71]=queue;
+     noteStudyTurn(h,q,token);used.add(token+"|#family:Toán:"+q.family);
+     writeLessonHistory(l,h);return q;
+    }
+   }
+  }
+  h.next[key71]=[];
+ }
+ if(d!=="hard"&&n%6===1){
   const easy=d==='easy',count=easy?48:48*12;
   const order=easy?[...shuffle(Array.from({length:24},(_,j)=>j)),...shuffle(Array.from({length:24},(_,j)=>j+24))]:shuffle(Array.from({length:count},(_,j)=>j));
   if(!easy&&l===1&&n===1)order.unshift(126);
@@ -1245,7 +1462,7 @@ function generate(){const d=screen==="challenge"?state.challenge.difficulty:"nor
 function startItem(id){if(screen==="challenge"&&(challengeList||challengeGate||challengePreview||state.challenge?.status!=="playing"||state.challenge.session))return;let i=get(id);if(!i||!canWear(i)||session)return;if(faceSlot(i))return previewFace([i]);previewItem(i);render()}
 function persistSession(){if(screen==="challenge"&&state.challenge?.status==="playing"){state.challenge.session=session?{...session,question,used:[...used]}:null;save()}}
 function resume(){let p=state.challenge?.session;if(!p)return;let i=get(p.id);if(!i)return;if(i.cat==="hat"&&!hatFit(i.id,p.look?.hair||state.challenge.outfit.hair)){toast("Mũ đang thử chưa hợp kiểu tóc. Hủy chọn món rồi thử mũ khác nhé!");return;}previewItem(i);const look=p.look||draft.look;draft={id:p.id,mode:"challenge",look};session={...draft,count:p.count,target:target(i)};if(session.count>=session.target){finalizeWear(session);return}used=new Set(p.used||[]);question=p.question;if(!question?.label||!question.options?.map(String).includes(String(question.ans))||(question.advanced&&!question.id&&question.source!=="elsa-numbers")||(!question.advanced&&!(question.week>=3)))question=generate();persistSession();feedback="";render()}
-function questionVisual(q){const v=q.visual;if(!v)return "";if(v.kind==="clock69")return dial69(v);if(v.kind==="starGrid")return '<table class="star-grid" aria-label="Bảng dữ kiện"><tbody>'+v.rows.map(row=>'<tr>'+row.map(cell=>'<td>'+esc(String(cell))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';if(v.kind==="garden")return gardenQuestionVisual(q);if(v.kind==="pieces"){return '<div class="math-pieces" role="img" aria-label="Các miếng ghép rời nhau">'+Array.from({length:v.circles},()=>'<span class="piece circle"></span>').join("")+Array.from({length:v.squares},()=>'<span class="piece square"></span>').join("")+Array.from({length:v.halves},()=>'<span class="piece half"></span>').join("")+'</div>'}if(v.kind==="line")return '<div class="numberline">'+Array.from({length:5},(_,j)=>'<span>'+ esc(v.values?.[j]??(j===2?"□":v.start+j*v.step))+'</span>').join("")+'</div>';if(v.kind==="vertical")return '<div class="vertical-math"><div>'+v.a+'</div><div>'+v.op+' '+v.b+'</div><div>?</div></div>';return ""}
+function questionVisual(q){const v=q.visual;if(!v)return "";if(v.kind==="tower71")return '<div class="tower71">'+v.rows.map(row=>'<div>'+row.map(x=>'<b>'+esc(x)+'</b>').join('')+'</div>').join("")+'</div>';if(v.kind==="clock69")return dial69(v);if(v.kind==="starGrid")return '<table class="star-grid" aria-label="Bảng dữ kiện"><tbody>'+v.rows.map(row=>'<tr>'+row.map(cell=>'<td>'+esc(String(cell))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';if(v.kind==="garden")return gardenQuestionVisual(q);if(v.kind==="pieces"){return '<div class="math-pieces" role="img" aria-label="Các miếng ghép rời nhau">'+Array.from({length:v.circles},()=>'<span class="piece circle"></span>').join("")+Array.from({length:v.squares},()=>'<span class="piece square"></span>').join("")+Array.from({length:v.halves},()=>'<span class="piece half"></span>').join("")+'</div>'}if(v.kind==="line")return '<div class="numberline">'+Array.from({length:5},(_,j)=>'<span>'+ esc(v.values?.[j]??(j===2?"□":v.start+j*v.step))+'</span>').join("")+'</div>';if(v.kind==="vertical")return '<div class="vertical-math"><div>'+v.a+'</div><div>'+v.op+' '+v.b+'</div><div>?</div></div>';return ""}
 function quiz(){
  return '<div class="game-grid"'+(session?' data-wear-quiz':'')+'>'+stage(session?session.look:state.room)+'<section class="panel">'+quizPanel()+'</section></div>';
 }
