@@ -1,0 +1,28 @@
+const {boot,assert,key,seed}=require('./expansion-regression.cjs');let g=boot({[key]:JSON.stringify(seed)});
+const initial=g.run('JSON.stringify(state.room)'),owned=g.run('JSON.stringify(state.owned)');
+g.act({efwAction:"pets-open"});assert(g.ui().includes("Góc thú cưng"));
+let pet=g.run('items.find(i=>i.cat==="pet"&&owns(i)).id');
+g.act({efwAction:"pet-adopt",efwId:pet});assert.equal(g.run('EFWExtras.state().pets.selected'),pet);
+g.act({efwAction:"pet-adopt",efwId:"v8_pets_unicorn"});assert.equal(g.run('EFWExtras.state().pets.selected'),pet);
+for(const id of ["feed","feed","play","rest"])g.act({efwAction:"pet-care",efwId:id});
+assert.equal(g.run('EFWExtras.state().pets.companions[EFWExtras.state().pets.selected].points'),3);
+assert.equal(g.run('JSON.stringify(state.room)'),initial);assert.equal(g.run('JSON.stringify(state.owned)'),owned);
+g=boot(g.store);assert.equal(g.run('EFWExtras.state().pets.companions[EFWExtras.state().pets.selected].points'),3);
+g.act({efwAction:"pets-open"});g.act({efwAction:"pet-care",efwId:"rest"});assert.equal(g.run('EFWExtras.state().pets.companions[EFWExtras.state().pets.selected].points'),3);
+g.run('EFWExtras.state().pets.companions[EFWExtras.state().pets.selected].care.day="1900-01-01"');g.act({efwAction:"pet-care",efwId:"feed"});assert.equal(g.run('EFWExtras.state().pets.companions[EFWExtras.state().pets.selected].points'),4);
+g.act({efwAction:"world-open"});assert(g.ui().includes("Thế giới thời trang"));assert.equal(g.run('EFWExtras.state().world.region'),0);
+g.act({efwAction:"world-visit",efwId:"7"});assert.equal(g.run('EFWExtras.state().world.region'),0);
+g.act({efwAction:"tour-start"});assert.equal(g.run('EFWExtras.state().world.tournament.round'),0);
+g.act({efwAction:"tour-round"});g.run('newChallenge("normal")');assert(!g.run('state.challenge.efwTournament'));
+g.run('EFWExtras.onMatch(state.challenge,true)');assert.equal(g.run('EFWExtras.state().world.tournament.round'),0);
+function play(w,expected){g.act({efwAction:"world-open"});g.act({efwAction:"tour-round"});g.run('newChallenge("'+expected+'");beginChallenge()');assert(g.run('state.challenge.efwTournament.round===EFWExtras.state().world.tournament.round'));g.run('state.challenge.status="finished";EFWExtras.onMatch(state.challenge,'+w+');save()')}
+play(false,"easy");assert.equal(g.run('EFWExtras.state().world.tournament.round'),0);
+play(true,"easy");assert.equal(g.run('EFWExtras.state().world.tournament.round'),1);
+g.run('EFWExtras.onMatch(state.challenge,true)');assert.equal(g.run('EFWExtras.state().world.tournament.round'),1);
+g=boot(g.store);assert.equal(g.run('EFWExtras.state().world.tournament.round'),1);
+play(true,"normal");assert.equal(g.run('EFWExtras.state().world.tournament.round'),2);
+const coins=g.run('state.coins');play(true,"hard");assert.equal(g.run('EFWExtras.state().world.tournament.round'),3);assert.equal(g.run('state.coins'),coins+30);
+g.run('EFWExtras.onMatch(state.challenge,true)');assert.equal(g.run('state.coins'),coins+30);g.act({efwAction:"world-open"});assert(g.ui().includes("Chúc mừng nhà vô địch"));
+g.act({efwAction:"tour-start"});play(true,"easy");play(true,"normal");play(true,"hard");assert.equal(g.run('state.coins'),coins+30);
+assert.equal(g.run('JSON.stringify(state.room)'),initial);assert.equal(g.run('JSON.stringify(state.owned)'),owned);
+console.log('PASS V78: owned pets, friendship, day rollover, no free equipment, eight regions, locked region, tournament marker, correct tier, loss/retry, reload, reward once per rank.');

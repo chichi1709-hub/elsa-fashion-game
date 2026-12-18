@@ -281,9 +281,10 @@ button.trail-stop{height:62px;width:62px}.rank-stars{display:flex;justify-conten
 .tower71{margin:15px auto}.tower71 div{display:flex;justify-content:center}.tower71 b{width:46px;line-height:38px;background:#fde1ec;border:1px solid #b46296;border-radius:5px;font-size:21px}.tower71 div:first-child b{background:#ffefbf}.tower71 div:last-child b{background:#e2f4ff}
 .quiz:has(.star-grid,.tower71) .quiz-sticker{display:none}.quiz .star-grid{max-width:100%;table-layout:fixed}.quiz .star-grid td{min-width:0}
 .quiz:has(.star-grid) .answers button{font-size:clamp(17px,2vw,23px);padding:8px 4px}
-</style><link rel="stylesheet" href="expansion.css?v=76">
-</head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo">🎀</div><div><strong>Elsa Fashion World</strong><small>Học toán · Phối đồ · Tỏa sáng</small></div></div><div class="currency" id="coins"></div><div class="currency" id="stars"></div></header><nav class="nav" id="nav"></nav><main id="main"></main><footer class="footer">Elsa Fashion World · V76 · Tiến độ lưu trên trình duyệt này</footer></div><div id="toast" role="status" hidden class="toast"></div><script src="garden-questions.js"></script><script src="garden-weekly.js"></script><script src="garden-thinking.js"></script><script src="garden-visual.js"></script><script src="progression.js?v=study-73"></script><script src="master-v3/catalog.js?v=hair-52"></script><script src="master-v3/hat-v13.js"></script><script src="v15.js?v=hair-52"></script><script src="a01.js?v=winter-61"></script><script src="fit.js?v=A01-53"></script><script src="encore.js?v=58"></script><script src="expansion74.js?v=74"></script>
+</style><link rel="stylesheet" href="expansion.css?v=78">
+</head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo">🎀</div><div><strong>Elsa Fashion World</strong><small>Học toán · Phối đồ · Tỏa sáng</small></div></div><div class="currency" id="coins"></div><div class="currency" id="stars"></div></header><nav class="nav" id="nav"></nav><main id="main"></main><footer class="footer">Elsa Fashion World · V78 · Tiến độ lưu trên trình duyệt này</footer></div><div id="toast" role="status" hidden class="toast"></div><script src="garden-questions.js"></script><script src="garden-weekly.js"></script><script src="garden-thinking.js"></script><script src="garden-visual.js"></script><script src="progression.js?v=study-73"></script><script src="master-v3/catalog.js?v=hair-52"></script><script src="master-v3/hat-v13.js"></script><script src="v15.js?v=hair-52"></script><script src="a01.js?v=winter-61"></script><script src="fit.js?v=A01-53"></script><script src="encore.js?v=58"></script><script src="expansion74.js?v=74"></script>
 <script src="expansion76.js?v=76"></script>
+<script src="expansion78.js?v=78"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), categories=[["dress","Váy"],["top","Áo"],["bottom","Váy / quần"],["shoes","Giày"],["bag","Túi"],["bow","Nơ / kẹp tóc"],["hair","Tóc"],["face","Khuôn mặt"],["expression","Biểu cảm"]];
@@ -563,7 +564,7 @@ function newChallenge(difficulty="normal",promotion=false){
  difficulty=DIFFICULTIES[difficulty]?difficulty:"normal";
  draft=null;let random=chosenTheme===null;let eligible=availableThemes();let n=random?pick(eligible.filter(t=>t!==state.lastTheme).length?eligible.filter(t=>t!==state.lastTheme):eligible):chosenTheme;state.lastTheme=n;
  state.challenge={shoeStyling:1,rival:chooseRival(n),accountLevel:state.progress.level,promotion,difficulty,reward:difficultyInfo(difficulty).reward,theme:n,randomTheme:random,outfit:{},wrong:0,right:0,status:"ready",session:null};
- challengeList=false;challengeGate=false;challengePreview=true;session=null;cat="dress";screen="challenge";save();render()
+ EFWExtras.markTournament(state.challenge);challengeList=false;challengeGate=false;challengePreview=true;session=null;cat="dress";screen="challenge";save();render()
 }
 function previewExisting(){if(!state.challenge||!["ready","playing"].includes(state.challenge.status))return;challengeList=false;challengeGate=false;challengePreview=true;render()}
 function beginChallenge(){sourceFilter="all";let c=state.challenge;if(!c||!["ready","playing"].includes(c.status))return;c.status="playing";challengeList=false;challengeGate=false;challengePreview=false;cat="dress";save();render()}
