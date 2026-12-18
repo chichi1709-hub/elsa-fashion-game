@@ -45,6 +45,6 @@
   "studio-load":id=>{const a=D().saved[Number(id)];if(a){D().draft=C().roomSelections(a.look);D().draftName=a.name;show()}},
   "studio-delete":id=>{const n=Number(id);if(Number.isInteger(n)&&n>=0&&n<D().saved.length){D().saved.splice(n,1);show()}}
  };
- E.register({home:()=>'<section class="efw-extra-panel"><div class="efw-extra-title"><div><h2>🪡 Xưởng thiết kế Elsa</h2><p>Thử phối đồ, đặt tên và lưu thiết kế của riêng mình.</p>'+button("studio-open","","Vào xưởng thiết kế")+'</div><img src="stickers/cheer.webp" alt="" loading="lazy"></div></section>',page:{studio},actions,onAnswer:record,parent:()=>'<section class="efw-extra-panel"><h2>🧩 Ôn tập thích ứng</h2><p>'+S().queue.length+' câu đang chờ luyện lại.</p>'+weak().map(([n,v])=>'<p>'+esc(n)+' · '+v.right+' đúng, '+v.wrong+' sai</p>').join("")+'</section>'});
- E.studioDebug=()=>quiz;
+ E.register({home:()=>'<section class="efw-extra-panel"><div class="efw-extra-title"><div><h2>🪡 Xưởng thiết kế Elsa</h2><p>Tự tạo trang phục, chế tác phụ kiện và nhận đơn hàng thời trang.</p>'+button("studio-open","","Vào xưởng thiết kế")+'</div><img src="stickers/cheer.webp" alt="" loading="lazy"></div></section>',page:{studio},actions,onAnswer:record,parent:()=>'<section class="efw-extra-panel"><h2>🧩 Ôn tập thích ứng</h2><p>'+S().queue.length+' câu đang chờ luyện lại.</p>'+weak().map(([n,v])=>'<p>'+esc(n)+' · '+v.right+' đúng, '+v.wrong+' sai</p>').join("")+'</section>'});
+ E.studioDebug=()=>quiz;E.legacyStudio=studio;
 })();

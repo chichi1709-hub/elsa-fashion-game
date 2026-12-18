@@ -40,5 +40,5 @@ const EFWExtras=(()=>{
  function onMatch(c,w){tick("match");for(const f of matchHooks)f(c,w)}
  function action(action,id,button){if(action==="claim")return claim(id);if(action==="task")return openTask(id);return handlers[action]?.(id,button)}
  function parent(){return parentHooks.map(f=>f()).join("")}
- return {install,home,page,register,onAnswer,onWear,onMatch,action,parent,state,day,dayKey,hash,claim,tick,taskPaused,flushNotices,pendingNotices:()=>notices.map(n=>({...n})),get context(){return ctx}};
+ return {install,home,page,register,notify:enqueue,onAnswer,onWear,onMatch,action,parent,state,day,dayKey,hash,claim,tick,taskPaused,flushNotices,pendingNotices:()=>notices.map(n=>({...n})),get context(){return ctx}};
 })();
